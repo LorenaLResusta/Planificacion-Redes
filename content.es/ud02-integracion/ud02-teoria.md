@@ -256,6 +256,29 @@ La dirección se presta por un tiempo (**concesión** o *lease*). Las **reservas
 
 **ICMP** transporta mensajes de control y error: *echo request/reply* (lo que usa **ping**), *destination unreachable*, *time exceeded* (lo que aprovecha **traceroute**, aumentando el TTL de uno en uno).
 
+{{< animacion titulo="DHCP: los cuatro mensajes DORA" alto="230" >}}
+nodos:
+  - {id: pc, x: 100, y: 120, t: "PC nuevo", sub: "sin IP", forma: pc, w: 130, h: 64, c: 1}
+  - {id: srv, x: 540, y: 120, t: "Servidor DHCP", sub: "pool 192.168.10.100-200", forma: cilindro, w: 190, h: 76, c: 3}
+  - {id: m, x: 320, y: 210, t: "", forma: texto, w: 480, h: 20}
+pasos:
+  - texto: "El PC se conecta a la red. No tiene dirección IP ni sabe quién es el servidor: va a **preguntar a todos**."
+    mostrar: [pc, srv, m]
+  - texto: "**D**iscover: el PC envía un *broadcast*: «¿hay algún servidor DHCP?»"
+    cambiar: {m: "DHCPDISCOVER (a todos, 255.255.255.255)"}
+    viaje: [{de: pc, a: srv, t: "Discover", c: 1}]
+  - texto: "**O**ffer: el servidor ofrece una dirección libre del *pool*, con máscara, puerta de enlace, DNS y tiempo de concesión."
+    cambiar: {m: "DHCPOFFER: 192.168.10.101 /24, gw .1, DNS .1, 8 h"}
+    viaje: [{de: srv, a: pc, t: "Offer", c: 3}]
+  - texto: "**R**equest: el PC dice «acepto esa oferta» (y avisa a otros servidores de que rechaza las suyas)."
+    cambiar: {m: "DHCPREQUEST: quiero 192.168.10.101"}
+    viaje: [{de: pc, a: srv, t: "Request", c: 1}]
+  - texto: "**A**ck: el servidor confirma y apunta la concesión. El PC ya puede usar la red."
+    cambiar: {m: "DHCPACK ✔ · IP 192.168.10.101 asignada", pc: {sub: "192.168.10.101"}}
+    resaltar: [pc]
+    viaje: [{de: srv, a: pc, t: "Ack", c: 2}]
+{{< /animacion >}}
+
 ## 8. Adaptadores de red
 
 ### 8.1 En Linux (Debian 13)

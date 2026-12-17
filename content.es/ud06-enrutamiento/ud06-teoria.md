@@ -63,6 +63,37 @@ flowchart LR
 > [!WARNING]
 > VLSM exige un protocolo **sin clase** (*classless*), que envíe la **máscara** junto con cada ruta: RIPv2, OSPF, EIGRP. Un protocolo **con clase** como RIPv1 no envía máscaras y supone la de la clase (/8, /16, /24), así que con VLSM se equivoca.
 
+{{< animacion titulo="VLSM: cada subred, del tamaño que necesita" alto="240" >}}
+nodos:
+  - {id: tot, x: 320, y: 40, t: "10.20.0.0/23 · 512 direcciones", w: 600, h: 36, c: 4}
+  - {id: s1, x: 125, y: 110, t: "10.20.0.0/24", sub: "Alzira · 200 equipos", w: 230, h: 44, c: 1}
+  - {id: s2, x: 345, y: 110, t: "10.20.1.0/25", sub: "Sueca · 100", w: 190, h: 44, c: 2}
+  - {id: s3, x: 545, y: 110, t: "10.20.1.128/26", sub: "València · 50", w: 150, h: 44, c: 3}
+  - {id: s4, x: 400, y: 170, t: "10.20.1.192/30", sub: "enlace 1 (2 usables)", w: 130, h: 40, c: 5}
+  - {id: s5, x: 540, y: 170, t: "10.20.1.196/30", sub: "enlace 2 (2 usables)", w: 130, h: 40, c: 5}
+  - {id: tx, x: 320, y: 220, t: "", forma: texto, w: 600, h: 20}
+pasos:
+  - texto: "Tenemos un bloque `10.20.0.0/23` (512 direcciones) y sedes de distintos tamaños. Con subredes iguales, **sobrarían o faltarían** direcciones."
+    mostrar: [tot, tx]
+    cambiar: {tx: "Ordena las redes de mayor a menor y reparte"}
+  - texto: "Primero la **más grande**: Alzira necesita 200 → una `/24` (254 usables)."
+    mostrar: [s1]
+    cambiar: {tx: "Quedan 256 direcciones: 10.20.1.0 – 10.20.1.255"}
+    resaltar: [s1]
+  - texto: "Sueca necesita 100 → una `/25` (126 usables), justo detrás."
+    mostrar: [s2]
+    cambiar: {tx: "Quedan 128: 10.20.1.128 – 10.20.1.255"}
+    resaltar: [s2]
+  - texto: "València necesita 50 → una `/26` (62 usables)."
+    mostrar: [s3]
+    cambiar: {tx: "Quedan 64: 10.20.1.192 – 10.20.1.255"}
+    resaltar: [s3]
+  - texto: "Los enlaces punto a punto entre routers solo necesitan 2 direcciones → `/30` (2 usables). Se aprovecha todo el bloque, **sin solaparse**."
+    mostrar: [s4, s5]
+    cambiar: {tx: "Quedan 56 direcciones libres para crecer"}
+    resaltar: [s4, s5]
+{{< /animacion >}}
+
 ## 2. CIDR: agrupar redes
 
 **CIDR** (*Classless Inter-Domain Routing*, 1993) eliminó las clases y permite cualquier prefijo. Además de VLSM, permite **agrupar** varias redes contiguas en una sola ruta (**superred** o **ruta resumida**), lo que reduce las tablas de rutas: en Internet, sin CIDR, las tablas serían inmanejables.

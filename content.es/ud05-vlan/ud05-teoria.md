@@ -128,6 +128,42 @@ SW-OFI# show interfaces g0/1 switchport
 
 **DTP** (Cisco) negocia automáticamente si un enlace es troncal. Los modos son `access`, `trunk`, `dynamic auto` y `dynamic desirable`. Por seguridad, fija siempre el modo (`access` o `trunk`) y desactiva la negociación (`switchport nonegotiate`): un atacante podría convertir un puerto de usuario en troncal.
 
+{{< animacion titulo="Un enlace troncal lleva varias VLAN con etiqueta 802.1Q" alto="250" >}}
+nodos:
+  - {id: a1, x: 70, y: 50, t: "PC A1", sub: "VLAN 10", w: 100, h: 40, c: 1}
+  - {id: a2, x: 70, y: 130, t: "PC A2", sub: "VLAN 20", w: 100, h: 40, c: 2}
+  - {id: s1, x: 230, y: 90, t: "Switch 1", w: 100, h: 54, c: 5}
+  - {id: s2, x: 450, y: 90, t: "Switch 2", w: 100, h: 54, c: 5}
+  - {id: b1, x: 590, y: 50, t: "PC B1", sub: "VLAN 10", w: 100, h: 40, c: 1}
+  - {id: b2, x: 590, y: 130, t: "PC B2", sub: "VLAN 20", w: 100, h: 40, c: 2}
+  - {id: tr, x: 340, y: 175, t: "enlace troncal (todas las VLAN)", forma: texto, w: 260, h: 20}
+  - {id: nt, x: 340, y: 215, t: "", forma: texto, w: 560, h: 20}
+flechas:
+  - {id: f1, de: a1, a: s1, sin: true}
+  - {id: f2, de: a2, a: s1, sin: true}
+  - {id: f3, de: s1, a: s2, sin: true}
+  - {id: f4, de: s2, a: b1, sin: true}
+  - {id: f5, de: s2, a: b2, sin: true}
+pasos:
+  - texto: "Dos plantas, dos conmutadores y **dos VLAN** (10 y 20) en cada uno. Un solo cable entre ellos."
+    mostrar: [a1, a2, s1, s2, b1, b2, f1, f2, f3, f4, f5, tr, nt]
+  - texto: "El PC A1 (VLAN 10) envía una trama normal, sin etiqueta. El puerto de acceso del switch 1 sabe que pertenece a la VLAN 10."
+    cambiar: {nt: "puerto de acceso: la trama no lleva etiqueta"}
+    viaje: [{de: a1, a: s1, t: "trama", c: 1}]
+  - texto: "Para cruzar el **troncal**, el switch 1 le **inserta una etiqueta 802.1Q** con el número de VLAN (10)."
+    cambiar: {nt: "troncal: la trama lleva etiqueta VLAN 10"}
+    resaltar: [f3]
+    viaje: [{de: s1, a: s2, t: "VLAN 10", c: 1}]
+  - texto: "El switch 2 lee la etiqueta, **la quita** y entrega la trama solo por puertos de la VLAN 10: a B1, no a B2."
+    cambiar: {nt: "puerto de acceso: etiqueta quitada"}
+    resaltar: [b1]
+    viaje: [{de: s2, a: b1, t: "trama", c: 1}]
+  - texto: "El tráfico de la VLAN 20 hace lo mismo con la etiqueta 20. Las VLAN **no se ven entre sí**: para comunicarlas hace falta un router (*router on a stick* o un switch de capa 3)."
+    cambiar: {nt: "VLAN 10 y VLAN 20 comparten cable pero no tráfico"}
+    resaltar: [a2, b2]
+    viaje: [{de: a2, a: s1, t: "trama", c: 2, dur: 700}, {de: s1, a: s2, t: "VLAN 20", c: 2, tras: 750, dur: 800}, {de: s2, a: b2, t: "trama", c: 2, tras: 1600, dur: 700}]
+{{< /animacion >}}
+
 ## 4. Enrutamiento entre VLAN
 
 Cada VLAN es una red IP distinta (en Hortanova, la 10 es `10.20.0.128/26` y la 20 `10.20.0.192/27`). Para que un equipo de la VLAN 10 hable con uno de la 20 hace falta **un dispositivo de capa 3**.

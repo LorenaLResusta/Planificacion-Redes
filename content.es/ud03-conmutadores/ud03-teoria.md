@@ -189,6 +189,36 @@ SW-OFI(config)# mac address-table aging-time 600
 
 Las entradas **estáticas** no caducan y fijan una MAC a un puerto (por ejemplo, un servidor). Si ves **muchas MAC detrás de un puerto de acceso**, detrás hay otro conmutador (o alguien está inundando la tabla).
 
+{{< animacion titulo="El conmutador aprende las direcciones MAC" alto="260" >}}
+nodos:
+  - {id: sw, x: 320, y: 100, t: "Conmutador", sub: "tabla MAC vacía", w: 190, h: 60, c: 5}
+  - {id: a, x: 80, y: 60, t: "PC A", sub: "MAC aa:aa · puerto 1", forma: pc, w: 120, h: 62, c: 1}
+  - {id: b, x: 80, y: 190, t: "PC B", sub: "MAC bb:bb · puerto 2", forma: pc, w: 120, h: 62, c: 2}
+  - {id: c, x: 560, y: 60, t: "PC C", sub: "puerto 3", forma: pc, w: 110, h: 62, c: 3}
+  - {id: d, x: 560, y: 190, t: "PC D", sub: "puerto 4", forma: pc, w: 110, h: 62, c: 4}
+flechas:
+  - {id: f1, de: a, a: sw, sin: true}
+  - {id: f2, de: b, a: sw, sin: true}
+  - {id: f3, de: c, a: sw, sin: true}
+  - {id: f4, de: d, a: sw, sin: true}
+pasos:
+  - texto: "Al arrancar, el conmutador **no sabe** qué hay en cada puerto: su tabla de direcciones MAC está vacía."
+    mostrar: [sw, a, b, c, d, f1, f2, f3, f4]
+  - texto: "A envía una trama a B. El conmutador **aprende**: «`aa:aa` está en el puerto 1» (mira la MAC **origen**)."
+    cambiar: {sw: {sub: "aa:aa → puerto 1"}}
+    resaltar: [a, sw]
+    viaje: [{de: a, a: sw, t: "A → B", c: 1}]
+  - texto: "No conoce a B, así que **inunda**: reenvía la trama por todos los demás puertos. Solo B la acepta."
+    viaje: [{de: sw, a: b, t: "A → B", c: 1}, {de: sw, a: c, t: "A → B", c: 1}, {de: sw, a: d, t: "A → B", c: 1}]
+  - texto: "B responde a A. El conmutador aprende también a B (puerto 2)…"
+    cambiar: {sw: {sub: "aa:aa → 1 · bb:bb → 2"}}
+    resaltar: [b, sw]
+    viaje: [{de: b, a: sw, t: "B → A", c: 2}]
+  - texto: "…y como ya conoce a A, reenvía **solo por el puerto 1**. C y D no ven nada. Así un conmutador separa el tráfico, a diferencia de un concentrador."
+    resaltar: [a]
+    viaje: [{de: sw, a: a, t: "B → A", c: 2}]
+{{< /animacion >}}
+
 ## 6. Seguridad de puerto
 
 Un ataque de **inundación de la tabla MAC** llena la tabla con miles de MAC falsas: el conmutador ya no sabe dónde está cada equipo e inunda todo, y el atacante ve el tráfico ajeno. La **seguridad de puerto** (*port security*) limita qué MAC y cuántas se admiten en cada puerto de acceso.

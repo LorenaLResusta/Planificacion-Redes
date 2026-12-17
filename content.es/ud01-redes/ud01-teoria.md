@@ -191,6 +191,40 @@ La dirección IP de origen y destino **no cambia** en todo el viaje (salvo NAT, 
 - En **OSI**, las mismas funciones se reparten en siete capas; sesión y presentación, que TCP/IP deja dentro de la aplicación, están separadas.
 - Otras arquitecturas históricas (IPX/SPX de Novell, AppleTalk, SNA de IBM) seguían la misma idea de capas con protocolos propios. Hoy prácticamente todo es TCP/IP.
 
+{{< animacion titulo="Encapsulación: cada capa añade su cabecera" alto="250" >}}
+nodos:
+  - {id: l5, x: 140, y: 40, t: "Aplicación", sub: "Datos", w: 200, h: 36, c: 1}
+  - {id: l4, x: 140, y: 85, t: "Transporte", sub: "Segmento (puertos)", w: 200, h: 36, c: 2}
+  - {id: l3, x: 140, y: 130, t: "Red", sub: "Paquete (IP)", w: 200, h: 36, c: 3}
+  - {id: l2, x: 140, y: 175, t: "Enlace", sub: "Trama (MAC)", w: 200, h: 36, c: 4}
+  - {id: l1, x: 140, y: 220, t: "Física", sub: "Bits", w: 200, h: 36, c: 5}
+  - {id: d, x: 470, y: 40, t: "DATOS", w: 220, h: 34, c: 1}
+  - {id: s, x: 470, y: 85, t: "TCP │ DATOS", w: 220, h: 34, c: 2}
+  - {id: p, x: 470, y: 130, t: "IP │ TCP │ DATOS", w: 220, h: 34, c: 3}
+  - {id: t, x: 470, y: 175, t: "MAC │ IP │ TCP │ DATOS │ FCS", w: 270, h: 34, c: 4}
+  - {id: b, x: 470, y: 220, t: "010011010110…", w: 220, h: 34, c: 5}
+pasos:
+  - texto: "Enviamos una página web. La aplicación genera los **datos** y los entrega a la capa de transporte."
+    mostrar: [l5, l4, l3, l2, l1, d]
+    resaltar: [l5, d]
+  - texto: "**Transporte** añade su cabecera (puertos origen y destino): ya es un **segmento**."
+    mostrar: [s]
+    resaltar: [l4, s]
+    viaje: [{de: d, a: s, t: "+TCP", c: 2}]
+  - texto: "**Red** añade la cabecera IP (direcciones origen y destino): ahora es un **paquete**."
+    mostrar: [p]
+    resaltar: [l3, p]
+    viaje: [{de: s, a: p, t: "+IP", c: 3}]
+  - texto: "**Enlace** añade la MAC y un código de comprobación al final: una **trama**."
+    mostrar: [t]
+    resaltar: [l2, t]
+    viaje: [{de: p, a: t, t: "+MAC", c: 4}]
+  - texto: "La capa **física** lo convierte en bits (señales eléctricas, luz u ondas). El receptor hace el camino inverso, **quitando una cabecera por capa**."
+    mostrar: [b]
+    resaltar: [l1, b]
+    viaje: [{de: t, a: b, t: "bits", c: 5}]
+{{< /animacion >}}
+
 ## 5. Elementos de una red
 
 Los **elementos funcionales** de una red son los que intervienen en la comunicación:
