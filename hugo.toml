@@ -1,0 +1,48 @@
+# Sitio Hugo de los apuntes de Planificación y administración de redes (0370) · 1.º ASIR
+# En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
+baseURL = "https://lorenalresusta.github.io/Planificacion-Redes/"
+locale = "es-es"
+title = "Planificación y administración de redes · 1.º ASIR"
+theme = "hugo-book"
+copyright = "Apuntes del módulo 0370 Planificación y administración de redes · Curso 2026/27"
+
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[menu]
+  [[menu.after]]
+    name = "Cisco Packet Tracer"
+    url = "https://www.netacad.com/cisco-packet-tracer"
+    weight = 10
+  [[menu.after]]
+    name = "Wireshark"
+    url = "https://www.wireshark.org/docs/wsug_html_chunked/"
+    weight = 20
+  [[menu.after]]
+    name = "RFC Editor"
+    url = "https://www.rfc-editor.org/"
+    weight = 30
