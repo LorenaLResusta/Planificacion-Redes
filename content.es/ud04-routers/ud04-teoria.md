@@ -148,6 +148,37 @@ Cada entrada tiene: **origen** (C, L, S, O…), **red de destino/prefijo**, **[d
 | RIP | 120 |
 | Desconocida (no se usa) | 255 |
 
+{{< animacion titulo="Cómo decide un router por dónde reenviar" alto="260" >}}
+nodos:
+  - {id: pc, x: 60, y: 120, t: "PC", sub: "10.20.0.10", forma: pc, w: 90, h: 60, c: 1}
+  - {id: r, x: 270, y: 120, t: "Router R1", sub: "tabla de rutas", w: 150, h: 60, c: 5}
+  - {id: rn, x: 500, y: 40, t: "R2", sub: "192.168.50.2", w: 100, h: 44, c: 3}
+  - {id: web, x: 500, y: 120, t: "Red 172.16.0.0/16", w: 150, h: 44, c: 2}
+  - {id: isp, x: 500, y: 200, t: "Internet", sub: "0.0.0.0/0", w: 130, h: 44, c: 4}
+  - {id: tab, x: 270, y: 230, t: "", forma: texto, w: 520, h: 20}
+flechas:
+  - {id: f0, de: pc, a: r, sin: true}
+  - {id: f1, de: r, a: rn, discont: true}
+  - {id: f2, de: r, a: web, discont: true}
+  - {id: f3, de: r, a: isp, discont: true}
+pasos:
+  - texto: "R1 tiene tres salidas. Su **tabla de rutas** dice por cuál enviar cada destino."
+    mostrar: [pc, r, rn, web, isp, f0, f1, f2, f3, tab]
+    cambiar: {tab: "172.16.0.0/16 → directa · 10.30.0.0/16 → R2 · 0.0.0.0/0 → Internet"}
+  - texto: "El PC envía un paquete a `172.16.4.9`. El router mira la IP **destino**."
+    resaltar: [pc]
+    viaje: [{de: pc, a: r, t: "→ 172.16.4.9", c: 1}]
+  - texto: "Busca en la tabla la ruta que **mejor coincide** (la de máscara más larga): `172.16.0.0/16`, red conectada. Lo entrega por ahí."
+    resaltar: [web, f2]
+    viaje: [{de: r, a: web, t: "→ 172.16.4.9", c: 1}]
+  - texto: "Otro paquete, a `10.30.5.5`: coincide con una ruta estática y se envía al **siguiente salto**, R2."
+    resaltar: [rn, f1]
+    viaje: [{de: pc, a: r, t: "→ 10.30.5.5", c: 2, dur: 800}, {de: r, a: rn, t: "→ 10.30.5.5", c: 2, tras: 850}]
+  - texto: "Si ninguna ruta coincide, usa la **ruta por defecto** `0.0.0.0/0`. Sin ruta por defecto, el paquete se descarta (*destination unreachable*)."
+    resaltar: [isp, f3]
+    viaje: [{de: pc, a: r, t: "→ 8.8.8.8", c: 3, dur: 800}, {de: r, a: isp, t: "→ 8.8.8.8", c: 3, tras: 850}]
+{{< /animacion >}}
+
 ## 6. Rutas estáticas
 
 Una **ruta estática** la escribe el administrador: «para llegar a tal red, envía al siguiente salto X (o por la interfaz Y)».

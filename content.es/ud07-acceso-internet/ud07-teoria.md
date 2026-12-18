@@ -70,6 +70,35 @@ sequenceDiagram
 
 También se distingue por qué dirección cambia: **NAT de origen** (SNAT: lo que sale cambia su origen; PAT es SNAT) y **NAT de destino** (DNAT: lo que entra cambia su destino; la redirección de puertos es DNAT).
 
+{{< animacion titulo="NAT con sobrecarga (PAT): muchos equipos, una IP pública" alto="250" >}}
+nodos:
+  - {id: p1, x: 70, y: 60, t: "PC 1", sub: "192.168.1.10", forma: pc, w: 110, h: 62, c: 1}
+  - {id: p2, x: 70, y: 160, t: "PC 2", sub: "192.168.1.11", forma: pc, w: 110, h: 62, c: 2}
+  - {id: r, x: 300, y: 110, t: "Router NAT", sub: "IP pública 203.0.113.5", w: 190, h: 64, c: 5}
+  - {id: web, x: 560, y: 110, t: "Servidor web", sub: "198.51.100.7:80", w: 150, h: 60, c: 3}
+  - {id: tab, x: 300, y: 215, t: "", forma: texto, w: 600, h: 20}
+flechas:
+  - {id: f1, de: p1, a: r, sin: true}
+  - {id: f2, de: p2, a: r, sin: true}
+  - {id: f3, de: r, a: web, sin: true}
+pasos:
+  - texto: "Los equipos usan direcciones **privadas** (no se enrutan en Internet). El router tiene **una sola IP pública**."
+    mostrar: [p1, p2, r, web, f1, f2, f3, tab]
+  - texto: "PC 1 pide una web. Sale con IP origen `192.168.1.10:51000`."
+    cambiar: {tab: "Tabla NAT: (vacía)"}
+    viaje: [{de: p1, a: r, t: "192.168.1.10:51000", c: 1, dur: 1000}]
+  - texto: "El router **traduce** el origen a su IP pública con un puerto propio, y **apunta la correspondencia** en la tabla NAT."
+    cambiar: {tab: "192.168.1.10:51000 ⇄ 203.0.113.5:40001"}
+    resaltar: [r]
+    viaje: [{de: r, a: web, t: "203.0.113.5:40001", c: 5, dur: 1000}]
+  - texto: "PC 2 hace lo mismo a la vez: misma IP pública, **otro puerto**. Así el router distingue a cada equipo."
+    cambiar: {tab: "…:51000 ⇄ 203.0.113.5:40001 · 192.168.1.11:52000 ⇄ 203.0.113.5:40002"}
+    viaje: [{de: p2, a: r, t: ":52000", c: 2, dur: 700}, {de: r, a: web, t: ":40002", c: 5, tras: 750, dur: 900}]
+  - texto: "La respuesta llega a `…:40001`. Consultando su tabla, el router la **devuelve al PC 1**. Un tráfico que nadie pidió, sin entrada en la tabla, no entra: NAT actúa también como un cortafuegos básico."
+    resaltar: [p1]
+    viaje: [{de: web, a: r, t: "→ :40001", c: 3, dur: 900}, {de: r, a: p1, t: "→ 192.168.1.10", c: 1, tras: 950, dur: 900}]
+{{< /animacion >}}
+
 ## 3. Ventajas e inconvenientes de NAT
 
 | Ventajas | Inconvenientes |
