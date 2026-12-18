@@ -27,9 +27,11 @@ bookToc: true
 
 {{< practica num="6.1" tipo="Guiada" duracion="3 h" nivel="2" ra="RA6: d, e" entorno="Papel · hoja de cálculo · calculadora de la UD02" entrega="p6_1.md" >}}
 
+{{< teoria "6.1" >}}
+
 #### Objetivo
 
-Valorar cuándo hace falta VLSM y repartir un bloque en subredes de distintos tamaños sin solapes ni desperdicio innecesario.
+Valorar cuándo hace falta {{< g "vlsm" "VLSM" >}} y repartir un bloque en subredes de distintos tamaños sin solapes ni desperdicio innecesario.
 
 #### Desarrollo
 
@@ -55,6 +57,8 @@ Valorar cuándo hace falta VLSM y repartir un bloque en subredes de distintos ta
 
 {{< practica num="6.2" tipo="Guiada" duracion="2 h" nivel="2" ra="RA6: f" entorno="Papel · Packet Tracer" entrega="p6_2.md + p6_2.pkt" >}}
 
+{{< teoria "6.2" >}}
+
 #### Objetivo
 
 Calcular rutas resumidas y comprobar su efecto en las tablas de rutas.
@@ -64,8 +68,8 @@ Calcular rutas resumidas y comprobar su efecto en las tablas de rutas.
 {{% steps %}}
 
 1. **Calcula** el resumen más ajustado de cada grupo: (a) `10.1.4.0/24` a `10.1.7.0/24`; (b) `192.168.16.0/24` a `192.168.23.0/24`; (c) `172.20.32.0/26`, `.64/26`, `.96/26` y `.128/26` (¿se pueden resumir todas en una sola ruta exacta?).
-2. **Comprueba** con binario cada resumen y di qué redes **de más** incluye, si alguna.
-3. **En Packet Tracer.** Dos routers: R-A con ocho LAN *loopback* `192.168.16.1/24` a `192.168.23.1/24` (`interface loopback 0` … `7`) y R-B unido por un enlace. En R-B escribe primero **ocho** rutas estáticas, y después sustitúyelas por **una** resumida. Compara `show ip route` en los dos casos.
+2. **Comprueba** con {{< g "binario" "binario" >}} cada resumen y di qué redes **de más** incluye, si alguna.
+3. **En Packet Tracer.** Dos {{< g "router" "routers" >}}: R-A con ocho LAN *loopback* `192.168.16.1/24` a `192.168.23.1/24` (`interface loopback 0` … `7`) y R-B unido por un enlace. En R-B escribe primero **ocho** {{< g "rutaestatica" "rutas estáticas" >}}, y después sustitúyelas por **una** resumida. Compara `show ip route` en los dos casos.
 4. **Hortanova.** Escribe la ruta que necesitaría el router del operador para llegar a todas las redes privadas de la cooperativa con una sola entrada (aunque en la realidad no se use, por ser privadas: UD07).
 
 {{% /steps %}}
@@ -82,18 +86,20 @@ Calcular rutas resumidas y comprobar su efecto en las tablas de rutas.
 
 {{< practica num="6.3" tipo="Guiada" duracion="2,5 h" nivel="1" ra="RA6: a" entorno="Packet Tracer" entrega="p6_3.pkt + p6_3.md" >}}
 
+{{< teoria "6.3" >}}
+
 #### Objetivo
 
-Configurar RIPv1 y comprobar por qué no sirve para redes con VLSM o discontinuas.
+Configurar {{< g "rip" "RIPv1" >}} y comprobar por qué no sirve para redes con {{< g "vlsm" "VLSM" >}} o discontinuas.
 
 #### Desarrollo
 
 {{% steps %}}
 
-1. **Red con clase.** Tres routers en línea (R1-R2-R3) con LAN `192.168.1.0/24`, `192.168.2.0/24` y `192.168.3.0/24`, y enlaces `192.168.12.0/24` y `192.168.23.0/24`. Sin rutas estáticas.
-2. **RIPv1.** En cada router: `router rip`, `network` de cada red conectada. Comprueba con `show ip route` las rutas `R` y su métrica en saltos, y con `show ip protocols` la versión y los temporizadores.
+1. **Red con clase.** Tres {{< g "router" "routers" >}} en línea (R1-R2-R3) con LAN `192.168.1.0/24`, `192.168.2.0/24` y `192.168.3.0/24`, y enlaces `192.168.12.0/24` y `192.168.23.0/24`. Sin {{< g "rutaestatica" "rutas estáticas" >}}.
+2. **RIPv1.** En cada router: `router rip`, `network` de cada red conectada. Comprueba con `show ip route` las rutas `R` y su {{< g "metrica" "métrica" >}} en saltos, y con `show ip protocols` la versión y los temporizadores.
 3. **Mira los anuncios.** `debug ip rip` durante un minuto: ¿cada cuánto se envían? ¿a qué dirección? ¿Llevan máscara?
-4. **Rompe con VLSM.** Cambia la red: LAN de R1 `10.1.1.0/24`, LAN de R3 `10.3.3.0/24` (red `10.0.0.0` **discontinua**, separada por los enlaces `192.168.x.0`). ¿Qué aprende R2? Haz ping desde R1 a la LAN de R3 y explica el resultado.
+4. **Rompe con VLSM.** Cambia la red: LAN de R1 `10.1.1.0/24`, LAN de R3 `10.3.3.0/24` (red `10.0.0.0` **discontinua**, separada por los enlaces `192.168.x.0`). ¿Qué aprende R2? Haz {{< g "icmp" "ping" >}} desde R1 a la LAN de R3 y explica el resultado.
 5. **Convergencia.** Con un ping continuo, apaga la LAN de R3 y cronometra cuánto tarda R1 en enterarse. Relaciónalo con los temporizadores de RIP.
 
 {{% /steps %}}
@@ -111,19 +117,21 @@ Configurar RIPv1 y comprobar por qué no sirve para redes con VLSM o discontinua
 
 {{< practica num="6.4" tipo="Guiada" duracion="3 h" nivel="2" ra="RA6: b" entorno="Packet Tracer" entrega="p6_4.pkt + p6_4.md" >}}
 
+{{< teoria "6.4" >}}
+
 #### Objetivo
 
-Configurar RIPv2 sin resumen automático en una red con VLSM y con interfaces pasivas.
+Configurar {{< g "rip" "RIPv2" >}} sin resumen automático en una red con {{< g "vlsm" "VLSM" >}} y con interfaces pasivas.
 
 #### Desarrollo
 
 {{% steps %}}
 
-1. **Las tres sedes.** Parte de tu red de la [práctica 4.5](/ud04-routers/ud04-practicas/) (R-ALZ, R-SUE, R-VAL y el ISP) y **borra todas las rutas estáticas** excepto la ruta por defecto de R-ALZ hacia el ISP.
-2. **RIPv2.** En los tres routers de Hortanova: `version 2`, `no auto-summary`, `network 10.0.0.0` y `passive-interface` en las interfaces de las LAN.
-3. **Comprueba** `show ip route rip`, `show ip protocols` y un ping entre todas las LAN. Con `debug ip rip` comprueba que ahora los anuncios llevan máscara y van a `224.0.0.9`.
+1. **Las tres sedes.** Parte de tu red de la [práctica 4.5](/ud04-routers/ud04-practicas/) (R-ALZ, R-SUE, R-VAL y el ISP) y **borra todas las {{< g "rutaestatica" "rutas estáticas" >}}** excepto la ruta por defecto de R-ALZ hacia el ISP.
+2. **RIPv2.** En los tres {{< g "router" "routers" >}} de Hortanova: `version 2`, `no auto-summary`, `network 10.0.0.0` y `passive-interface` en las interfaces de las LAN.
+3. **Comprueba** `show ip route rip`, `show ip protocols` y un {{< g "icmp" "ping" >}} entre todas las LAN. Con `debug ip rip` comprueba que ahora los anuncios llevan máscara y van a `224.0.0.9`.
 4. **Ruta por defecto por RIP.** En R-ALZ, `default-information originate`. ¿Aparece en R-SUE y R-VAL?
-5. **Caminos alternativos.** En el triángulo, apaga el enlace R-ALZ–R-SUE y observa cómo R-SUE aprende el camino por R-VAL (métrica 2). ¿Cuánto tarda?
+5. **Caminos alternativos.** En el triángulo, apaga el enlace R-ALZ–R-SUE y observa cómo R-SUE aprende el camino por R-VAL ({{< g "metrica" "métrica" >}} 2). ¿Cuánto tarda?
 6. **Pasivas.** Quita la interfaz pasiva de una LAN y captura en un PC de esa LAN: ¿qué recibe? ¿Por qué es mala idea?
 
 {{% /steps %}}
@@ -142,19 +150,21 @@ Configurar RIPv2 sin resumen automático en una red con VLSM y con interfaces pa
 
 {{< practica num="6.5" tipo="Reto" duracion="2,5 h" nivel="3" ra="RA6: c" entorno="Packet Tracer · archivo p6_5_reto.pkt" entrega="p6_5.md" >}}
 
+{{< teoria "6.5" >}}
+
 #### Objetivo
 
-Diagnosticar fallos en una red con RIP usando solo comandos.
+Diagnosticar fallos en una red con {{< g "rip" "RIP" >}} usando solo comandos.
 
 #### Enunciado
 
-Una red de cinco routers con RIP tiene **cinco averías**: un router en RIPv1 entre routers RIPv2, un `network` que no cubre una interfaz, una interfaz pasiva hacia un vecino, `auto-summary` activo con una red discontinua y una LAN que queda a **16 saltos**. Para cada una: síntoma, comandos (con la línea delatora), solución y comprobación. Tiempo: **2 horas**.
+Una red de cinco {{< g "router" "routers" >}} con RIP tiene **cinco averías**: un router en RIPv1 entre routers RIPv2, un `network` que no cubre una interfaz, una interfaz pasiva hacia un vecino, `auto-summary` activo con una red discontinua y una LAN que queda a **16 saltos**. Para cada una: síntoma, comandos (con la línea delatora), solución y comprobación. Tiempo: **2 horas**.
 
 #### Pistas
 
 - `show ip protocols` dice la versión que envía y recibe cada interfaz, las redes y las pasivas.
 - `debug ip rip` muestra si llegan anuncios y si se ignoran («ignored v1 packet»).
-- Una ruta con métrica 16 es una ruta inalcanzable.
+- Una ruta con {{< g "metrica" "métrica" >}} 16 es una ruta inalcanzable.
 
 #### Lista de comprobación
 
@@ -167,9 +177,11 @@ Una red de cinco routers con RIP tiene **cinco averías**: un router en RIPv1 en
 
 {{< practica num="6.6" tipo="Guiada" duracion="4 h" nivel="2" ra="RA6: g" entorno="Packet Tracer" entrega="p6_6.pkt + p6_6.md" >}}
 
+{{< teoria "6.6" >}}
+
 #### Objetivo
 
-Sustituir RIP por OSPF en las tres sedes, ajustar el coste y el router ID y comprobar las adyacencias y la convergencia.
+Sustituir {{< g "rip" "RIP" >}} por {{< g "ospf" "OSPF" >}} en las tres sedes, ajustar el coste y el {{< g "router" "router" >}} ID y comprobar las adyacencias y la convergencia.
 
 #### Desarrollo
 
@@ -180,7 +192,7 @@ Sustituir RIP por OSPF en las tres sedes, ajustar el coste y el router ID y comp
 3. **Vecinos.** `show ip ospf neighbor` en cada router: anota el estado de cada vecino. Con `show ip ospf interface brief`, el coste de cada interfaz.
 4. **Rutas.** `show ip route ospf`: ¿qué coste tiene cada ruta? En el triángulo, ¿por dónde va R-SUE a la LAN de València? Cambia el coste de un enlace (`ip ospf cost`) para forzar el otro camino y compruébalo con `tracert`.
 5. **El Hello en la simulación.** En modo simulación, filtra **OSPF** y abre un Hello: busca el router ID, el área, los temporizadores y la lista de vecinos.
-6. **Convergencia.** Con un ping continuo, apaga el enlace R-ALZ–R-SUE. Compara el tiempo de recuperación con el que mediste en RIP.
+6. **Convergencia.** Con un {{< g "icmp" "ping" >}} continuo, apaga el enlace R-ALZ–R-SUE. Compara el tiempo de recuperación con el que mediste en RIP.
 7. **Adyacencia rota.** Cambia el Hello de una interfaz (`ip ospf hello-interval 5`) en un solo extremo. ¿Qué pasa con el vecino? Diagnostícalo con `show ip ospf interface` y déjalo bien.
 
 {{% /steps %}}
@@ -199,15 +211,17 @@ Sustituir RIP por OSPF en las tres sedes, ajustar el coste y el router ID y comp
 
 {{< practica num="6.7" tipo="Guiada" duracion="2 h" nivel="2" ra="RA6: h" entorno="Packet Tracer" entrega="p6_7.pkt + p6_7.md" >}}
 
+{{< teoria "6.7" >}}
+
 #### Objetivo
 
-Hacer que todas las sedes salgan a Internet por R-ALZ propagando la ruta por defecto con OSPF.
+Hacer que todas las sedes salgan a Internet por R-ALZ propagando la ruta por defecto con {{< g "ospf" "OSPF" >}}.
 
 #### Desarrollo
 
 {{% steps %}}
 
-1. **Punto de partida.** R-ALZ tiene `ip route 0.0.0.0 0.0.0.0 198.51.100.1`. R-SUE y R-VAL no tienen ninguna ruta estática. Desde PC-SUE, ping al servidor de Internet `192.0.2.10`: falla. ¿Por qué?
+1. **Punto de partida.** R-ALZ tiene `ip route 0.0.0.0 0.0.0.0 198.51.100.1`. R-SUE y R-VAL no tienen ninguna {{< g "rutaestatica" "ruta estática" >}}. Desde PC-SUE, {{< g "icmp" "ping" >}} al servidor de Internet `192.0.2.10`: falla. ¿Por qué?
 2. **Propaga.** En R-ALZ, `default-information originate` dentro de `router ospf 1`.
 3. **Comprueba** en R-SUE y R-VAL la ruta `O*E2 0.0.0.0/0` y el *Gateway of last resort*. Repite el ping. (Recuerda que el ISP necesita la ruta de vuelta hasta la UD07.)
 4. **Sin salida.** Apaga el enlace de R-ALZ con el ISP. ¿Sigue anunciándose la ruta por defecto? ¿Y si usas `default-information originate always`? Explica qué opción es mejor y por qué.
@@ -228,17 +242,19 @@ Hacer que todas las sedes salgan a Internet por R-ALZ propagando la ruta por def
 
 {{< practica num="6.8" tipo="Autónoma" duracion="2 h" nivel="3" ra="RA6: g" entorno="Debian 13 · FRRouting · VirtualBox" entrega="p6_8.md + configuraciones" >}}
 
+{{< teoria "6.8" >}}
+
 #### Objetivo
 
-Comprobar que OSPF es un estándar abierto: hacer que dos routers Linux con FRRouting formen adyacencia y se intercambien rutas.
+Comprobar que {{< g "ospf" "OSPF" >}} es un estándar abierto: hacer que dos {{< g "router" "routers" >}} Linux con FRRouting formen adyacencia y se intercambien rutas.
 
 #### Enunciado
 
 Dos máquinas Debian 13 (R-LNX1 y R-LNX2) con dos interfaces cada una: una red interna común `10.20.1.64/30` y una LAN propia en cada una (`10.20.2.0/24` y `10.20.3.0/24`, con un cliente Debian detrás). Sigue estos pasos generales:
 
 1. Instala FRRouting (`sudo apt install frr`), activa `ospfd=yes` en `/etc/frr/daemons` y el reenvío de paquetes (`net.ipv4.ip_forward=1` en `/etc/sysctl.d/`).
-2. Configura OSPF con `vtysh` (la consola de FRR, con sintaxis tipo IOS): router ID, las dos redes en el área 0 y la LAN como pasiva.
-3. Comprueba con `vtysh -c "show ip ospf neighbor"` y `ip route` (las rutas aprendidas aparecen como `proto ospf`) y con ping entre los clientes.
+2. Configura OSPF con `vtysh` (la consola de FRR, con sintaxis tipo {{< g "ios" "IOS" >}}): router ID, las dos redes en el área 0 y la LAN como pasiva.
+3. Comprueba con `vtysh -c "show ip ospf neighbor"` y `ip route` (las rutas aprendidas aparecen como `proto ospf`) y con {{< g "icmp" "ping" >}} entre los clientes.
 
 #### Pistas
 
@@ -258,9 +274,9 @@ Dos máquinas Debian 13 (R-LNX1 y R-LNX2) con dos interfaces cada una: una red i
 
 {{< practica etiqueta="Proyecto" num="UD06" tipo="Proyecto" duracion="2 h" nivel="2" ra="RA6: e, g, h" entorno="Packet Tracer" entrega="hortanova_ud06.pkt + tablas de rutas" >}}
 
-Amplía la red del proyecto con **R-SUE** (oficina de Sueca) y **R-VAL** (tienda de València) unidos en triángulo con R-ALZ según el [plan de referencia](/guia/proyecto-hortanova/#plan-de-referencia), que ya está hecho con VLSM. Entrega:
+Amplía la red del proyecto con **R-SUE** (oficina de Sueca) y **R-VAL** (tienda de València) unidos en triángulo con R-ALZ según el [plan de referencia](/guia/proyecto-hortanova/#plan-de-referencia), que ya está hecho con {{< g "vlsm" "VLSM" >}}. Entrega:
 
-1. **OSPF** de área única en los tres routers y en SW-CORE, con router ID fijo, referencia de ancho de banda a 10 Gb/s e interfaces pasivas en las LAN.
+1. **{{< g "ospf" "OSPF" >}}** de área única en los tres {{< g "router" "routers" >}} y en SW-CORE, con router ID fijo, referencia de ancho de banda a 10 Gb/s e interfaces pasivas en las LAN.
 2. La **ruta por defecto** propagada desde R-ALZ.
-3. DHCP para Sueca y València (centralizado en R-ALZ con relay o local, justifica tu elección).
+3. {{< g "dhcp" "DHCP" >}} para Sueca y València (centralizado en R-ALZ con relay o local, justifica tu elección).
 4. Las salidas de `show ip ospf neighbor` y `show ip route` de cada router y una prueba de que, si cae un enlace del triángulo, todas las sedes siguen comunicadas.

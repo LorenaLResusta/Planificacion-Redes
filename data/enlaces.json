@@ -1,0 +1,936 @@
+{
+ "teoria": {
+  "ud01-redes/ud01-teoria#1": {
+   "t": "Por qué las redes no dejan de crecer",
+   "a": "1-por-qué-las-redes-no-dejan-de-crecer",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "1"
+  },
+  "ud01-redes/ud01-teoria#2": {
+   "t": "Tipos de red",
+   "a": "2-tipos-de-red",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "2"
+  },
+  "ud01-redes/ud01-teoria#3": {
+   "t": "Medios de transmisión",
+   "a": "3-medios-de-transmisión",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "3"
+  },
+  "ud01-redes/ud01-teoria#4": {
+   "t": "Arquitecturas de red y protocolos",
+   "a": "4-arquitecturas-de-red-y-protocolos",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "4"
+  },
+  "ud01-redes/ud01-teoria#5": {
+   "t": "Elementos de una red",
+   "a": "5-elementos-de-una-red",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "5"
+  },
+  "ud01-redes/ud01-teoria#6": {
+   "t": "Dispositivos de interconexión por capa",
+   "a": "6-dispositivos-de-interconexión-por-capa",
+   "p": "ud01-redes/ud01-teoria",
+   "n": "6"
+  },
+  "ud02-integracion/ud02-teoria#1": {
+   "t": "Ethernet (IEEE 802.3)",
+   "a": "1-ethernet-ieee-8023",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "1"
+  },
+  "ud02-integracion/ud02-teoria#2": {
+   "t": "Redes inalámbricas (IEEE 802.11)",
+   "a": "2-redes-inalámbricas-ieee-80211",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "2"
+  },
+  "ud02-integracion/ud02-teoria#3": {
+   "t": "Cableado estructurado",
+   "a": "3-cableado-estructurado",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "3"
+  },
+  "ud02-integracion/ud02-teoria#4": {
+   "t": "Sistemas de numeración",
+   "a": "4-sistemas-de-numeración",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "4"
+  },
+  "ud02-integracion/ud02-teoria#5": {
+   "t": "Direccionamiento IPv4",
+   "a": "5-direccionamiento-ipv4",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "5"
+  },
+  "ud02-integracion/ud02-teoria#6": {
+   "t": "Direccionamiento IPv6",
+   "a": "6-direccionamiento-ipv6",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "6"
+  },
+  "ud02-integracion/ud02-teoria#7": {
+   "t": "Protocolos de apoyo: DHCP, ARP e ICMP",
+   "a": "7-protocolos-de-apoyo-dhcp-arp-e-icmp",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "7"
+  },
+  "ud02-integracion/ud02-teoria#8": {
+   "t": "Adaptadores de red",
+   "a": "8-adaptadores-de-red",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "8"
+  },
+  "ud02-integracion/ud02-teoria#9": {
+   "t": "Comprobar la conectividad",
+   "a": "9-comprobar-la-conectividad",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "9"
+  },
+  "ud02-integracion/ud02-teoria#10": {
+   "t": "Diseño jerárquico y documentación",
+   "a": "10-diseño-jerárquico-y-documentación",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "10"
+  },
+  "ud02-integracion/ud02-teoria#11": {
+   "t": "Monitorización con SNMP",
+   "a": "11-monitorización-con-snmp",
+   "p": "ud02-integracion/ud02-teoria",
+   "n": "11"
+  },
+  "ud03-conmutadores/ud03-teoria#1": {
+   "t": "Cómo trabaja un conmutador",
+   "a": "1-cómo-trabaja-un-conmutador",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "1"
+  },
+  "ud03-conmutadores/ud03-teoria#2": {
+   "t": "Conectar el conmutador y leer sus LED",
+   "a": "2-conectar-el-conmutador-y-leer-sus-led",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "2"
+  },
+  "ud03-conmutadores/ud03-teoria#3": {
+   "t": "Acceder a la configuración",
+   "a": "3-acceder-a-la-configuración",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "3"
+  },
+  "ud03-conmutadores/ud03-teoria#4": {
+   "t": "Archivos de configuración y sistema operativo",
+   "a": "4-archivos-de-configuración-y-sistema-operativo",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "4"
+  },
+  "ud03-conmutadores/ud03-teoria#5": {
+   "t": "La tabla de direcciones MAC",
+   "a": "5-la-tabla-de-direcciones-mac",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "5"
+  },
+  "ud03-conmutadores/ud03-teoria#6": {
+   "t": "Seguridad de puerto",
+   "a": "6-seguridad-de-puerto",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "6"
+  },
+  "ud03-conmutadores/ud03-teoria#7": {
+   "t": "Diagnóstico",
+   "a": "7-diagnóstico",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "7"
+  },
+  "ud03-conmutadores/ud03-teoria#8": {
+   "t": "Spanning Tree Protocol (STP)",
+   "a": "8-spanning-tree-protocol-stp",
+   "p": "ud03-conmutadores/ud03-teoria",
+   "n": "8"
+  },
+  "ud04-routers/ud04-teoria#1": {
+   "t": "Funciones y componentes",
+   "a": "1-funciones-y-componentes",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "1"
+  },
+  "ud04-routers/ud04-teoria#2": {
+   "t": "Secuencia de arranque",
+   "a": "2-secuencia-de-arranque",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "2"
+  },
+  "ud04-routers/ud04-teoria#3": {
+   "t": "Acceso y configuración básica",
+   "a": "3-acceso-y-configuración-básica",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "3"
+  },
+  "ud04-routers/ud04-teoria#4": {
+   "t": "Archivos de configuración",
+   "a": "4-archivos-de-configuración",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "4"
+  },
+  "ud04-routers/ud04-teoria#5": {
+   "t": "La tabla de rutas",
+   "a": "5-la-tabla-de-rutas",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "5"
+  },
+  "ud04-routers/ud04-teoria#6": {
+   "t": "Rutas estáticas",
+   "a": "6-rutas-estáticas",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "6"
+  },
+  "ud04-routers/ud04-teoria#7": {
+   "t": "Diagnóstico",
+   "a": "7-diagnóstico",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "7"
+  },
+  "ud04-routers/ud04-teoria#8": {
+   "t": "El router como servidor DHCP",
+   "a": "8-el-router-como-servidor-dhcp",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "8"
+  },
+  "ud04-routers/ud04-teoria#9": {
+   "t": "Filtrado de tráfico: listas de control de acceso",
+   "a": "9-filtrado-de-tráfico-listas-de-control-de-acceso",
+   "p": "ud04-routers/ud04-teoria",
+   "n": "9"
+  },
+  "ud05-vlan/ud05-teoria#1": {
+   "t": "Para qué sirven las VLAN",
+   "a": "1-para-qué-sirven-las-vlan",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "1"
+  },
+  "ud05-vlan/ud05-teoria#2": {
+   "t": "Crear VLAN y asignar puertos",
+   "a": "2-crear-vlan-y-asignar-puertos",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "2"
+  },
+  "ud05-vlan/ud05-teoria#3": {
+   "t": "Enlaces troncales 802.1Q",
+   "a": "3-enlaces-troncales-8021q",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "3"
+  },
+  "ud05-vlan/ud05-teoria#4": {
+   "t": "Enrutamiento entre VLAN",
+   "a": "4-enrutamiento-entre-vlan",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "4"
+  },
+  "ud05-vlan/ud05-teoria#5": {
+   "t": "Administración centralizada de VLAN: VTP",
+   "a": "5-administración-centralizada-de-vlan-vtp",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "5"
+  },
+  "ud05-vlan/ud05-teoria#6": {
+   "t": "Diagnóstico de VLAN",
+   "a": "6-diagnóstico-de-vlan",
+   "p": "ud05-vlan/ud05-teoria",
+   "n": "6"
+  },
+  "ud06-enrutamiento/ud06-teoria#1": {
+   "t": "VLSM: subredes de tamaños distintos",
+   "a": "1-vlsm-subredes-de-tamaños-distintos",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "1"
+  },
+  "ud06-enrutamiento/ud06-teoria#2": {
+   "t": "CIDR: agrupar redes",
+   "a": "2-cidr-agrupar-redes",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "2"
+  },
+  "ud06-enrutamiento/ud06-teoria#3": {
+   "t": "Enrutamiento estático frente a dinámico",
+   "a": "3-enrutamiento-estático-frente-a-dinámico",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "3"
+  },
+  "ud06-enrutamiento/ud06-teoria#4": {
+   "t": "Vector distancia y sus bucles",
+   "a": "4-vector-distancia-y-sus-bucles",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "4"
+  },
+  "ud06-enrutamiento/ud06-teoria#5": {
+   "t": "RIP",
+   "a": "5-rip",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "5"
+  },
+  "ud06-enrutamiento/ud06-teoria#6": {
+   "t": "OSPF",
+   "a": "6-ospf",
+   "p": "ud06-enrutamiento/ud06-teoria",
+   "n": "6"
+  },
+  "ud07-acceso-internet/ud07-teoria#1": {
+   "t": "Direcciones privadas y públicas",
+   "a": "1-direcciones-privadas-y-públicas",
+   "p": "ud07-acceso-internet/ud07-teoria",
+   "n": "1"
+  },
+  "ud07-acceso-internet/ud07-teoria#2": {
+   "t": "NAT: cómo funciona",
+   "a": "2-nat-cómo-funciona",
+   "p": "ud07-acceso-internet/ud07-teoria",
+   "n": "2"
+  },
+  "ud07-acceso-internet/ud07-teoria#3": {
+   "t": "Ventajas e inconvenientes de NAT",
+   "a": "3-ventajas-e-inconvenientes-de-nat",
+   "p": "ud07-acceso-internet/ud07-teoria",
+   "n": "3"
+  },
+  "ud07-acceso-internet/ud07-teoria#4": {
+   "t": "Configuración en el IOS",
+   "a": "4-configuración-en-el-ios",
+   "p": "ud07-acceso-internet/ud07-teoria",
+   "n": "4"
+  },
+  "ud07-acceso-internet/ud07-teoria#5": {
+   "t": "Tecnologías de acceso a redes públicas",
+   "a": "5-tecnologías-de-acceso-a-redes-públicas",
+   "p": "ud07-acceso-internet/ud07-teoria",
+   "n": "5"
+  }
+ },
+ "practicas": {
+  "1.1": {
+   "t": "Tu red, dibujada",
+   "a": "práctica-11--tu-red-dibujada",
+   "p": "ud01-redes/ud01-practicas",
+   "n": "1.1"
+  },
+  "1.2": {
+   "t": "Medios de transmisión en la mano",
+   "a": "práctica-12--medios-de-transmisión-en-la-mano",
+   "p": "ud01-redes/ud01-practicas",
+   "n": "1.2"
+  },
+  "1.3": {
+   "t": "Encapsulamiento con Wireshark",
+   "a": "práctica-13--encapsulamiento-con-wireshark",
+   "p": "ud01-redes/ud01-practicas",
+   "n": "1.3"
+  },
+  "1.4": {
+   "t": "Primer contacto con Packet Tracer",
+   "a": "práctica-14--primer-contacto-con-packet-tracer",
+   "p": "ud01-redes/ud01-practicas",
+   "n": "1.4"
+  },
+  "1.5": {
+   "t": "Cada dispositivo en su capa",
+   "a": "práctica-15--cada-dispositivo-en-su-capa",
+   "p": "ud01-redes/ud01-practicas",
+   "n": "1.5"
+  },
+  "2.1": {
+   "t": "Montar cables directos, cruzados y de consola",
+   "a": "práctica-21--montar-cables-directos-cruzados-y-de-consola",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.1"
+  },
+  "2.2": {
+   "t": "Comprobar los cables",
+   "a": "práctica-22--comprobar-los-cables",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.2"
+  },
+  "2.3": {
+   "t": "Subredes IPv4 a mano",
+   "a": "práctica-23--subredes-ipv4-a-mano",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.3"
+  },
+  "2.4": {
+   "t": "Adaptadores en Linux y Windows",
+   "a": "práctica-24--adaptadores-en-linux-y-windows",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.4"
+  },
+  "2.5": {
+   "t": "Una red inalámbrica segura",
+   "a": "práctica-25--una-red-inalámbrica-segura",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.5"
+  },
+  "2.6": {
+   "t": "Comprobar la conectividad con método",
+   "a": "práctica-26--comprobar-la-conectividad-con-método",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.6"
+  },
+  "2.7": {
+   "t": "IPv6 en la red local",
+   "a": "práctica-27--ipv6-en-la-red-local",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.7"
+  },
+  "2.8": {
+   "t": "El mapa físico y lógico",
+   "a": "práctica-28--el-mapa-físico-y-lógico",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.8"
+  },
+  "2.9": {
+   "t": "Vigilar la red con SNMP",
+   "a": "práctica-29--vigilar-la-red-con-snmp",
+   "p": "ud02-integracion/ud02-practicas",
+   "n": "2.9"
+  },
+  "3.1": {
+   "t": "Conectar conmutadores y leer sus LED",
+   "a": "práctica-31--conectar-conmutadores-y-leer-sus-led",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.1"
+  },
+  "3.2": {
+   "t": "Acceso por consola y por SSH",
+   "a": "práctica-32--acceso-por-consola-y-por-ssh",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.2"
+  },
+  "3.3": {
+   "t": "Guardar, copiar y restaurar la configuración",
+   "a": "práctica-33--guardar-copiar-y-restaurar-la-configuración",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.3"
+  },
+  "3.4": {
+   "t": "La tabla MAC por dentro",
+   "a": "práctica-34--la-tabla-mac-por-dentro",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.4"
+  },
+  "3.5": {
+   "t": "Seguridad de puerto",
+   "a": "práctica-35--seguridad-de-puerto",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.5"
+  },
+  "3.6": {
+   "t": "Actualizar el sistema operativo",
+   "a": "práctica-36--actualizar-el-sistema-operativo",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.6"
+  },
+  "3.7": {
+   "t": "Diagnóstico de incidencias",
+   "a": "práctica-37--diagnóstico-de-incidencias",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.7"
+  },
+  "3.8": {
+   "t": "Spanning Tree y el puente raíz",
+   "a": "práctica-38--spanning-tree-y-el-puente-raíz",
+   "p": "ud03-conmutadores/ud03-practicas",
+   "n": "3.8"
+  },
+  "4.1": {
+   "t": "El router por fuera y su arranque",
+   "a": "práctica-41--el-router-por-fuera-y-su-arranque",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.1"
+  },
+  "4.2": {
+   "t": "Configuración básica del router",
+   "a": "práctica-42--configuración-básica-del-router",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.2"
+  },
+  "4.3": {
+   "t": "Archivos y recuperación de la contraseña",
+   "a": "práctica-43--archivos-y-recuperación-de-la-contraseña",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.3"
+  },
+  "4.4": {
+   "t": "Rutas estáticas entre tres sedes",
+   "a": "práctica-44--rutas-estáticas-entre-tres-sedes",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.4"
+  },
+  "4.5": {
+   "t": "Ruta por defecto y ruta flotante",
+   "a": "práctica-45--ruta-por-defecto-y-ruta-flotante",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.5"
+  },
+  "4.6": {
+   "t": "¿Dónde se pierde el paquete?",
+   "a": "práctica-46--dónde-se-pierde-el-paquete",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.6"
+  },
+  "4.7": {
+   "t": "El router reparte direcciones",
+   "a": "práctica-47--el-router-reparte-direcciones",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.7"
+  },
+  "4.8": {
+   "t": "Listas de control de acceso",
+   "a": "práctica-48--listas-de-control-de-acceso",
+   "p": "ud04-routers/ud04-practicas",
+   "n": "4.8"
+  },
+  "5.1": {
+   "t": "Crear VLAN y asignar puertos",
+   "a": "práctica-51--crear-vlan-y-asignar-puertos",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.1"
+  },
+  "5.2": {
+   "t": "Enlaces troncales",
+   "a": "práctica-52--enlaces-troncales",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.2"
+  },
+  "5.3": {
+   "t": "Router-on-a-stick",
+   "a": "práctica-53--router-on-a-stick",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.3"
+  },
+  "5.4": {
+   "t": "Enrutar con un conmutador multicapa",
+   "a": "práctica-54--enrutar-con-un-conmutador-multicapa",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.4"
+  },
+  "5.5": {
+   "t": "VLAN centralizadas con VTP",
+   "a": "práctica-55--vlan-centralizadas-con-vtp",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.5"
+  },
+  "5.6": {
+   "t": "Reto: averías en las VLAN",
+   "a": "práctica-56--reto-averías-en-las-vlan",
+   "p": "ud05-vlan/ud05-practicas",
+   "n": "5.6"
+  },
+  "6.1": {
+   "t": "Un plan de direcciones con VLSM",
+   "a": "práctica-61--un-plan-de-direcciones-con-vlsm",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.1"
+  },
+  "6.2": {
+   "t": "Agrupar redes con CIDR",
+   "a": "práctica-62--agrupar-redes-con-cidr",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.2"
+  },
+  "6.3": {
+   "t": "RIPv1 y sus límites",
+   "a": "práctica-63--ripv1-y-sus-límites",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.3"
+  },
+  "6.4": {
+   "t": "RIPv2",
+   "a": "práctica-64--ripv2",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.4"
+  },
+  "6.5": {
+   "t": "Reto: averías en RIP",
+   "a": "práctica-65--reto-averías-en-rip",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.5"
+  },
+  "6.6": {
+   "t": "OSPF de área única",
+   "a": "práctica-66--ospf-de-área-única",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.6"
+  },
+  "6.7": {
+   "t": "La ruta por defecto en OSPF",
+   "a": "práctica-67--la-ruta-por-defecto-en-ospf",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.7"
+  },
+  "6.8": {
+   "t": "OSPF en Linux con FRRouting",
+   "a": "práctica-68--ospf-en-linux-con-frrouting",
+   "p": "ud06-enrutamiento/ud06-practicas",
+   "n": "6.8"
+  },
+  "7.1": {
+   "t": "Publicar un servidor con NAT estática",
+   "a": "práctica-71--publicar-un-servidor-con-nat-estática",
+   "p": "ud07-acceso-internet/ud07-practicas",
+   "n": "7.1"
+  },
+  "7.2": {
+   "t": "NAT dinámica con un conjunto de direcciones",
+   "a": "práctica-72--nat-dinámica-con-un-conjunto-de-direcciones",
+   "p": "ud07-acceso-internet/ud07-practicas",
+   "n": "7.2"
+  },
+  "7.3": {
+   "t": "PAT y redirección de puertos",
+   "a": "práctica-73--pat-y-redirección-de-puertos",
+   "p": "ud07-acceso-internet/ud07-practicas",
+   "n": "7.3"
+  },
+  "7.4": {
+   "t": "Diagnóstico de NAT",
+   "a": "práctica-74--diagnóstico-de-nat",
+   "p": "ud07-acceso-internet/ud07-practicas",
+   "n": "7.4"
+  },
+  "7.5": {
+   "t": "Ficha de tecnologías de acceso",
+   "a": "práctica-75--ficha-de-tecnologías-de-acceso",
+   "p": "ud07-acceso-internet/ud07-practicas",
+   "n": "7.5"
+  }
+ },
+ "pra2teo": {
+  "1.1": [
+   "ud01-redes/ud01-teoria#2",
+   "ud01-redes/ud01-teoria#4"
+  ],
+  "1.2": [
+   "ud01-redes/ud01-teoria#3"
+  ],
+  "1.3": [
+   "ud01-redes/ud01-teoria#4"
+  ],
+  "1.4": [
+   "ud01-redes/ud01-teoria#4",
+   "ud01-redes/ud01-teoria#6"
+  ],
+  "1.5": [
+   "ud01-redes/ud01-teoria#6",
+   "ud01-redes/ud01-teoria#5"
+  ],
+  "2.1": [
+   "ud02-integracion/ud02-teoria#3"
+  ],
+  "2.2": [
+   "ud02-integracion/ud02-teoria#3",
+   "ud02-integracion/ud02-teoria#8"
+  ],
+  "2.3": [
+   "ud02-integracion/ud02-teoria#5"
+  ],
+  "2.4": [
+   "ud02-integracion/ud02-teoria#8"
+  ],
+  "2.5": [
+   "ud02-integracion/ud02-teoria#2"
+  ],
+  "2.6": [
+   "ud02-integracion/ud02-teoria#7",
+   "ud02-integracion/ud02-teoria#9"
+  ],
+  "2.7": [
+   "ud02-integracion/ud02-teoria#6",
+   "ud02-integracion/ud02-teoria#8"
+  ],
+  "2.8": [
+   "ud02-integracion/ud02-teoria#10",
+   "ud02-integracion/ud02-teoria#3"
+  ],
+  "2.9": [
+   "ud02-integracion/ud02-teoria#11"
+  ],
+  "3.1": [
+   "ud03-conmutadores/ud03-teoria#2"
+  ],
+  "3.2": [
+   "ud03-conmutadores/ud03-teoria#3"
+  ],
+  "3.3": [
+   "ud03-conmutadores/ud03-teoria#4"
+  ],
+  "3.4": [
+   "ud03-conmutadores/ud03-teoria#5"
+  ],
+  "3.5": [
+   "ud03-conmutadores/ud03-teoria#6"
+  ],
+  "3.6": [
+   "ud03-conmutadores/ud03-teoria#4"
+  ],
+  "3.7": [
+   "ud03-conmutadores/ud03-teoria#7"
+  ],
+  "3.8": [
+   "ud03-conmutadores/ud03-teoria#8"
+  ],
+  "4.1": [
+   "ud04-routers/ud04-teoria#2",
+   "ud04-routers/ud04-teoria#1"
+  ],
+  "4.2": [
+   "ud04-routers/ud04-teoria#3"
+  ],
+  "4.3": [
+   "ud04-routers/ud04-teoria#4"
+  ],
+  "4.4": [
+   "ud04-routers/ud04-teoria#6",
+   "ud04-routers/ud04-teoria#5"
+  ],
+  "4.5": [
+   "ud04-routers/ud04-teoria#6",
+   "ud04-routers/ud04-teoria#5"
+  ],
+  "4.6": [
+   "ud04-routers/ud04-teoria#7",
+   "ud04-routers/ud04-teoria#5"
+  ],
+  "4.7": [
+   "ud04-routers/ud04-teoria#8"
+  ],
+  "4.8": [
+   "ud04-routers/ud04-teoria#9"
+  ],
+  "5.1": [
+   "ud05-vlan/ud05-teoria#1",
+   "ud05-vlan/ud05-teoria#2"
+  ],
+  "5.2": [
+   "ud05-vlan/ud05-teoria#3",
+   "ud05-vlan/ud05-teoria#6"
+  ],
+  "5.3": [
+   "ud05-vlan/ud05-teoria#4",
+   "ud05-vlan/ud05-teoria#3"
+  ],
+  "5.4": [
+   "ud05-vlan/ud05-teoria#4"
+  ],
+  "5.5": [
+   "ud05-vlan/ud05-teoria#5"
+  ],
+  "5.6": [
+   "ud05-vlan/ud05-teoria#6"
+  ],
+  "6.1": [
+   "ud06-enrutamiento/ud06-teoria#1"
+  ],
+  "6.2": [
+   "ud06-enrutamiento/ud06-teoria#2"
+  ],
+  "6.3": [
+   "ud06-enrutamiento/ud06-teoria#5",
+   "ud06-enrutamiento/ud06-teoria#3"
+  ],
+  "6.4": [
+   "ud06-enrutamiento/ud06-teoria#5",
+   "ud06-enrutamiento/ud06-teoria#6"
+  ],
+  "6.5": [
+   "ud06-enrutamiento/ud06-teoria#5",
+   "ud06-enrutamiento/ud06-teoria#6"
+  ],
+  "6.6": [
+   "ud06-enrutamiento/ud06-teoria#6"
+  ],
+  "6.7": [
+   "ud06-enrutamiento/ud06-teoria#6",
+   "ud06-enrutamiento/ud06-teoria#5"
+  ],
+  "6.8": [
+   "ud06-enrutamiento/ud06-teoria#6",
+   "ud06-enrutamiento/ud06-teoria#3"
+  ],
+  "7.1": [
+   "ud07-acceso-internet/ud07-teoria#4"
+  ],
+  "7.2": [
+   "ud07-acceso-internet/ud07-teoria#4",
+   "ud07-acceso-internet/ud07-teoria#2"
+  ],
+  "7.3": [
+   "ud07-acceso-internet/ud07-teoria#4",
+   "ud07-acceso-internet/ud07-teoria#2"
+  ],
+  "7.4": [
+   "ud07-acceso-internet/ud07-teoria#4"
+  ],
+  "7.5": [
+   "ud07-acceso-internet/ud07-teoria#5"
+  ]
+ },
+ "teo2pra": {
+  "ud01-redes/ud01-teoria#2": [
+   "1.1"
+  ],
+  "ud01-redes/ud01-teoria#4": [
+   "1.1",
+   "1.3",
+   "1.4"
+  ],
+  "ud01-redes/ud01-teoria#3": [
+   "1.2"
+  ],
+  "ud01-redes/ud01-teoria#6": [
+   "1.4",
+   "1.5"
+  ],
+  "ud01-redes/ud01-teoria#5": [
+   "1.5"
+  ],
+  "ud02-integracion/ud02-teoria#3": [
+   "2.1",
+   "2.2",
+   "2.8"
+  ],
+  "ud02-integracion/ud02-teoria#8": [
+   "2.2",
+   "2.4",
+   "2.7"
+  ],
+  "ud02-integracion/ud02-teoria#5": [
+   "2.3"
+  ],
+  "ud02-integracion/ud02-teoria#2": [
+   "2.5"
+  ],
+  "ud02-integracion/ud02-teoria#7": [
+   "2.6"
+  ],
+  "ud02-integracion/ud02-teoria#9": [
+   "2.6"
+  ],
+  "ud02-integracion/ud02-teoria#6": [
+   "2.7"
+  ],
+  "ud02-integracion/ud02-teoria#10": [
+   "2.8"
+  ],
+  "ud02-integracion/ud02-teoria#11": [
+   "2.9"
+  ],
+  "ud03-conmutadores/ud03-teoria#2": [
+   "3.1"
+  ],
+  "ud03-conmutadores/ud03-teoria#3": [
+   "3.2"
+  ],
+  "ud03-conmutadores/ud03-teoria#4": [
+   "3.3",
+   "3.6"
+  ],
+  "ud03-conmutadores/ud03-teoria#5": [
+   "3.4"
+  ],
+  "ud03-conmutadores/ud03-teoria#6": [
+   "3.5"
+  ],
+  "ud03-conmutadores/ud03-teoria#7": [
+   "3.7"
+  ],
+  "ud03-conmutadores/ud03-teoria#8": [
+   "3.8"
+  ],
+  "ud04-routers/ud04-teoria#2": [
+   "4.1"
+  ],
+  "ud04-routers/ud04-teoria#1": [
+   "4.1"
+  ],
+  "ud04-routers/ud04-teoria#3": [
+   "4.2"
+  ],
+  "ud04-routers/ud04-teoria#4": [
+   "4.3"
+  ],
+  "ud04-routers/ud04-teoria#6": [
+   "4.4",
+   "4.5"
+  ],
+  "ud04-routers/ud04-teoria#5": [
+   "4.4",
+   "4.5",
+   "4.6"
+  ],
+  "ud04-routers/ud04-teoria#7": [
+   "4.6"
+  ],
+  "ud04-routers/ud04-teoria#8": [
+   "4.7"
+  ],
+  "ud04-routers/ud04-teoria#9": [
+   "4.8"
+  ],
+  "ud05-vlan/ud05-teoria#1": [
+   "5.1"
+  ],
+  "ud05-vlan/ud05-teoria#2": [
+   "5.1"
+  ],
+  "ud05-vlan/ud05-teoria#3": [
+   "5.2",
+   "5.3"
+  ],
+  "ud05-vlan/ud05-teoria#6": [
+   "5.2",
+   "5.6"
+  ],
+  "ud05-vlan/ud05-teoria#4": [
+   "5.3",
+   "5.4"
+  ],
+  "ud05-vlan/ud05-teoria#5": [
+   "5.5"
+  ],
+  "ud06-enrutamiento/ud06-teoria#1": [
+   "6.1"
+  ],
+  "ud06-enrutamiento/ud06-teoria#2": [
+   "6.2"
+  ],
+  "ud06-enrutamiento/ud06-teoria#5": [
+   "6.3",
+   "6.4",
+   "6.5",
+   "6.7"
+  ],
+  "ud06-enrutamiento/ud06-teoria#3": [
+   "6.3",
+   "6.8"
+  ],
+  "ud06-enrutamiento/ud06-teoria#6": [
+   "6.4",
+   "6.5",
+   "6.6",
+   "6.7",
+   "6.8"
+  ],
+  "ud07-acceso-internet/ud07-teoria#4": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4"
+  ],
+  "ud07-acceso-internet/ud07-teoria#2": [
+   "7.2",
+   "7.3"
+  ],
+  "ud07-acceso-internet/ud07-teoria#5": [
+   "7.5"
+  ]
+ }
+}

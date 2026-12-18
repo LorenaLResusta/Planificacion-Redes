@@ -28,6 +28,8 @@ bookToc: true
 
 {{< practica num="2.1" tipo="Guiada" duracion="4 h" nivel="1" ra="RA2: b" entorno="Crimpadora · cable UTP cat. 6 · RJ-45" entrega="Los tres cables etiquetados" >}}
 
+{{< teoria "2.1" >}}
+
 #### Objetivo
 
 Montar, con las normas T568A y T568B, un cable directo, uno cruzado y uno de consola que funcionen a la primera (o a la segunda).
@@ -65,6 +67,8 @@ Montar, con las normas T568A y T568B, un cable directo, uno cruzado y uno de con
 ## Práctica 2.2 · Comprobar los cables
 
 {{< practica num="2.2" tipo="Guiada" duracion="2 h" nivel="1" ra="RA2: c" entorno="Comprobador de cables · Debian 13" entrega="p2_2.md" >}}
+
+{{< teoria "2.2" >}}
 
 #### Objetivo
 
@@ -104,6 +108,8 @@ Verificar con un comprobador la continuidad y el orden de los hilos y diagnostic
 
 {{< practica num="2.3" tipo="Guiada" duracion="4 h" nivel="2" ra="RA2: d" entorno="Papel y lápiz · calculadora de la teoría para comprobar" entrega="p2_3.md" >}}
 
+{{< teoria "2.3" >}}
+
 #### Objetivo
 
 Calcular sin ayuda la red, la difusión y el rango de hosts de cualquier dirección y dividir una red en subredes iguales.
@@ -112,7 +118,7 @@ Calcular sin ayuda la red, la difusión y el rango de hosts de cualquier direcci
 
 {{% steps %}}
 
-1. **Binario.** Pasa a binario: 172, 200, 15, 248. Pasa a decimal: `1110 0000`, `0011 1111`, `1010 1010`.
+1. **Binario.** Pasa a {{< g "binario" "binario" >}}: 172, 200, 15, 248. Pasa a decimal: `1110 0000`, `0011 1111`, `1010 1010`.
 
 2. **¿Qué red?** Para cada dirección calcula red, difusión, primer y último host y número de hosts:
 
@@ -124,7 +130,7 @@ Calcular sin ayuda la red, la difusión y el rango de hosts de cualquier direcci
     | `10.0.0.5/30` | | | | |
     | `172.20.130.4/20` | | | | |
 
-3. **¿Se ven?** Di si cada pareja puede comunicarse **sin router** y por qué: (a) `192.168.1.60/26` y `192.168.1.70/26`; (b) `10.1.1.10/24` y `10.1.1.200/24`; (c) `172.16.0.14/28` y `172.16.0.17/28`.
+3. **¿Se ven?** Di si cada pareja puede comunicarse **sin {{< g "router" "router" >}}** y por qué: (a) `192.168.1.60/26` y `192.168.1.70/26`; (b) `10.1.1.10/24` y `10.1.1.200/24`; (c) `172.16.0.14/28` y `172.16.0.17/28`.
 
 4. **Dividir.** Divide `192.168.50.0/24` en **8 subredes iguales**. Escribe el prefijo, la máscara, los hosts por subred y la tabla de las ocho subredes.
 
@@ -148,13 +154,15 @@ Calcular sin ayuda la red, la difusión y el rango de hosts de cualquier direcci
 
 {{< practica num="2.4" tipo="Guiada" duracion="4 h" nivel="2" ra="RA2: e" entorno="Debian 13 · Windows 11 · VirtualBox" entrega="p2_4.md + capturas" >}}
 
+{{< teoria "2.4" >}}
+
 #### Objetivo
 
 Configurar adaptadores de red cableados e inalámbricos con dirección estática y dinámica en dos sistemas operativos, de forma temporal y permanente.
 
 #### Contexto
 
-Dos máquinas virtuales (Debian 13 y Windows 11) en la misma **red interna** de VirtualBox llamada `hortanova`, y una tercera Debian que hace de servidor DHCP.
+Dos máquinas virtuales (Debian 13 y Windows 11) en la misma **red interna** de VirtualBox llamada `hortanova`, y una tercera Debian que hace de servidor {{< g "dhcp" "DHCP" >}}.
 
 #### Desarrollo
 
@@ -188,7 +196,7 @@ Dos máquinas virtuales (Debian 13 y Windows 11) en la misma **red interna** de 
 
 6. **Inalámbrico.** En un portátil del aula (o en tu equipo) conéctate a la wifi de prácticas con `nmcli dev wifi connect` en Linux y con `netsh wlan show interfaces` en Windows para ver SSID, BSSID, canal, señal y cifrado.
 
-7. **Reserva.** En dnsmasq añade una reserva para la MAC del Windows (`dhcp-host=<MAC>,10.20.0.160`) y comprueba que siempre recibe esa IP.
+7. **Reserva.** En dnsmasq añade una reserva para la {{< g "mac" "MAC" >}} del Windows (`dhcp-host=<MAC>,10.20.0.160`) y comprueba que siempre recibe esa IP.
 
 {{% /steps %}}
 
@@ -206,6 +214,8 @@ Dos máquinas virtuales (Debian 13 y Windows 11) en la misma **red interna** de 
 
 {{< practica num="2.5" tipo="Guiada" duracion="3 h" nivel="2" ra="RA2: a, f, g" entorno="Cisco Packet Tracer · punto de acceso del aula" entrega="p2_5.pkt + p2_5.md" >}}
 
+{{< teoria "2.5" >}}
+
 #### Objetivo
 
 Integrar dispositivos en una red cableada e inalámbrica con WPA2/WPA3 y comprobar la conectividad entre clientes con distintas configuraciones.
@@ -214,7 +224,7 @@ Integrar dispositivos en una red cableada e inalámbrica con WPA2/WPA3 y comprob
 
 {{% steps %}}
 
-1. **La red cableada.** En Packet Tracer coloca un router **1941**, un switch **2960**, un servidor y dos PC. Configura el router como puerta de enlace `10.20.0.1/25` y activa en el **servidor** el servicio DHCP (*Services* → *DHCP*) con el rango `10.20.0.10`-`10.20.0.120`, puerta `10.20.0.1`.
+1. **La red cableada.** En Packet Tracer coloca un {{< g "router" "router" >}} **1941**, un {{< g "conmutador" "switch" >}} **2960**, un servidor y dos PC. Configura el router como {{< g "gateway" "puerta de enlace" >}} `10.20.0.1/25` y activa en el **servidor** el servicio {{< g "dhcp" "DHCP" >}} (*Services* → *DHCP*) con el rango `10.20.0.10`-`10.20.0.120`, puerta `10.20.0.1`.
 
 2. **El punto de acceso.** Añade un **AccessPoint-PT-AC** conectado al switch. En *Config* → *Port 1* pon SSID `Hortanova-Personal`, **WPA2-PSK** con una frase larga (`naranjos-en-flor-2027`) y cifrado **AES**.
 
@@ -241,9 +251,11 @@ Integrar dispositivos en una red cableada e inalámbrica con WPA2/WPA3 y comprob
 
 {{< practica num="2.6" tipo="Guiada" duracion="3 h" nivel="2" ra="RA2: g" entorno="Debian 13 · Windows 11 · Wireshark" entrega="p2_6.md + capturas" >}}
 
+{{< teoria "2.6" >}}
+
 #### Objetivo
 
-Seguir el método de comprobación de dentro hacia fuera y ver en Wireshark los mensajes ARP, ICMP y DHCP que lo hacen posible.
+Seguir el método de comprobación de dentro hacia fuera y ver en Wireshark los mensajes {{< g "arp" "ARP" >}}, {{< g "icmp" "ICMP" >}} y {{< g "dhcp" "DHCP" >}} que lo hacen posible.
 
 #### Desarrollo
 
@@ -251,13 +263,13 @@ Seguir el método de comprobación de dentro hacia fuera y ver en Wireshark los 
 
 1. **Los seis pasos.** Desde la Debian cliente de la práctica 2.4 recorre la [tabla de comprobación](/ud02-integracion/ud02-teoria/#9-comprobar-la-conectividad) y guarda la salida de cada paso.
 
-2. **DORA en directo.** Captura con Wireshark (filtro `dhcp`) mientras renuevas la IP (`sudo dhclient -r && sudo dhclient -v enp0s3`). Identifica los cuatro mensajes y en el OFFER busca las opciones de máscara, router, DNS y concesión.
+2. **DORA en directo.** Captura con Wireshark (filtro `dhcp`) mientras renuevas la IP (`sudo dhclient -r && sudo dhclient -v enp0s3`). Identifica los cuatro mensajes y en el OFFER busca las opciones de máscara, {{< g "router" "router" >}}, DNS y concesión.
 
 3. **ARP en directo.** Vacía la caché (`sudo ip neigh flush all`), captura con filtro `arp or icmp` y haz `ping -c 3` a otro equipo. Explica por qué la petición ARP va a `ff:ff:ff:ff:ff:ff` y la respuesta no.
 
 4. **traceroute.** Haz `traceroute -n 9.9.9.9` (o `tracert -d` en Windows) desde un equipo del aula con salida a Internet. Captura y explica cómo el TTL creciente provoca un *time exceeded* de cada router.
 
-5. **Avería provocada.** Tu pareja te cambia, sin decirte qué, una de estas cosas: la máscara, la puerta de enlace, el DNS o desconecta el cable virtual. Encuentra la avería con el método y anota en qué paso se rompió.
+5. **Avería provocada.** Tu pareja te cambia, sin decirte qué, una de estas cosas: la máscara, la {{< g "gateway" "puerta de enlace" >}}, el DNS o desconecta el cable virtual. Encuentra la avería con el método y anota en qué paso se rompió.
 
 {{% /steps %}}
 
@@ -275,9 +287,11 @@ Seguir el método de comprobación de dentro hacia fuera y ver en Wireshark los 
 
 {{< practica num="2.7" tipo="Guiada" duracion="2 h" nivel="2" ra="RA2: d" entorno="Debian 13 · Windows 11 · Wireshark" entrega="p2_7.md" >}}
 
+{{< teoria "2.7" >}}
+
 #### Objetivo
 
-Reconocer los tipos de dirección IPv6, abreviarlas y ver la autoconfiguración en una red real.
+Reconocer los tipos de dirección {{< g "ipv6" "IPv6" >}}, abreviarlas y ver la autoconfiguración en una red real.
 
 #### Desarrollo
 
@@ -285,13 +299,13 @@ Reconocer los tipos de dirección IPv6, abreviarlas y ver la autoconfiguración 
 
 1. **Abreviar y expandir.** Abrevia `2001:0db8:0020:0010:0000:0000:0000:0a01` y `fe80:0000:0000:0000:0211:22ff:fe33:4455`. Expande `2001:db8:20::1` y `ff02::1:ff33:4455`.
 
-2. **Las que ya tienes.** Sin configurar nada, mira las direcciones IPv6 de tus máquinas (`ip -6 a`, `ipconfig`). ¿De qué tipo es la que empieza por `fe80`? Haz ping entre las dos máquinas usando esa dirección:
+2. **Las que ya tienes.** Sin configurar nada, mira las direcciones IPv6 de tus máquinas (`ip -6 a`, `ipconfig`). ¿De qué tipo es la que empieza por `fe80`? Haz {{< g "icmp" "ping" >}} entre las dos máquinas usando esa dirección:
 
     ```bash
     ping -6 -c 3 fe80::a00:27ff:fe12:3456%enp0s3
     ```
 
-3. **Anunciar un prefijo.** En la Debian servidor añade a dnsmasq anuncios de router (RA) para que los clientes se autoconfiguren en `2001:db8:20:10::/64`:
+3. **Anunciar un prefijo.** En la Debian servidor añade a dnsmasq anuncios de {{< g "router" "router" >}} (RA) para que los clientes se autoconfiguren en `2001:db8:20:10::/64`:
 
     ```bash
     sudo ip -6 address add 2001:db8:20:10::1/64 dev enp0s3
@@ -302,7 +316,7 @@ Reconocer los tipos de dirección IPv6, abreviarlas y ver la autoconfiguración 
 
 4. **SLAAC.** En los clientes comprueba que aparece una dirección global `2001:db8:20:10::…`. Captura con el filtro `icmpv6` y localiza los mensajes **Router Solicitation**, **Router Advertisement** y **Neighbor Solicitation**.
 
-5. **Compara** en una tabla ARP con NDP y la difusión de IPv4 con la multidifusión de IPv6.
+5. **Compara** en una tabla {{< g "arp" "ARP" >}} con NDP y la difusión de {{< g "ipv4" "IPv4" >}} con la multidifusión de IPv6.
 
 {{% /steps %}}
 
@@ -319,6 +333,8 @@ Reconocer los tipos de dirección IPv6, abreviarlas y ver la autoconfiguración 
 
 {{< practica num="2.8" tipo="Guiada" duracion="2 h" nivel="1" ra="RA2: h" entorno="diagrams.net · Nmap · Packet Tracer" entrega="Dos diagramas + p2_8.md" >}}
 
+{{< teoria "2.8" >}}
+
 #### Objetivo
 
 Representar con aplicaciones el mapa físico y el lógico de la red del aula.
@@ -327,7 +343,7 @@ Representar con aplicaciones el mapa físico y el lógico de la red del aula.
 
 {{% steps %}}
 
-1. **Descubre.** Desde tu Debian lista los equipos vivos de tu red y sus fabricantes (Nmap lee el OUI de la MAC):
+1. **Descubre.** Desde tu Debian lista los equipos vivos de tu red y sus fabricantes (Nmap lee el OUI de la {{< g "mac" "MAC" >}}):
 
     ```bash
     sudo nmap -sn 10.20.0.128/26
@@ -336,9 +352,9 @@ Representar con aplicaciones el mapa físico y el lógico de la red del aula.
     > [!IMPORTANT]
     > Usa Nmap **solo en la red del aula** y con permiso. Explorar redes ajenas puede ser delito.
 
-2. **Mapa físico.** Recorre el aula: armario, paneles de parcheo, conmutadores, tomas. Dibuja en diagrams.net la planta del aula con cada mesa, su toma (`A-12`) y el puerto del conmutador al que llega.
+2. **Mapa físico.** Recorre el aula: armario, paneles de parcheo, {{< g "conmutador" "conmutadores" >}}, tomas. Dibuja en diagrams.net la planta del aula con cada mesa, su toma (`A-12`) y el puerto del conmutador al que llega.
 
-3. **Mapa lógico.** Dibuja las redes, sus prefijos, la puerta de enlace, los servidores (DHCP, DNS) y la salida a Internet. No dibujes cables: dibuja redes.
+3. **Mapa lógico.** Dibuja las redes, sus prefijos, la {{< g "gateway" "puerta de enlace" >}}, los servidores ({{< g "dhcp" "DHCP" >}}, DNS) y la salida a Internet. No dibujes cables: dibuja redes.
 
 4. **En Packet Tracer.** Abre tu red de la práctica 2.5, pasa a la vista *Physical* y coloca los equipos en un edificio y un armario. Vuelve a *Logical*.
 
@@ -359,9 +375,11 @@ Representar con aplicaciones el mapa físico y el lógico de la red del aula.
 
 {{< practica num="2.9" tipo="Guiada" duracion="3 h" nivel="2" ra="RA2: i" entorno="Debian 13 · net-snmp · Packet Tracer" entrega="p2_9.md + capturas" >}}
 
+{{< teoria "2.9" >}}
+
 #### Objetivo
 
-Consultar y recibir avisos de equipos de la red con SNMP desde una estación de gestión.
+Consultar y recibir avisos de equipos de la red con {{< g "snmp" "SNMP" >}} desde una estación de gestión.
 
 #### Desarrollo
 
@@ -402,7 +420,7 @@ Consultar y recibir avisos de equipos de la red con SNMP desde una estación de 
     sudo journalctl -u snmptrapd -n 5
     ```
 
-5. **En Packet Tracer.** Configura en el router de la práctica 2.5 `snmp-server community hortanova-lectura RO` y, desde un PC, usa *Desktop* → *MIB Browser* para leer el nombre y las interfaces del router.
+5. **En Packet Tracer.** Configura en el {{< g "router" "router" >}} de la práctica 2.5 `snmp-server community hortanova-lectura RO` y, desde un PC, usa *Desktop* → *MIB Browser* para leer el nombre y las interfaces del router.
 
 6. **SNMPv3.** Crea en el agente un usuario v3 con autenticación SHA y cifrado AES (`sudo net-snmp-create-v3-user`) y consulta con `snmpget -v3 -l authPriv …`. Compara la captura con la del paso 3.
 
@@ -424,7 +442,7 @@ Consultar y recibir avisos de equipos de la red con SNMP desde una estación de 
 
 Con los requisitos del [proyecto](/guia/proyecto-hortanova/):
 
-1. Propón un **plan de direcciones IPv4** para cada red de Alzira y Sueca a partir de `10.20.0.0/23`, con red, prefijo, puerta de enlace, rango para DHCP y difusión. (Si aún no sabes VLSM, usa subredes iguales y anota cuántas direcciones desperdicias: lo mejorarás en la UD06).
-2. Asigna a cada red su **prefijo IPv6 /64** dentro de `2001:db8:20::/48`.
+1. Propón un **plan de direcciones {{< g "ipv4" "IPv4" >}}** para cada red de Alzira y Sueca a partir de `10.20.0.0/23`, con red, prefijo, {{< g "gateway" "puerta de enlace" >}}, rango para {{< g "dhcp" "DHCP" >}} y difusión. (Si aún no sabes {{< g "vlsm" "VLSM" >}}, usa subredes iguales y anota cuántas direcciones desperdicias: lo mejorarás en la UD06).
+2. Asigna a cada red su **prefijo {{< g "ipv6" "IPv6" >}} /64** dentro de `2001:db8:20::/48`.
 3. Dibuja el **mapa lógico** y actualiza el **mapa físico** de la UD01.
 4. Compara tu plan con el [plan de referencia](/guia/proyecto-hortanova/#plan-de-referencia) y explica las diferencias.

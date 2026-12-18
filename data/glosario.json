@@ -1,0 +1,222 @@
+{
+ "osi": {
+  "t": "Modelo OSI",
+  "d": "Modelo de referencia que divide la comunicación en 7 capas (física, enlace, red, transporte, sesión, presentación y aplicación); cada capa hace un trabajo y habla con la de arriba y la de abajo.",
+  "s": "ud01-redes/ud01-teoria#4"
+ },
+ "tcpip": {
+  "t": "Modelo TCP/IP",
+  "d": "Modelo de 4 capas (acceso a red, internet, transporte y aplicación) sobre el que funciona Internet.",
+  "s": "ud01-redes/ud01-teoria#4"
+ },
+ "encapsulamiento": {
+  "t": "Encapsulamiento",
+  "d": "Cada capa añade su cabecera a los datos que baja de la capa superior, como meter una carta en un sobre dentro de otro sobre.",
+  "s": "ud01-redes/ud01-teoria#4"
+ },
+ "protocolo": {
+  "t": "Protocolo",
+  "d": "Conjunto de reglas que dos equipos acuerdan para entenderse: qué mensajes envían, en qué orden y con qué formato.",
+  "s": "ud01-redes/ud01-teoria#4"
+ },
+ "lanwan": {
+  "t": "LAN y WAN",
+  "d": "LAN es una red local (una casa, un aula, un edificio); WAN conecta redes lejanas, como las de dos sedes o Internet.",
+  "s": "ud01-redes/ud01-teoria#2"
+ },
+ "topologia": {
+  "t": "Topología",
+  "d": "Forma en que se conectan los equipos de una red: estrella, bus, anillo, malla…",
+  "s": "ud01-redes/ud01-teoria#2"
+ },
+ "fibra": {
+  "t": "Fibra óptica",
+  "d": "Cable de vidrio que transmite datos como pulsos de luz: más distancia y velocidad que el cobre y sin interferencias eléctricas.",
+  "s": "ud01-redes/ud01-teoria#3"
+ },
+ "utp": {
+  "t": "Cable UTP",
+  "d": "Cable de pares de cobre trenzados sin apantallar, el más habitual en redes Ethernet locales (categorías 5e, 6, 6A…).",
+  "s": "ud01-redes/ud01-teoria#3"
+ },
+ "ethernet": {
+  "t": "Ethernet",
+  "d": "Familia de estándares (IEEE 802.3) de las redes cableadas locales. Define las tramas, los cables y las velocidades.",
+  "s": "ud02-integracion/ud02-teoria#1"
+ },
+ "wifi": {
+  "t": "Wi-Fi (802.11)",
+  "d": "Estándar de redes locales inalámbricas. Cambia la letra según la versión (n, ac, ax) y la velocidad que ofrece.",
+  "s": "ud02-integracion/ud02-teoria#2"
+ },
+ "cableado": {
+  "t": "Cableado estructurado",
+  "d": "Sistema ordenado de cables, tomas y armarios (racks) que da servicio de red a todo un edificio y sigue normas.",
+  "s": "ud02-integracion/ud02-teoria#3"
+ },
+ "binario": {
+  "t": "Sistema binario y hexadecimal",
+  "d": "El binario usa solo 0 y 1 (así guardan los datos los equipos); el hexadecimal agrupa 4 bits en un dígito 0–F y abrevia, por ejemplo, las direcciones MAC.",
+  "s": "ud02-integracion/ud02-teoria#4"
+ },
+ "ipv4": {
+  "t": "Dirección IPv4",
+  "d": "Número de 32 bits, escrito en 4 bytes (192.168.1.10), que identifica a un equipo en una red y permite encaminar los paquetes.",
+  "s": "ud02-integracion/ud02-teoria#5"
+ },
+ "mascara": {
+  "t": "Máscara de subred",
+  "d": "Indica qué parte de una dirección IP es la red y qué parte es el equipo (255.255.255.0 o /24).",
+  "s": "ud02-integracion/ud02-teoria#5"
+ },
+ "gateway": {
+  "t": "Puerta de enlace",
+  "d": "Dirección del router al que un equipo envía todo lo que no es de su propia red.",
+  "s": "ud02-integracion/ud02-teoria#5"
+ },
+ "ipv6": {
+  "t": "IPv6",
+  "d": "Versión de IP con direcciones de 128 bits (2001:db8::1) que resuelve la escasez de direcciones IPv4.",
+  "s": "ud02-integracion/ud02-teoria#6"
+ },
+ "dhcp": {
+  "t": "DHCP",
+  "d": "Protocolo que reparte automáticamente dirección IP, máscara, puerta de enlace y DNS a los equipos que se conectan.",
+  "s": "ud02-integracion/ud02-teoria#7"
+ },
+ "arp": {
+  "t": "ARP",
+  "d": "Protocolo que averigua la dirección MAC de un equipo a partir de su IP dentro de la misma red local.",
+  "s": "ud02-integracion/ud02-teoria#7"
+ },
+ "icmp": {
+  "t": "ICMP y ping",
+  "d": "ICMP lleva mensajes de control y de error; el comando ping lo usa para comprobar si otro equipo responde.",
+  "s": "ud02-integracion/ud02-teoria#7"
+ },
+ "snmp": {
+  "t": "SNMP",
+  "d": "Protocolo para consultar y vigilar dispositivos de red (carga, tráfico, errores) desde un sistema de monitorización.",
+  "s": "ud02-integracion/ud02-teoria#11"
+ },
+ "mac": {
+  "t": "Dirección MAC",
+  "d": "Número de 48 bits, grabado en cada tarjeta de red, que identifica al equipo en la red local (00:1A:2B:3C:4D:5E).",
+  "s": "ud03-conmutadores/ud03-teoria#5"
+ },
+ "conmutador": {
+  "t": "Conmutador (switch)",
+  "d": "Dispositivo que une equipos de una red local y reenvía cada trama solo por el puerto donde está el destinatario.",
+  "s": "ud03-conmutadores/ud03-teoria#1"
+ },
+ "colision": {
+  "t": "Dominio de colisión y de difusión",
+  "d": "El de colisión es el conjunto de equipos que pueden chocar al hablar a la vez; el de difusión, el que recibe los mensajes dirigidos a todos (broadcast).",
+  "s": "ud03-conmutadores/ud03-teoria#1"
+ },
+ "tablamac": {
+  "t": "Tabla MAC",
+  "d": "Lista que el conmutador va aprendiendo: qué dirección MAC está detrás de cada puerto.",
+  "s": "ud03-conmutadores/ud03-teoria#5"
+ },
+ "portsec": {
+  "t": "Seguridad de puerto",
+  "d": "Función que limita qué direcciones MAC pueden usar un puerto del conmutador y qué hacer si aparece otra.",
+  "s": "ud03-conmutadores/ud03-teoria#6"
+ },
+ "stp": {
+  "t": "Spanning Tree (STP)",
+  "d": "Protocolo que evita bucles en redes con caminos redundantes bloqueando temporalmente algunos enlaces.",
+  "s": "ud03-conmutadores/ud03-teoria#8"
+ },
+ "ios": {
+  "t": "IOS",
+  "d": "Sistema operativo de los routers y conmutadores Cisco. Se maneja por línea de comandos.",
+  "s": "ud03-conmutadores/ud03-teoria#3"
+ },
+ "runningconfig": {
+  "t": "running-config y startup-config",
+  "d": "La running-config es la configuración activa en memoria RAM; la startup-config, la guardada que se carga al arrancar.",
+  "s": "ud03-conmutadores/ud03-teoria#4"
+ },
+ "router": {
+  "t": "Router",
+  "d": "Dispositivo que conecta redes distintas y decide por dónde enviar cada paquete según su dirección IP de destino.",
+  "s": "ud04-routers/ud04-teoria#1"
+ },
+ "tablarutas": {
+  "t": "Tabla de rutas",
+  "d": "Lista donde el router consulta, para cada red de destino, por qué interfaz o por qué vecino debe enviar el paquete.",
+  "s": "ud04-routers/ud04-teoria#5"
+ },
+ "rutaestatica": {
+  "t": "Ruta estática",
+  "d": "Ruta que el administrador escribe a mano; no cambia sola si se cae un enlace.",
+  "s": "ud04-routers/ud04-teoria#6"
+ },
+ "acl": {
+  "t": "Lista de control de acceso (ACL)",
+  "d": "Lista ordenada de reglas permitir/denegar que el router aplica al tráfico en una interfaz.",
+  "s": "ud04-routers/ud04-teoria#9"
+ },
+ "vlan": {
+  "t": "VLAN",
+  "d": "Red local virtual: separa en el mismo conmutador grupos de equipos como si estuvieran en conmutadores distintos.",
+  "s": "ud05-vlan/ud05-teoria#1"
+ },
+ "troncal": {
+  "t": "Enlace troncal (802.1Q)",
+  "d": "Enlace entre conmutadores o con un router que transporta varias VLAN a la vez, etiquetando cada trama con su VLAN.",
+  "s": "ud05-vlan/ud05-teoria#3"
+ },
+ "rons": {
+  "t": "Router-on-a-stick",
+  "d": "Un único enlace troncal entre el router y el conmutador con una subinterfaz por cada VLAN, para enrutar entre ellas.",
+  "s": "ud05-vlan/ud05-teoria#4"
+ },
+ "vtp": {
+  "t": "VTP",
+  "d": "Protocolo de Cisco que propaga la lista de VLAN desde un conmutador servidor al resto de la red.",
+  "s": "ud05-vlan/ud05-teoria#5"
+ },
+ "vlsm": {
+  "t": "VLSM",
+  "d": "Dividir una red en subredes de tamaños distintos, ajustando cada máscara a las necesidades de cada una.",
+  "s": "ud06-enrutamiento/ud06-teoria#1"
+ },
+ "cidr": {
+  "t": "CIDR",
+  "d": "Notación y técnica que usa máscaras de longitud variable (/22) y permite agrupar varias redes en una sola ruta.",
+  "s": "ud06-enrutamiento/ud06-teoria#2"
+ },
+ "dinamico": {
+  "t": "Enrutamiento dinámico",
+  "d": "Los routers intercambian información con un protocolo (RIP, OSPF) y recalculan las rutas solos si cambia la red.",
+  "s": "ud06-enrutamiento/ud06-teoria#3"
+ },
+ "rip": {
+  "t": "RIP",
+  "d": "Protocolo de enrutamiento sencillo de vector distancia: la métrica es el número de saltos y 16 significa inalcanzable.",
+  "s": "ud06-enrutamiento/ud06-teoria#5"
+ },
+ "ospf": {
+  "t": "OSPF",
+  "d": "Protocolo de enrutamiento de estado de enlace: cada router conoce el mapa de la red y calcula el camino más corto.",
+  "s": "ud06-enrutamiento/ud06-teoria#6"
+ },
+ "metrica": {
+  "t": "Métrica",
+  "d": "Valor que un protocolo usa para elegir la mejor ruta (saltos en RIP, coste en OSPF).",
+  "s": "ud06-enrutamiento/ud06-teoria#4"
+ },
+ "privada": {
+  "t": "Dirección privada y pública",
+  "d": "Las privadas (192.168.x.x, 10.x.x.x…) solo valen dentro de una red y no se enrutan por Internet; las públicas son únicas en todo el mundo.",
+  "s": "ud07-acceso-internet/ud07-teoria#1"
+ },
+ "nat": {
+  "t": "NAT / PAT",
+  "d": "Traducción de direcciones: el router cambia la IP privada de los equipos por su IP pública al salir a Internet. PAT usa además los puertos para compartir una sola IP.",
+  "s": "ud07-acceso-internet/ud07-teoria#2"
+ }
+}

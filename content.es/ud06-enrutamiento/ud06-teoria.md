@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Con tres sedes, escribir rutas estáticas es asumible; con treinta, es imposible y, peor aún, la red no reacciona sola si cae un enlace. Los **protocolos de enrutamiento dinámico** permiten que los routers **se cuenten unos a otros qué redes conocen**, construyan sus tablas solos y las corrijan cuando algo cambia. Antes de configurarlos hay que saber repartir bien las direcciones: con **VLSM** se crean subredes de tamaños distintos sin desperdiciar, y con **CIDR** se agrupan redes para anunciar menos rutas. En esta unidad configuras **RIP** (vector distancia) y **OSPF** (estado de enlace), los diagnosticas y propagas con OSPF la ruta por defecto hacia Internet.
+Con tres sedes, escribir {{< g "rutaestatica" "rutas estáticas" >}} es asumible; con treinta, es imposible y, peor aún, la red no reacciona sola si cae un enlace. Los **protocolos de {{< g "dinamico" "enrutamiento dinámico" >}}** permiten que los {{< g "router" "routers" >}} **se cuenten unos a otros qué redes conocen**, construyan sus tablas solos y las corrijan cuando algo cambia. Antes de configurarlos hay que saber repartir bien las direcciones: con **{{< g "vlsm" "VLSM" >}}** se crean subredes de tamaños distintos sin desperdiciar, y con **{{< g "cidr" "CIDR" >}}** se agrupan redes para anunciar menos rutas. En esta unidad configuras **{{< g "rip" "RIP" >}}** (vector distancia) y **{{< g "ospf" "OSPF" >}}** (estado de enlace), los diagnosticas y propagas con OSPF la ruta por defecto hacia Internet.
 
 {{< ra "RA6" >}}
 
@@ -94,11 +94,13 @@ pasos:
     resaltar: [s4, s5]
 {{< /animacion >}}
 
+{{< practicas "ud06-enrutamiento/ud06-teoria#1" >}}
+
 ## 2. CIDR: agrupar redes
 
 **CIDR** (*Classless Inter-Domain Routing*, 1993) eliminó las clases y permite cualquier prefijo. Además de VLSM, permite **agrupar** varias redes contiguas en una sola ruta (**superred** o **ruta resumida**), lo que reduce las tablas de rutas: en Internet, sin CIDR, las tablas serían inmanejables.
 
-**Cómo se calcula un resumen:** se escriben las redes en binario y se cuentan los **bits comunes** de la izquierda.
+**Cómo se calcula un resumen:** se escriben las redes en {{< g "binario" "binario" >}} y se cuentan los **bits comunes** de la izquierda.
 
 | Red | Tercer octeto en binario |
 |---|---|
@@ -113,6 +115,8 @@ Para Hortanova, el operador y las otras sedes solo necesitan saber que **`10.20.
 
 > [!CAUTION]
 > Un resumen **demasiado amplio** puede incluir redes que no están detrás de ese router y atraer tráfico que luego se pierde. Resume solo bloques que de verdad son contiguos y tuyos.
+
+{{< practicas "ud06-enrutamiento/ud06-teoria#2" >}}
 
 ## 3. Enrutamiento estático frente a dinámico
 
@@ -142,9 +146,11 @@ Para Hortanova, el operador y las otras sedes solo necesitan saber que **`10.20.
 | Recursos | Pocos | Más memoria y CPU |
 | Ejemplos | RIPv1, RIPv2, (EIGRP es avanzado de vector distancia) | OSPF, IS-IS |
 
+{{< practicas "ud06-enrutamiento/ud06-teoria#3" >}}
+
 ## 4. Vector distancia y sus bucles
 
-Un router de vector distancia solo sabe **la distancia** (métrica) y **la dirección** (vecino) de cada red. Si una red cae, la mala noticia viaja despacio y pueden formarse **bucles**: R1 cree que R2 sabe llegar y R2 cree que R1 sabe, y la métrica sube y sube (**cuenta hasta el infinito**). Las defensas son:
+Un router de vector distancia solo sabe **la distancia** ({{< g "metrica" "métrica" >}}) y **la dirección** (vecino) de cada red. Si una red cae, la mala noticia viaja despacio y pueden formarse **bucles**: R1 cree que R2 sabe llegar y R2 cree que R1 sabe, y la métrica sube y sube (**cuenta hasta el infinito**). Las defensas son:
 
 | Mecanismo | Qué hace |
 |---|---|
@@ -192,6 +198,8 @@ R-ALZ# clear ip route *
 
 Fallos típicos: versiones distintas en cada router (v1 y v2 no se entienden por defecto), `network` que no cubre una interfaz, interfaz pasiva donde hay un vecino, `auto-summary` activo con redes discontinuas, o más de 15 saltos.
 
+{{< practicas "ud06-enrutamiento/ud06-teoria#5" >}}
+
 ## 6. OSPF
 
 **OSPF** (*Open Shortest Path First*) es el protocolo interior abierto más usado en empresas. Es de **estado de enlace**, sin clase, converge rápido, no tiene límite de saltos, usa como métrica un **coste** basado en el ancho de banda y tiene AD **110**.
@@ -216,7 +224,7 @@ sequenceDiagram
 3. **SPF:** cada router aplica el algoritmo de **Dijkstra** y calcula el árbol de caminos más cortos con él como raíz.
 4. **Mantenimiento:** solo se envían LSA cuando algo cambia (y se refrescan cada 30 minutos).
 
-En redes con varios routers en el mismo segmento (Ethernet) se elige un **DR** (router designado) y un **BDR** de reserva, para que todos hablen con el DR y no todos con todos. Gana la mayor **prioridad** de interfaz y, a igualdad, el mayor **router ID**.
+En redes con varios routers en el mismo segmento ({{< g "ethernet" "Ethernet" >}}) se elige un **DR** (router designado) y un **BDR** de reserva, para que todos hablen con el DR y no todos con todos. Gana la mayor **prioridad** de interfaz y, a igualdad, el mayor **router ID**.
 
 ### 6.2 Coste y router ID
 
@@ -280,11 +288,11 @@ Si se añade `always`, se anuncia aunque el propio router no tenga ruta por defe
 | `show ip ospf database` | La LSDB |
 | `debug ip ospf adj` | Por qué no se forma una adyacencia (área, máscara, temporizadores) |
 
-Fallos típicos: área o máscara distinta en un enlace, temporizadores Hello/Dead distintos, interfaz pasiva donde hay un vecino, router ID duplicado o una ACL que bloquea `224.0.0.5`.
+Fallos típicos: área o máscara distinta en un enlace, temporizadores Hello/Dead distintos, interfaz pasiva donde hay un vecino, router ID duplicado o una {{< g "acl" "ACL" >}} que bloquea `224.0.0.5`.
 
 ### 6.7 OSPF fuera de Cisco
 
-OSPF es un **estándar abierto** (RFC 2328, y OSPFv3 para IPv6 en el RFC 5340). En Linux lo implementa **FRRouting**, con una sintaxis casi igual a la del IOS:
+OSPF es un **estándar abierto** (RFC 2328, y OSPFv3 para {{< g "ipv6" "IPv6" >}} en el RFC 5340). En Linux lo implementa **FRRouting**, con una sintaxis casi igual a la del {{< g "ios" "IOS" >}}:
 
 ```text
 router ospf
@@ -292,6 +300,8 @@ router ospf
  network 10.20.1.64/30 area 0
  passive-interface eth1
 ```
+
+{{< practicas "ud06-enrutamiento/ud06-teoria#6" >}}
 
 ## Autoevaluación
 
