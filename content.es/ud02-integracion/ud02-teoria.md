@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Integrar un equipo en una red es conseguir tres cosas: que tenga **conexión física** (un cable bien hecho o una asociación wifi), que tenga una **dirección lógica** correcta (IP, máscara, puerta de enlace y DNS) y que **se pueda comprobar** que llega a donde tiene que llegar. En esta unidad aprendes los estándares Ethernet y 802.11, el cableado estructurado, el direccionamiento IPv4 con subredes, lo esencial de IPv6, los protocolos que ayudan (DHCP, ARP, ICMP), la configuración de adaptadores en Linux y Windows, cómo documentar la red en mapas y cómo vigilarla con SNMP.
+Integrar un equipo en una red es conseguir tres cosas: que tenga **conexión física** (un cable bien hecho o una asociación wifi), que tenga una **dirección lógica** correcta (IP, máscara, {{< g "gateway" "puerta de enlace" >}} y DNS) y que **se pueda comprobar** que llega a donde tiene que llegar. En esta unidad aprendes los estándares {{< g "ethernet" "Ethernet" >}} y 802.11, el {{< g "cableado" "cableado estructurado" >}}, el direccionamiento {{< g "ipv4" "IPv4" >}} con subredes, lo esencial de {{< g "ipv6" "IPv6" >}}, los protocolos que ayudan ({{< g "dhcp" "DHCP" >}}, {{< g "arp" "ARP" >}}, {{< g "icmp" "ICMP" >}}), la configuración de adaptadores en Linux y Windows, cómo documentar la red en mapas y cómo vigilarla con {{< g "snmp" "SNMP" >}}.
 
 {{< ra "RA2" >}}
 
@@ -28,7 +28,7 @@ Integrar un equipo en una red es conseguir tres cosas: que tenga **conexión fí
 
 ## 1. Ethernet (IEEE 802.3)
 
-**Ethernet** es el estándar de las redes locales cableadas. Define la capa física (cables, velocidades) y la subcapa de **control de acceso al medio (MAC)** de la capa de enlace.
+**Ethernet** es el estándar de las redes locales cableadas. Define la capa física (cables, velocidades) y la subcapa de **control de acceso al medio ({{< g "mac" "MAC" >}})** de la capa de enlace.
 
 ### 1.1 La trama Ethernet II
 
@@ -36,11 +36,11 @@ Integrar un equipo en una red es conseguir tres cosas: que tenga **conexión fí
 |---|---|---|---|---|---|
 | 8 bytes | 6 bytes | 6 bytes | 2 bytes (`0x0800` IPv4, `0x86DD` IPv6, `0x0806` ARP) | 46-1500 bytes | 4 bytes (CRC) |
 
-La **dirección MAC** tiene 48 bits escritos en hexadecimal (`00:1A:2B:3C:4D:5E`). Los 24 primeros bits son el **OUI**, que identifica al fabricante. La MAC `FF:FF:FF:FF:FF:FF` es la de **difusión**: la trama va a todos.
+La **dirección MAC** tiene 48 bits escritos en {{< g "binario" "hexadecimal" >}} (`00:1A:2B:3C:4D:5E`). Los 24 primeros bits son el **OUI**, que identifica al fabricante. La MAC `FF:FF:FF:FF:FF:FF` es la de **difusión**: la trama va a todos.
 
 ### 1.2 CSMA/CD
 
-En el Ethernet original todos compartían el cable. **CSMA/CD** (acceso múltiple por detección de portadora con detección de colisiones) funciona así: escucho si alguien transmite; si está libre, transmito; si detecto una colisión, envío una señal de atasco, espero un tiempo aleatorio y vuelvo a intentarlo. Con **conmutadores y dúplex completo** ya no hay colisiones y CSMA/CD queda inactivo, aunque el estándar lo mantiene.
+En el Ethernet original todos compartían el cable. **CSMA/CD** (acceso múltiple por detección de portadora con detección de colisiones) funciona así: escucho si alguien transmite; si está libre, transmito; si detecto una colisión, envío una señal de atasco, espero un tiempo aleatorio y vuelvo a intentarlo. Con **{{< g "conmutador" "conmutadores" >}} y dúplex completo** ya no hay colisiones y CSMA/CD queda inactivo, aunque el estándar lo mantiene.
 
 ### 1.3 Variantes de Ethernet
 
@@ -94,6 +94,8 @@ Un cliente se une a una WLAN en tres pasos: **descubre** la red (balizas o *beac
 | **WPA2/WPA3-Enterprise** (802.1X + servidor RADIUS) | Recomendado en empresa | Cada usuario entra con su propia credencial |
 | **WPA3-Personal** (SAE) | Recomendado | Resiste ataques de diccionario fuera de línea |
 
+{{< practicas "ud02-integracion/ud02-teoria#2" >}}
+
 ## 3. Cableado estructurado
 
 El **cableado estructurado** es una forma normalizada de cablear un edificio para que cualquier toma sirva para cualquier equipo. Las normas de referencia son **ANSI/TIA-568** e **ISO/IEC 11801**.
@@ -140,6 +142,8 @@ Los conectores RJ-45 se crimpan siguiendo las normas **T568A** o **T568B**:
 > [!NOTE]
 > Casi todos los equipos actuales tienen **Auto-MDIX**: detectan el tipo de cable y cruzan solos. Aun así hay que saber montar los dos, y en Packet Tracer **sí importa** usar el cable correcto si desactivas Auto-MDIX.
 
+{{< practicas "ud02-integracion/ud02-teoria#3" >}}
+
 ## 4. Sistemas de numeración
 
 Las direcciones se manejan en tres bases:
@@ -173,7 +177,7 @@ Número de hosts utilizables: **2<sup>h</sup> − 2**, donde *h* son los bits de
 
 ### 5.2 Clases, direcciones privadas y especiales
 
-Las **clases** (A: 1-126, B: 128-191, C: 192-223, D: multidifusión, E: experimental) son historia: desde 1993 se usa **CIDR** y el prefijo puede ser cualquiera. Sí siguen vigentes estos rangos:
+Las **clases** (A: 1-126, B: 128-191, C: 192-223, D: multidifusión, E: experimental) son historia: desde 1993 se usa **{{< g "cidr" "CIDR" >}}** y el prefijo puede ser cualquiera. Sí siguen vigentes estos rangos:
 
 | Rango | Uso |
 |---|---|
@@ -214,7 +218,9 @@ Prueba con la calculadora: cambia la IP y mueve el prefijo para ver cómo se des
 | /30 | 255.255.255.252 | 4 | 2 |
 
 > [!NOTE]
-> Si las subredes necesitan **tamaños distintos** (100 equipos en una, 10 en otra) se usa **VLSM**, y para anunciar varias redes como una sola, **superredes** o **CIDR**. Los dos se trabajan a fondo en la [UD06](/ud06-enrutamiento/ud06-teoria/).
+> Si las subredes necesitan **tamaños distintos** (100 equipos en una, 10 en otra) se usa **{{< g "vlsm" "VLSM" >}}**, y para anunciar varias redes como una sola, **superredes** o **CIDR**. Los dos se trabajan a fondo en la [UD06](/ud06-enrutamiento/ud06-teoria/).
+
+{{< practicas "ud02-integracion/ud02-teoria#5" >}}
 
 ## 6. Direccionamiento IPv6
 
@@ -228,7 +234,9 @@ Prueba con la calculadora: cambia la IP y mueve el prefijo para ver cómo se des
 | **Multidifusión** | `ff00::/8` | Un grupo de equipos. En IPv6 **no hay difusión** |
 | **Bucle local** | `::1/128` | El propio equipo |
 
-En una LAN se usa casi siempre un prefijo **/64**: los 64 primeros bits son la red y los otros 64 el identificador del interfaz. Un equipo puede configurarse solo con **SLAAC** (el router anuncia el prefijo y el equipo genera su parte), con **DHCPv6** o manualmente. En lugar de ARP, IPv6 usa **NDP** (descubrimiento de vecinos, con mensajes ICMPv6).
+En una LAN se usa casi siempre un prefijo **/64**: los 64 primeros bits son la red y los otros 64 el identificador del interfaz. Un equipo puede configurarse solo con **SLAAC** (el {{< g "router" "router" >}} anuncia el prefijo y el equipo genera su parte), con **DHCPv6** o manualmente. En lugar de ARP, IPv6 usa **NDP** (descubrimiento de vecinos, con mensajes ICMPv6).
+
+{{< practicas "ud02-integracion/ud02-teoria#6" >}}
 
 ## 7. Protocolos de apoyo: DHCP, ARP e ICMP
 
@@ -279,6 +287,8 @@ pasos:
     viaje: [{de: srv, a: pc, t: "Ack", c: 2}]
 {{< /animacion >}}
 
+{{< practicas "ud02-integracion/ud02-teoria#7" >}}
+
 ## 8. Adaptadores de red
 
 ### 8.1 En Linux (Debian 13)
@@ -313,9 +323,11 @@ nmcli dev wifi connect "Hortanova-Personal" --ask   # unirse a una wifi
 
 ### 8.2 En Windows 11
 
-- **Gráfico:** *Configuración* → *Red e Internet* → *Ethernet* (o *Wi-Fi*) → *Asignación de IP* → *Editar*.
+- **Gráfico:** *Configuración* → *Red e Internet* → *Ethernet* (o *{{< g "wifi" "Wi-Fi" >}}*) → *Asignación de IP* → *Editar*.
 - **Consola:** `ipconfig /all`, `ipconfig /release` y `/renew` (DHCP), `netsh interface ipv4 set address "Ethernet" static 10.20.0.141 255.255.255.192 10.20.0.129`.
 - **PowerShell:** `Get-NetIPConfiguration`, `New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 10.20.0.141 -PrefixLength 26 -DefaultGateway 10.20.0.129`.
+
+{{< practicas "ud02-integracion/ud02-teoria#8" >}}
 
 ## 9. Comprobar la conectividad
 
@@ -332,6 +344,8 @@ Se comprueba **de dentro hacia fuera**, para saber en qué punto se rompe:
 
 Otros comandos útiles: `ip neigh` / `arp -a` (caché ARP), `ss -tulpn` / `netstat -ano` (puertos abiertos), `nslookup` o `dig` (DNS), `ethtool enp0s3` (velocidad y dúplex negociados).
 
+{{< practicas "ud02-integracion/ud02-teoria#9" >}}
+
 ## 10. Diseño jerárquico y documentación
 
 Las redes de empresa se diseñan en **tres capas**:
@@ -345,9 +359,11 @@ Las redes de empresa se diseñan en **tres capas**:
 En redes pequeñas, núcleo y distribución se unen (**núcleo colapsado**). Toda red debe estar **documentada** con dos mapas:
 
 - **Mapa físico:** dónde está cada equipo, armario, toma y cable, y por qué puerto se conecta.
-- **Mapa lógico:** redes, VLAN, direcciones, puertas de enlace y protocolos.
+- **Mapa lógico:** redes, {{< g "vlan" "VLAN" >}}, direcciones, puertas de enlace y protocolos.
 
 Herramientas: diagrams.net, Packet Tracer (vistas *Logical* y *Physical*), Nmap para descubrir equipos (`nmap -sn 10.20.0.128/26`) y los propios protocolos CDP/LLDP de los equipos de red.
+
+{{< practicas "ud02-integracion/ud02-teoria#10" >}}
 
 ## 11. Monitorización con SNMP
 
@@ -363,6 +379,8 @@ Herramientas: diagrams.net, Packet Tracer (vistas *Logical* y *Physical*), Nmap 
 | **Trap** | Aviso que el agente envía por su cuenta al gestor (un puerto que se cae) |
 
 Las operaciones son **GET** (consultar), **GETNEXT/GETBULK** (recorrer), **SET** (modificar) y **TRAP/INFORM** (avisar). Usa UDP **161** (consultas) y **162** (traps). La versión **SNMPv3** añade usuarios, autenticación y cifrado: es la que debe usarse en producción.
+
+{{< practicas "ud02-integracion/ud02-teoria#11" >}}
 
 ## Autoevaluación
 

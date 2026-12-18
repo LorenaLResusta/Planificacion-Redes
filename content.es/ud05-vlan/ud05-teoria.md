@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Una **VLAN** (red local virtual) divide un conmutador, o un conjunto de conmutadores, en varias **redes lógicas independientes**: cada VLAN es su propio dominio de difusión y, para pasar de una a otra, hace falta un router. Así el almacén, la administración y la wifi de socios de Hortanova pueden compartir cables y conmutadores sin verse entre sí. En esta unidad creas VLAN, asignas puertos, configuras los **enlaces troncales** 802.1Q que las transportan entre conmutadores, enrutas entre ellas y las gestionas de forma centralizada con **VTP**.
+Una **{{< g "vlan" "VLAN" >}}** (red local virtual) divide un conmutador, o un conjunto de {{< g "conmutador" "conmutadores" >}}, en varias **redes lógicas independientes**: cada VLAN es su propio {{< g "colision" "dominio de difusión" >}} y, para pasar de una a otra, hace falta un {{< g "router" "router" >}}. Así el almacén, la administración y la wifi de socios de Hortanova pueden compartir cables y conmutadores sin verse entre sí. En esta unidad creas VLAN, asignas puertos, configuras los **{{< g "troncal" "enlaces troncales" >}}** 802.1Q que las transportan entre conmutadores, enrutas entre ellas y las gestionas de forma centralizada con **{{< g "vtp" "VTP" >}}**.
 
 {{< ra "RA5" >}}
 
@@ -20,7 +20,7 @@ Una **VLAN** (red local virtual) divide un conmutador, o un conjunto de conmutad
 - Describir las ventajas de las VLAN y sus tipos.
 - Crear VLAN y asignarles puertos.
 - Configurar enlaces troncales 802.1Q y la VLAN nativa.
-- Enrutar entre VLAN con un router (*router-on-a-stick*) y con un conmutador multicapa.
+- Enrutar entre VLAN con un router (*{{< g "rons" "router-on-a-stick" >}}*) y con un conmutador multicapa.
 - Describir y configurar VTP para administrar las VLAN de forma centralizada.
 - Diagnosticar las incidencias más habituales.
 
@@ -28,7 +28,7 @@ Una **VLAN** (red local virtual) divide un conmutador, o un conjunto de conmutad
 
 ## 1. Para qué sirven las VLAN
 
-Sin VLAN, todos los equipos conectados a los conmutadores de un edificio forman **un solo dominio de difusión**: cada ARP o DHCP llega a todos, cualquiera puede ver los servidores y un problema en un sitio afecta a todo. Las VLAN aportan:
+Sin VLAN, todos los equipos conectados a los conmutadores de un edificio forman **un solo dominio de difusión**: cada {{< g "arp" "ARP" >}} o {{< g "dhcp" "DHCP" >}} llega a todos, cualquiera puede ver los servidores y un problema en un sitio afecta a todo. Las VLAN aportan:
 
 | Ventaja | Ejemplo en Hortanova |
 |---|---|
@@ -49,9 +49,11 @@ Sin VLAN, todos los equipos conectados a los conmutadores de un edificio forman 
 | **De gestión** | La de las IP de administración de los conmutadores (en Hortanova, la 99) |
 | **De voz** | Separa los teléfonos IP con prioridad (QoS) |
 
-Según **cómo se asigna** un equipo a una VLAN: **estáticas** o **por puerto** (el administrador fija la VLAN de cada puerto: es lo más común) y **dinámicas** (la VLAN depende de la MAC o del usuario, con un servidor como RADIUS y 802.1X).
+Según **cómo se asigna** un equipo a una VLAN: **estáticas** o **por puerto** (el administrador fija la VLAN de cada puerto: es lo más común) y **dinámicas** (la VLAN depende de la {{< g "mac" "MAC" >}} o del usuario, con un servidor como RADIUS y 802.1X).
 
 Las VLAN normales van de la **1 a la 1005** (se guardan en `vlan.dat`); las extendidas, de la **1006 a la 4094**.
+
+{{< practicas "ud05-vlan/ud05-teoria#1" >}}
 
 ## 2. Crear VLAN y asignar puertos
 
@@ -87,6 +89,8 @@ SW-OFI(config)# interface vlan 99
 SW-OFI(config-if)# ip address 10.20.1.19 255.255.255.240
 SW-OFI(config-if)# no shutdown
 ```
+
+{{< practicas "ud05-vlan/ud05-teoria#2" >}}
 
 ## 3. Enlaces troncales 802.1Q
 
@@ -164,13 +168,15 @@ pasos:
     viaje: [{de: a2, a: s1, t: "trama", c: 2, dur: 700}, {de: s1, a: s2, t: "VLAN 20", c: 2, tras: 750, dur: 800}, {de: s2, a: b2, t: "trama", c: 2, tras: 1600, dur: 700}]
 {{< /animacion >}}
 
+{{< practicas "ud05-vlan/ud05-teoria#3" >}}
+
 ## 4. Enrutamiento entre VLAN
 
 Cada VLAN es una red IP distinta (en Hortanova, la 10 es `10.20.0.128/26` y la 20 `10.20.0.192/27`). Para que un equipo de la VLAN 10 hable con uno de la 20 hace falta **un dispositivo de capa 3**.
 
 ### 4.1 Router-on-a-stick
 
-Un **único enlace troncal** entre el conmutador y el router, dividido en **subinterfaces**, una por VLAN, cada una con su etiqueta y con la IP que será la **puerta de enlace** de esa VLAN.
+Un **único enlace troncal** entre el conmutador y el router, dividido en **subinterfaces**, una por VLAN, cada una con su etiqueta y con la IP que será la **{{< g "gateway" "puerta de enlace" >}}** de esa VLAN.
 
 ```text
 R-ALZ(config)# interface g0/0
@@ -218,6 +224,8 @@ Una SVI solo está *up* si la VLAN existe y hay al menos un puerto activo en ell
 | Configuración | Subinterfaces en el router | SVI y `ip routing` |
 | Uso típico | Oficinas pequeñas, laboratorio | Empresas medianas y grandes |
 
+{{< practicas "ud05-vlan/ud05-teoria#4" >}}
+
 ## 5. Administración centralizada de VLAN: VTP
 
 En una red con veinte conmutadores, crear la misma VLAN a mano en todos es lento y fácil de equivocar. Los **protocolos de administración centralizada** de VLAN propagan la base de datos de VLAN por los troncales: **VTP** (VLAN Trunking Protocol) de Cisco, y el estándar **MVRP** (IEEE 802.1ak, sucesor de GVRP).
@@ -248,6 +256,8 @@ SW-OFI# show vtp password
 > [!CAUTION]
 > **El peligro de VTP.** Si conectas a la red un conmutador de pruebas, en modo servidor, del mismo dominio y con un **número de revisión mayor**, su base de datos **sustituye a la de todos**: si en él solo existe la VLAN 1, toda la empresa pierde sus VLAN de golpe. Antes de conectar un conmutador usado, ponlo en modo transparente (eso reinicia la revisión a 0) o bórrale `vlan.dat`. VTPv3 añade un *servidor primario* que evita este problema.
 
+{{< practicas "ud05-vlan/ud05-teoria#5" >}}
+
 ## 6. Diagnóstico de VLAN
 
 | Síntoma | Causa probable | Cómo se ve |
@@ -261,6 +271,8 @@ SW-OFI# show vtp password
 | Una SVI está *down* | No hay ningún puerto activo en esa VLAN | `show ip interface brief` |
 
 Método: **de abajo arriba**. Primero el enlace físico, después que el puerto esté en la VLAN correcta, después el troncal y, por último, el enrutamiento entre VLAN.
+
+{{< practicas "ud05-vlan/ud05-teoria#6" >}}
 
 ## Autoevaluación
 

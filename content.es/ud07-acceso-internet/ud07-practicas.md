@@ -20,14 +20,14 @@ bookToc: true
 
 ## Preparación
 
-Parte de la red de la [práctica 6.7](/ud06-enrutamiento/ud06-practicas/): R-ALZ, R-SUE y R-VAL con OSPF y la ruta por defecto propagada, y el router **ISP** con un servidor «de Internet» `192.0.2.10`. **Quita del ISP la ruta hacia `10.20.0.0/23`**: en Internet nadie sabe llegar a las redes privadas. Deja en el ISP solo una ruta hacia el bloque público de Hortanova:
+Parte de la red de la [práctica 6.7](/ud06-enrutamiento/ud06-practicas/): R-ALZ, R-SUE y R-VAL con {{< g "ospf" "OSPF" >}} y la ruta por defecto propagada, y el {{< g "router" "router" >}} **ISP** con un servidor «de Internet» `192.0.2.10`. **Quita del ISP la ruta hacia `10.20.0.0/23`**: en Internet nadie sabe llegar a las redes privadas. Deja en el ISP solo una ruta hacia el bloque público de Hortanova:
 
 ```text
 ISP(config)# no ip route 10.20.0.0 255.255.254.0 198.51.100.2
 ISP(config)# ip route 203.0.113.8 255.255.255.248 198.51.100.2
 ```
 
-Comprueba que, sin NAT, los PC de Hortanova ya **no llegan** a `192.0.2.10`.
+Comprueba que, sin {{< g "nat" "NAT" >}}, los PC de Hortanova ya **no llegan** a `192.0.2.10`.
 
 ---
 
@@ -35,9 +35,11 @@ Comprueba que, sin NAT, los PC de Hortanova ya **no llegan** a `192.0.2.10`.
 
 {{< practica num="7.1" tipo="Guiada" duracion="2,5 h" nivel="1" ra="RA7: b" entorno="Packet Tracer" entrega="p7_1.pkt + p7_1.md" >}}
 
+{{< teoria "7.1" >}}
+
 #### Objetivo
 
-Hacer accesible desde Internet un servidor interno con una traducción estática y ver la tabla NAT.
+Hacer accesible desde Internet un servidor interno con una traducción estática y ver la tabla {{< g "nat" "NAT" >}}.
 
 #### Desarrollo
 
@@ -48,7 +50,7 @@ Hacer accesible desde Internet un servidor interno con una traducción estática
 3. **Desde Internet.** Añade un PC «de Internet» en la red del servidor externo (`192.0.2.20/24`, puerta `192.0.2.1`). Abre en su navegador `http://203.0.113.10`: debe aparecer la web del servidor de pedidos.
 4. **La tabla.** `show ip nat translations`: identifica las cuatro direcciones (interior local, interior global, exterior local y exterior global). `show ip nat statistics`: ¿cuántos aciertos hay?
 5. **Modo simulación.** Sigue un paquete de la petición web y compara la cabecera IP **antes** y **después** de pasar por R-ALZ.
-6. **El riesgo.** Desde el PC de Internet haz `ping 203.0.113.10`: también responde. Explica por qué la NAT estática expone **todos** los puertos y qué ACL pondrías en la interfaz exterior para dejar pasar solo HTTPS al servidor.
+6. **El riesgo.** Desde el PC de Internet haz `ping 203.0.113.10`: también responde. Explica por qué la NAT estática expone **todos** los puertos y qué {{< g "acl" "ACL" >}} pondrías en la interfaz exterior para dejar pasar solo HTTPS al servidor.
 
 {{% /steps %}}
 
@@ -65,6 +67,8 @@ Hacer accesible desde Internet un servidor interno con una traducción estática
 
 {{< practica num="7.2" tipo="Guiada" duracion="2 h" nivel="2" ra="RA7: c" entorno="Packet Tracer" entrega="p7_2.pkt + p7_2.md" >}}
 
+{{< teoria "7.2" >}}
+
 #### Objetivo
 
 Traducir dinámicamente las direcciones internas con un *pool* y comprobar qué pasa cuando se agota.
@@ -73,11 +77,11 @@ Traducir dinámicamente las direcciones internas con un *pool* y comprobar qué 
 
 {{% steps %}}
 
-1. **El pool.** Crea el pool `HORTANOVA` con solo **dos** direcciones (`203.0.113.11` y `.12`) y una ACL estándar que incluya `10.20.0.0/23`. Asocia ambos con `ip nat inside source list 1 pool HORTANOVA`.
-2. **Dos equipos.** Desde dos PC distintos haz ping a `192.0.2.10`. Mira la tabla: ¿qué pública ha recibido cada uno?
+1. **El pool.** Crea el pool `HORTANOVA` con solo **dos** direcciones (`203.0.113.11` y `.12`) y una {{< g "acl" "ACL" >}} estándar que incluya `10.20.0.0/23`. Asocia ambos con `ip nat inside source list 1 pool HORTANOVA`.
+2. **Dos equipos.** Desde dos PC distintos haz {{< g "icmp" "ping" >}} a `192.0.2.10`. Mira la tabla: ¿qué pública ha recibido cada uno?
 3. **El tercero.** Haz ping desde un tercer PC. ¿Qué ocurre? Mira `show ip nat statistics` (*misses*, pool agotado).
 4. **Liberar.** `clear ip nat translation *` y repite desde el tercer PC.
-5. **Reflexiona.** ¿En qué casos tendría sentido hoy una NAT dinámica sin sobrecarga? Escribe una ventaja y un inconveniente frente a la PAT.
+5. **Reflexiona.** ¿En qué casos tendría sentido hoy una {{< g "nat" "NAT" >}} dinámica sin sobrecarga? Escribe una ventaja y un inconveniente frente a la PAT.
 
 {{% /steps %}}
 
@@ -93,6 +97,8 @@ Traducir dinámicamente las direcciones internas con un *pool* y comprobar qué 
 
 {{< practica num="7.3" tipo="Guiada" duracion="2,5 h" nivel="2" ra="RA7: a, c" entorno="Packet Tracer" entrega="p7_3.pkt + p7_3.md" >}}
 
+{{< teoria "7.3" >}}
+
 #### Objetivo
 
 Dar salida a Internet a todas las sedes con una sola dirección pública y publicar servicios concretos con redirección de puertos.
@@ -101,8 +107,8 @@ Dar salida a Internet a todas las sedes con una sola dirección pública y publi
 
 {{% steps %}}
 
-1. **PAT.** Sustituye la NAT dinámica por `ip nat inside source list 1 interface g0/1 overload` (la IP de la interfaz exterior, `198.51.100.2`).
-2. **Muchos equipos.** Desde varios PC de Alzira, Sueca y València navega a `http://192.0.2.10` y haz ping. Mira la tabla: ¿qué distingue a cada conversación si todas tienen la misma interior global?
+1. **{{< g "nat" "PAT" >}}.** Sustituye la NAT dinámica por `ip nat inside source list 1 interface g0/1 overload` (la IP de la interfaz exterior, `198.51.100.2`).
+2. **Muchos equipos.** Desde varios PC de Alzira, Sueca y València navega a `http://192.0.2.10` y haz {{< g "icmp" "ping" >}}. Mira la tabla: ¿qué distingue a cada conversación si todas tienen la misma interior global?
 3. **Redirección.** Publica, con la pública `203.0.113.9`, el puerto **443** hacia el servidor de pedidos (`10.20.1.10:443`) y el puerto **2222** hacia el SSH de un servidor Linux (`10.20.1.11:22`). Comprueba desde el PC de Internet.
 4. **Lo que no se ve.** Desde el PC de Internet intenta llegar a un PC interno (`10.20.0.140` o cualquier pública del bloque sin traducción). ¿Por qué no se puede?
 5. **Ventajas e inconvenientes.** Con lo que has visto en las prácticas 7.1 a 7.3, escribe tres ventajas y tres inconvenientes de NAT, cada uno con un ejemplo de esta red.
@@ -122,17 +128,19 @@ Dar salida a Internet a todas las sedes con una sola dirección pública y publi
 
 {{< practica num="7.4" tipo="Autónoma" duracion="1,5 h" nivel="2" ra="RA7: a" entorno="Packet Tracer · archivo p7_4_averias.pkt" entrega="p7_4.md" >}}
 
+{{< teoria "7.4" >}}
+
 #### Objetivo
 
-Encontrar fallos de NAT con los comandos de diagnóstico.
+Encontrar fallos de {{< g "nat" "NAT" >}} con los comandos de diagnóstico.
 
 #### Enunciado
 
-En el archivo, Hortanova no sale a Internet por **cuatro motivos**: las interfaces `inside` y `outside` están intercambiadas en un router, la ACL de NAT no incluye la red de Sueca, falta `overload` con un pool de una sola dirección y el ISP no tiene ruta hacia el bloque público. Para cada uno, documenta síntoma, comandos (`show ip nat statistics`, `show ip nat translations`, `debug ip nat`, `show access-lists`, `show ip route`), causa, solución y comprobación.
+En el archivo, Hortanova no sale a Internet por **cuatro motivos**: las interfaces `inside` y `outside` están intercambiadas en un {{< g "router" "router" >}}, la {{< g "acl" "ACL" >}} de NAT no incluye la red de Sueca, falta `overload` con un pool de una sola dirección y el ISP no tiene ruta hacia el bloque público. Para cada uno, documenta síntoma, comandos (`show ip nat statistics`, `show ip nat translations`, `debug ip nat`, `show access-lists`, `show ip route`), causa, solución y comprobación.
 
 #### Pistas
 
-- Si `show ip nat translations` está vacía mientras haces ping, la traducción ni siquiera empieza: interfaces o ACL.
+- Si `show ip nat translations` está vacía mientras haces {{< g "icmp" "ping" >}}, la traducción ni siquiera empieza: interfaces o ACL.
 - Si la traducción aparece pero la respuesta no vuelve, mira las rutas del otro lado.
 
 #### Lista de comprobación
@@ -146,6 +154,8 @@ En el archivo, Hortanova no sale a Internet por **cuatro motivos**: las interfac
 
 {{< practica num="7.5" tipo="Autónoma" duracion="2,5 h" nivel="1" ra="RA7: d, e, f" entorno="Navegador" entrega="p7_5.md o PDF" >}}
 
+{{< teoria "7.5" >}}
+
 #### Objetivo
 
 Describir y comparar las tecnologías de acceso a redes públicas, de las históricas a las actuales.
@@ -155,8 +165,8 @@ Describir y comparar las tecnologías de acceso a redes públicas, de las histó
 1. **Ficha de cada tecnología:** Frame Relay, RDSI, ADSL, Wifi, WiMAX, UMTS y HSDPA. Para cada una: tipo (conmutación de circuitos o de paquetes, fija o inalámbrica), medio, velocidades típicas, alcance, para qué se usaba y qué la ha sustituido.
 2. **Wifi frente a WiMAX:** una tabla con **tres analogías** y **cinco diferencias**.
 3. **UMTS frente a HSDPA:** qué mejora HSDPA sobre UMTS y por qué solo afecta a la bajada.
-4. **Tu caso:** averigua qué tecnología de acceso tiene tu casa y el instituto (pregunta, mira el router o la factura) y mide la velocidad real de bajada, subida y latencia con un test de velocidad. Compárala con lo contratado.
-5. **Recomendación para Hortanova:** la cooperativa duda entre fibra FTTH simétrica con IP fija, un enlace Metro Ethernet del operador y un router 4G/5G de respaldo. Recomienda una combinación y justifícala en diez líneas.
+4. **Tu caso:** averigua qué tecnología de acceso tiene tu casa y el instituto (pregunta, mira el {{< g "router" "router" >}} o la factura) y mide la velocidad real de bajada, subida y latencia con un test de velocidad. Compárala con lo contratado.
+5. **Recomendación para Hortanova:** la cooperativa duda entre fibra FTTH simétrica con IP fija, un enlace Metro {{< g "ethernet" "Ethernet" >}} del operador y un router 4G/5G de respaldo. Recomienda una combinación y justifícala en diez líneas.
 
 #### Pistas
 
@@ -179,8 +189,8 @@ Describir y comparar las tecnologías de acceso a redes públicas, de las histó
 
 Completa la red de la cooperativa con la salida a Internet y prepárate para la [defensa final](/guia/proyecto-hortanova/#defensa-final):
 
-1. **PAT** para todas las redes de las tres sedes con la IP de la interfaz exterior de R-ALZ.
-2. El servidor de pedidos publicado con **NAT estática** (`203.0.113.10`) y una **ACL** en la interfaz exterior que solo deje pasar HTTPS hacia él.
+1. **{{< g "nat" "PAT" >}}** para todas las redes de las tres sedes con la IP de la interfaz exterior de R-ALZ.
+2. El servidor de pedidos publicado con **NAT estática** (`203.0.113.10`) y una **{{< g "acl" "ACL" >}}** en la interfaz exterior que solo deje pasar HTTPS hacia él.
 3. Comprobaciones: navegación desde cada sede, acceso al servidor de pedidos desde Internet, tabla NAT y estadísticas.
-4. **Memoria final** (máximo 15 páginas): requisitos, mapas físico y lógico, plan de direcciones IPv4 e IPv6, tabla de VLAN, configuración de cada equipo (como anexo), pruebas realizadas y mejoras que propondrías (redundancia, segunda salida, IPv6 hasta Internet).
+4. **Memoria final** (máximo 15 páginas): requisitos, mapas físico y lógico, plan de direcciones {{< g "ipv4" "IPv4" >}} e {{< g "ipv6" "IPv6" >}}, tabla de {{< g "vlan" "VLAN" >}}, configuración de cada equipo (como anexo), pruebas realizadas y mejoras que propondrías (redundancia, segunda salida, IPv6 hasta Internet).
 5. **Presentación** de 10 minutos y resolución en directo de una avería.

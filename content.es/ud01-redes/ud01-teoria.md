@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Una **red de datos** es un conjunto de equipos unidos por **medios de transmisión** que se ponen de acuerdo, mediante **protocolos**, para intercambiar información. Para que un vídeo llegue de un servidor a tu móvil intervienen cables, ondas de radio, tarjetas de red, conmutadores, routers y una pila de protocolos que trocea, numera, dirige y comprueba cada fragmento. En esta unidad montas el **mapa mental** que usarás todo el curso: qué tipos de red hay, por dónde viajan los bits, cómo se organizan los protocolos en capas y qué dispositivo trabaja en cada capa.
+Una **red de datos** es un conjunto de equipos unidos por **medios de transmisión** que se ponen de acuerdo, mediante **{{< g "protocolo" "protocolos" >}}**, para intercambiar información. Para que un vídeo llegue de un servidor a tu móvil intervienen cables, ondas de radio, tarjetas de red, {{< g "conmutador" "conmutadores" >}}, {{< g "router" "routers" >}} y una pila de protocolos que trocea, numera, dirige y comprueba cada fragmento. En esta unidad montas el **mapa mental** que usarás todo el curso: qué tipos de red hay, por dónde viajan los bits, cómo se organizan los protocolos en capas y qué dispositivo trabaja en cada capa.
 
 {{< ra "RA1" >}}
 
@@ -19,9 +19,9 @@ Una **red de datos** es un conjunto de equipos unidos por **medios de transmisi�
 
 - Explicar por qué las redes no paran de crecer y evolucionar.
 - Distinguir los medios de transmisión guiados y no guiados y sus características.
-- Reconocer los tipos de red por su alcance y las topologías físicas y lógicas.
-- Describir las arquitecturas OSI y TCP/IP, sus niveles y qué es un protocolo.
-- Explicar el encapsulamiento y cómo trabaja una pila de protocolos.
+- Reconocer los tipos de red por su alcance y las {{< g "topologia" "topologías" >}} físicas y lógicas.
+- Describir las arquitecturas {{< g "osi" "OSI" >}} y {{< g "tcpip" "TCP/IP" >}}, sus niveles y qué es un protocolo.
+- Explicar el {{< g "encapsulamiento" "encapsulamiento" >}} y cómo trabaja una pila de protocolos.
 - Clasificar los elementos de una red y los dispositivos de interconexión por su nivel.
 
 ---
@@ -40,7 +40,7 @@ Hace treinta años una red conectaba unos pocos ordenadores de una oficina. Hoy 
 | **Abaratamiento** | Fibra hasta casa, puntos de acceso y conmutadores cada vez más baratos |
 | **Estándares abiertos** | TCP/IP, Ethernet y wifi permiten que equipos de fabricantes distintos se entiendan |
 
-Esta presión obliga a las redes a **evolucionar**: de 10 Mb/s a 10 Gb/s en el puesto de trabajo, de IPv4 a IPv6 porque se acaban las direcciones, del cable a la radio y de las redes separadas para voz, datos y vídeo a una sola **red convergente**.
+Esta presión obliga a las redes a **evolucionar**: de 10 Mb/s a 10 Gb/s en el puesto de trabajo, de {{< g "ipv4" "IPv4" >}} a {{< g "ipv6" "IPv6" >}} porque se acaban las direcciones, del cable a la radio y de las redes separadas para voz, datos y vídeo a una sola **red convergente**.
 
 ## 2. Tipos de red
 
@@ -53,7 +53,7 @@ Esta presión obliga a las redes a **evolucionar**: de 10 Mb/s a 10 Gb/s en el p
 | **MAN** (metropolitana) | Una ciudad | Red de fibra que une las sedes de un ayuntamiento | Fibra, Metro Ethernet |
 | **WAN** (extensa) | Países o continentes | La red de un operador; Internet | Fibra, enlaces de operador, satélite |
 
-Otras clasificaciones útiles: **WLAN** (LAN inalámbrica), **SAN** (red de almacenamiento), redes **públicas** frente a **privadas**, y por su relación entre equipos, **cliente-servidor** o **entre iguales** (*peer-to-peer*).
+Otras clasificaciones útiles: **WLAN** ({{< g "lanwan" "LAN" >}} inalámbrica), **SAN** (red de almacenamiento), redes **públicas** frente a **privadas**, y por su relación entre equipos, **cliente-servidor** o **entre iguales** (*peer-to-peer*).
 
 ### 2.2 Topologías
 
@@ -92,7 +92,9 @@ flowchart LR
 
 - **Símplex:** en un solo sentido (la emisión de radio).
 - **Semidúplex:** en los dos sentidos, pero no a la vez (un *walkie-talkie*; el wifi clásico).
-- **Dúplex completo:** en los dos sentidos a la vez (un enlace Ethernet entre PC y conmutador).
+- **Dúplex completo:** en los dos sentidos a la vez (un enlace {{< g "ethernet" "Ethernet" >}} entre PC y conmutador).
+
+{{< practicas "ud01-redes/ud01-teoria#2" >}}
 
 ## 3. Medios de transmisión
 
@@ -133,6 +135,8 @@ El trenzado del cobre reduce la diafonía y la EMI. La fibra no conduce electric
 | **Infrarrojos** | Luz no visible | Pocos metros, sin obstáculos | Mandos a distancia |
 
 Los factores físicos que más afectan al medio inalámbrico son la **distancia**, los **obstáculos** (paredes, agua, metal), las **interferencias** con otras redes en el mismo canal y el **número de equipos** que comparten el medio.
+
+{{< practicas "ud01-redes/ud01-teoria#3" >}}
 
 ## 4. Arquitecturas de red y protocolos
 
@@ -183,11 +187,11 @@ Cada cabecera contiene las **direcciones de su capa**:
 | Red | **Dirección IP** | El equipo en el conjunto de redes | `10.20.1.10`, `2001:db8:20:30::10` |
 | Enlace | **Dirección MAC** | La tarjeta de red en el mismo segmento | `00:1A:2B:3C:4D:5E` |
 
-La dirección IP de origen y destino **no cambia** en todo el viaje (salvo NAT, UD07); las direcciones MAC **cambian en cada salto**, porque cada router abre la trama, mira el paquete y lo mete en una trama nueva para el siguiente tramo.
+La dirección IP de origen y destino **no cambia** en todo el viaje (salvo {{< g "nat" "NAT" >}}, UD07); las {{< g "mac" "direcciones MAC" >}} **cambian en cada salto**, porque cada router abre la trama, mira el paquete y lo mete en una trama nueva para el siguiente tramo.
 
 ### 4.4 Cómo funciona la pila en las distintas arquitecturas
 
-- En **TCP/IP**, una petición web baja por Aplicación (HTTP) → Transporte (TCP, establece la conexión con el *three-way handshake* SYN, SYN-ACK, ACK) → Internet (IP decide si el destino está en su red o hay que ir a la puerta de enlace) → Acceso a la red (ARP averigua la MAC del siguiente salto y Ethernet envía la trama).
+- En **TCP/IP**, una petición web baja por Aplicación (HTTP) → Transporte (TCP, establece la conexión con el *three-way handshake* SYN, SYN-ACK, ACK) → Internet (IP decide si el destino está en su red o hay que ir a la {{< g "gateway" "puerta de enlace" >}}) → Acceso a la red ({{< g "arp" "ARP" >}} averigua la MAC del siguiente salto y Ethernet envía la trama).
 - En **OSI**, las mismas funciones se reparten en siete capas; sesión y presentación, que TCP/IP deja dentro de la aplicación, están separadas.
 - Otras arquitecturas históricas (IPX/SPX de Novell, AppleTalk, SNA de IBM) seguían la misma idea de capas con protocolos propios. Hoy prácticamente todo es TCP/IP.
 
@@ -225,6 +229,8 @@ pasos:
     viaje: [{de: t, a: b, t: "bits", c: 5}]
 {{< /animacion >}}
 
+{{< practicas "ud01-redes/ud01-teoria#4" >}}
+
 ## 5. Elementos de una red
 
 Los **elementos funcionales** de una red son los que intervienen en la comunicación:
@@ -235,6 +241,8 @@ Los **elementos funcionales** de una red son los que intervienen en la comunicac
 | **Lógicos** (software) | Protocolos, direcciones (MAC, IP), sistemas operativos de red, servicios (DNS, DHCP), configuraciones (VLAN, rutas) |
 
 Y los **papeles** de los equipos: **equipo final** (origen o destino de los datos), **equipo intermedio** (los reenvía: conmutador, router, punto de acceso) y **medio** (por donde viajan).
+
+{{< practicas "ud01-redes/ud01-teoria#5" >}}
 
 ## 6. Dispositivos de interconexión por capa
 
@@ -248,6 +256,8 @@ Y los **papeles** de los equipos: **equipo final** (origen o destino de los dato
 | **Router** (encaminador) | 3 | IP | Une redes distintas y elige el camino | Separa dominios de **difusión** |
 | **Conmutador multicapa** | 2 y 3 | MAC e IP | Conmuta y enruta en hardware | Separa difusión entre VLAN |
 | **Cortafuegos, balanceador, proxy** | 3-7 | Puertos, aplicación | Filtran, reparten o intermedian | — |
+
+{{< practicas "ud01-redes/ud01-teoria#6" >}}
 
 ## Autoevaluación
 

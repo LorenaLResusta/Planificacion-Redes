@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-El **conmutador** (*switch*) es el dispositivo al que se conectan todos los equipos de una red local. Aprende solo qué equipo está detrás de cada puerto y envía cada trama únicamente por donde toca. Un conmutador **gestionable** además se configura: se le pone nombre y contraseñas, se le da una IP para administrarlo a distancia, se protegen sus puertos, se actualiza su sistema operativo y, cuando hay enlaces redundantes, **Spanning Tree** evita que una trama dé vueltas para siempre. En esta unidad trabajas con el **IOS** de Cisco, que es el que usan Packet Tracer y los equipos del aula; los conceptos son los mismos en cualquier fabricante.
+El **conmutador** (*{{< g "conmutador" "switch" >}}*) es el dispositivo al que se conectan todos los equipos de una red local. Aprende solo qué equipo está detrás de cada puerto y envía cada trama únicamente por donde toca. Un conmutador **gestionable** además se configura: se le pone nombre y contraseñas, se le da una IP para administrarlo a distancia, se protegen sus puertos, se actualiza su sistema operativo y, cuando hay enlaces redundantes, **{{< g "stp" "Spanning Tree" >}}** evita que una trama dé vueltas para siempre. En esta unidad trabajas con el **{{< g "ios" "IOS" >}}** de Cisco, que es el que usan Packet Tracer y los equipos del aula; los conceptos son los mismos en cualquier fabricante.
 
 {{< ra "RA3" >}}
 
@@ -17,11 +17,11 @@ El **conmutador** (*switch*) es el dispositivo al que se conectan todos los equi
 
 ### Objetivos de aprendizaje
 
-- Explicar los dominios de colisión y difusión y los métodos de conmutación.
+- Explicar los {{< g "colision" "dominios de colisión" >}} y difusión y los métodos de conmutación.
 - Conectar conmutadores e interpretar sus LED.
 - Acceder al conmutador por consola, Telnet y SSH y moverse por los modos del IOS.
 - Gestionar los archivos de configuración y el sistema operativo.
-- Administrar la tabla MAC y configurar la seguridad de puerto.
+- Administrar la {{< g "tablamac" "tabla MAC" >}} y configurar la {{< g "portsec" "seguridad de puerto" >}}.
 - Usar los comandos de diagnóstico y verificar y ajustar Spanning Tree.
 
 ---
@@ -31,7 +31,7 @@ El **conmutador** (*switch*) es el dispositivo al que se conectan todos los equi
 ### 1.1 Dominios de colisión y de difusión
 
 - Un **dominio de colisión** es el conjunto de equipos cuyas transmisiones pueden chocar. Con un *hub*, todos sus puertos forman uno. Con un conmutador, **cada puerto es su propio dominio** (**microsegmentación**), y con dúplex completo no hay colisiones.
-- Un **dominio de difusión** es el conjunto de equipos a los que llega una trama de difusión (`FF:FF:FF:FF:FF:FF`). Un conmutador **reenvía las difusiones por todos sus puertos**: todos sus puertos (de la misma VLAN) forman un único dominio de difusión. Solo un **router** (o las VLAN, UD05) los separa.
+- Un **dominio de difusión** es el conjunto de equipos a los que llega una trama de difusión (`FF:FF:FF:FF:FF:FF`). Un conmutador **reenvía las difusiones por todos sus puertos**: todos sus puertos (de la misma {{< g "vlan" "VLAN" >}}) forman un único dominio de difusión. Solo un **{{< g "router" "router" >}}** (o las VLAN, UD05) los separa.
 
 **Segmentar** una red, con puentes y conmutadores, reduce las colisiones; con routers y VLAN, reduce las difusiones.
 
@@ -39,7 +39,7 @@ El **conmutador** (*switch*) es el dispositivo al que se conectan todos los equi
 
 Para cada trama que entra, el conmutador:
 
-1. **Aprende:** guarda en su **tabla MAC** (también llamada CAM) la MAC de **origen** y el puerto por el que ha llegado.
+1. **Aprende:** guarda en su **tabla {{< g "mac" "MAC" >}}** (también llamada CAM) la MAC de **origen** y el puerto por el que ha llegado.
 2. **Decide** con la MAC de **destino**:
    - Si está en la tabla → **reenvía** solo por ese puerto (*forwarding*).
    - Si está en la tabla y es el mismo puerto de entrada → la **descarta** (*filtering*).
@@ -77,6 +77,8 @@ En un Catalyst 2960 el frontal tiene:
 | | Apagado | Sin enlace (o puerto apagado) |
 
 El botón **MODE** cambia lo que indican los LED de puerto: **STAT** (estado), **SPEED** (velocidad), **DUPLX** (dúplex) y **POE** si el modelo lo tiene.
+
+{{< practicas "ud03-conmutadores/ud03-teoria#2" >}}
 
 ## 3. Acceder a la configuración
 
@@ -142,6 +144,8 @@ SW-OFI(config-line)# transport input ssh             ! solo SSH: Telnet queda pr
 > [!NOTE]
 > En la UD05 la gestión se moverá de la VLAN 1 a la **VLAN 99**: dejar la gestión en la VLAN 1, que es la de todos los puertos por defecto, es una mala práctica.
 
+{{< practicas "ud03-conmutadores/ud03-teoria#3" >}}
+
 ## 4. Archivos de configuración y sistema operativo
 
 | Archivo | Dónde está | Qué es |
@@ -170,6 +174,8 @@ SW-OFI# reload
 3. Copia la imagen: `copy tftp: flash:` (pide IP del servidor y nombre del archivo) y verifica su integridad con `verify /md5 flash:<imagen>`.
 4. Indica que arranque con ella: `boot system flash:<imagen>`, guarda la configuración y `reload`.
 5. Comprueba con `show version` y, si sobra espacio, conserva la imagen anterior como plan B.
+
+{{< practicas "ud03-conmutadores/ud03-teoria#4" >}}
 
 ## 5. La tabla de direcciones MAC
 
@@ -219,6 +225,8 @@ pasos:
     viaje: [{de: sw, a: a, t: "B → A", c: 2}]
 {{< /animacion >}}
 
+{{< practicas "ud03-conmutadores/ud03-teoria#5" >}}
+
 ## 6. Seguridad de puerto
 
 Un ataque de **inundación de la tabla MAC** llena la tabla con miles de MAC falsas: el conmutador ya no sabe dónde está cada equipo e inunda todo, y el atacante ve el tráfico ajeno. La **seguridad de puerto** (*port security*) limita qué MAC y cuántas se admiten en cada puerto de acceso.
@@ -242,6 +250,8 @@ SW-OFI(config-if-range)# shutdown                               ! los puertos si
 
 Un puerto en **err-disabled** se recupera con `shutdown` y `no shutdown` (o automáticamente con `errdisable recovery cause psecure-violation`). Para comprobar: `show port-security`, `show port-security interface fa0/3`, `show port-security address`.
 
+{{< practicas "ud03-conmutadores/ud03-teoria#6" >}}
+
 ## 7. Diagnóstico
 
 | Comando | Para qué |
@@ -257,6 +267,8 @@ Un puerto en **err-disabled** se recupera con `shutdown` y `no shutdown` (o auto
 | `debug …` / `undebug all` | Mensajes en tiempo real. Con cuidado: carga la CPU |
 
 Una interfaz **up/down** tiene el puerto activo pero sin enlace (cable, otro extremo apagado); **administratively down** está apagada con `shutdown`.
+
+{{< practicas "ud03-conmutadores/ud03-teoria#7" >}}
 
 ## 8. Spanning Tree Protocol (STP)
 
@@ -318,6 +330,8 @@ SW-OFI# show spanning-tree summary
 ```
 
 En la salida de `show spanning-tree` busca: **Root ID** (quién es la raíz y su prioridad), **This bridge is the root** si eres tú, y el **papel** (*Root, Desg, Altn*) y **estado** (*FWD, BLK/BLK*) de cada puerto.
+
+{{< practicas "ud03-conmutadores/ud03-teoria#8" >}}
 
 ## Autoevaluación
 

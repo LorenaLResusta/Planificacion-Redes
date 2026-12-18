@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Un **router** (encaminador) une **redes distintas** y decide, paquete a paquete, por qué interfaz debe salir cada uno para acercarse a su destino. Para ello consulta su **tabla de rutas**, que se llena con las redes que tiene conectadas, con las **rutas estáticas** que escribe el administrador y con las que aprende de otros routers (UD06). Además de encaminar, un router de empresa suele **repartir direcciones por DHCP** y **filtrar tráfico** con listas de control de acceso. En esta unidad configuras todo eso en un router Cisco.
+Un **{{< g "router" "router" >}}** (encaminador) une **redes distintas** y decide, paquete a paquete, por qué interfaz debe salir cada uno para acercarse a su destino. Para ello consulta su **{{< g "tablarutas" "tabla de rutas" >}}**, que se llena con las redes que tiene conectadas, con las **{{< g "rutaestatica" "rutas estáticas" >}}** que escribe el administrador y con las que aprende de otros routers (UD06). Además de encaminar, un router de empresa suele **repartir direcciones por {{< g "dhcp" "DHCP" >}}** y **filtrar tráfico** con {{< g "acl" "listas de control de acceso" >}}. En esta unidad configuras todo eso en un router Cisco.
 
 {{< ra "RA4" >}}
 
@@ -21,7 +21,7 @@ Un **router** (encaminador) une **redes distintas** y decide, paquete a paquete,
 - Acceder al router y aplicar la configuración básica.
 - Gestionar los archivos de configuración y recuperar el acceso perdido.
 - Configurar rutas estáticas, por defecto y flotantes.
-- Diagnosticar problemas de encaminamiento con los comandos del IOS.
+- Diagnosticar problemas de encaminamiento con los comandos del {{< g "ios" "IOS" >}}.
 - Configurar el router como servidor DHCP.
 - Describir y configurar el filtrado de tráfico con ACL.
 
@@ -53,6 +53,8 @@ Un router hace dos trabajos:
 | **SPEED** | Indica 10/100/1000 según el modelo |
 | **CF / Flash** | Acceso a la tarjeta de memoria: **no la extraigas** mientras parpadea |
 
+{{< practicas "ud04-routers/ud04-teoria#1" >}}
+
 ## 2. Secuencia de arranque
 
 ```mermaid
@@ -64,7 +66,9 @@ flowchart TB
     D -->|no existe| F["Diálogo de configuración inicial<br/>(setup)"]
 ```
 
-El **registro de configuración** decide qué hacer al arrancar: `0x2102` es el normal (carga el IOS de la flash y la startup-config); `0x2142` **ignora la startup-config** (se usa para recuperar contraseñas). Se ve al final de `show version`.
+El **registro de configuración** decide qué hacer al arrancar: `0x2102` es el normal (carga el IOS de la flash y la {{< g "runningconfig" "startup-config" >}}); `0x2142` **ignora la startup-config** (se usa para recuperar contraseñas). Se ve al final de `show version`.
+
+{{< practicas "ud04-routers/ud04-teoria#2" >}}
 
 ## 3. Acceso y configuración básica
 
@@ -91,6 +95,8 @@ R-ALZ(config)# ipv6 unicast-routing           ! para que el router encamine IPv6
 
 La configuración de SSH, usuarios y líneas VTY es idéntica a la del conmutador.
 
+{{< practicas "ud04-routers/ud04-teoria#3" >}}
+
 ## 4. Archivos de configuración
 
 ```text
@@ -114,6 +120,8 @@ Si nadie recuerda la contraseña del modo privilegiado (y hay **acceso físico**
 3. `enable` (sin contraseña) y `copy startup-config running-config` para recuperar la configuración.
 4. Cambia la contraseña (`enable secret …`), activa las interfaces (`no shutdown`, porque al copiar quedan apagadas) y vuelve al registro normal: `config-register 0x2102`.
 5. `copy running-config startup-config` y `reload`.
+
+{{< practicas "ud04-routers/ud04-teoria#4" >}}
 
 ## 5. La tabla de rutas
 
@@ -179,6 +187,8 @@ pasos:
     viaje: [{de: pc, a: r, t: "→ 8.8.8.8", c: 3, dur: 800}, {de: r, a: isp, t: "→ 8.8.8.8", c: 3, tras: 850}]
 {{< /animacion >}}
 
+{{< practicas "ud04-routers/ud04-teoria#5" >}}
+
 ## 6. Rutas estáticas
 
 Una **ruta estática** la escribe el administrador: «para llegar a tal red, envía al siguiente salto X (o por la interfaz Y)».
@@ -200,9 +210,11 @@ R-ALZ(config)# ipv6 route 2001:db8:20:100::/64 2001:db8:20:f1::2       ! estáti
 | **De host** (`/32`) | Un único equipo |
 
 > [!IMPORTANT]
-> **Las rutas tienen que existir en los dos sentidos.** Si R-ALZ sabe llegar a Sueca pero R-SUE no sabe volver a Alzira, el ping sale… y la respuesta se pierde. Es el error número uno de esta unidad.
+> **Las rutas tienen que existir en los dos sentidos.** Si R-ALZ sabe llegar a Sueca pero R-SUE no sabe volver a Alzira, el {{< g "icmp" "ping" >}} sale… y la respuesta se pierde. Es el error número uno de esta unidad.
 
 Ventajas de las estáticas: control total, nada de tráfico de protocolos, seguras. Inconvenientes: no se adaptan a los fallos (salvo las flotantes) y con muchas redes son inmanejables. Por eso existen los protocolos dinámicos (UD06).
+
+{{< practicas "ud04-routers/ud04-teoria#6" >}}
 
 ## 7. Diagnóstico
 
@@ -218,6 +230,8 @@ Ventajas de las estáticas: control total, nada de tráfico de protocolos, segur
 | `debug ip icmp` · `debug ip packet` | Ver los paquetes en tiempo real (`undebug all` para parar) |
 
 Símbolos del ping del IOS: `!` respuesta, `.` sin respuesta en el tiempo, `U` destino inalcanzable (algún router sabe que no hay ruta), `Q` congestión, `?` desconocido.
+
+{{< practicas "ud04-routers/ud04-teoria#7" >}}
 
 ## 8. El router como servidor DHCP
 
@@ -241,9 +255,11 @@ R-SUE(config)# interface g0/0
 R-SUE(config-if)# ip helper-address 10.20.1.2    ! servidor DHCP central en el CPD de Alzira
 ```
 
+{{< practicas "ud04-routers/ud04-teoria#8" >}}
+
 ## 9. Filtrado de tráfico: listas de control de acceso
 
-Una **ACL** es una lista ordenada de reglas **permit** y **deny** que el router compara con cada paquete. Sirve para **filtrar tráfico** (cortafuegos básico), pero también para **seleccionar** tráfico en otras funciones: qué direcciones se traducen en NAT (UD07), quién puede entrar por SSH, qué se anuncia en un protocolo de rutas.
+Una **ACL** es una lista ordenada de reglas **permit** y **deny** que el router compara con cada paquete. Sirve para **filtrar tráfico** (cortafuegos básico), pero también para **seleccionar** tráfico en otras funciones: qué direcciones se traducen en {{< g "nat" "NAT" >}} (UD07), quién puede entrar por SSH, qué se anuncia en un protocolo de rutas.
 
 ### 9.1 Cómo se evalúa
 
@@ -260,7 +276,7 @@ Una **ACL** es una lista ordenada de reglas **permit** y **deny** que el router 
 
 ### 9.3 Máscara comodín (*wildcard*)
 
-Las ACL no usan máscaras de red sino **máscaras comodín**: un bit a **0** significa «tiene que coincidir» y a **1**, «da igual». Es la máscara invertida: para `/26` (`255.255.255.192`) la comodín es `0.0.0.63`. Atajos: `host 10.20.1.10` = `10.20.1.10 0.0.0.0` y `any` = `0.0.0.0 255.255.255.255`.
+Las ACL no usan {{< g "mascara" "máscaras de red" >}} sino **máscaras comodín**: un bit a **0** significa «tiene que coincidir» y a **1**, «da igual». Es la máscara invertida: para `/26` (`255.255.255.192`) la comodín es `0.0.0.63`. Atajos: `host 10.20.1.10` = `10.20.1.10 0.0.0.0` y `any` = `0.0.0.0 255.255.255.255`.
 
 ### 9.4 Ejemplos para Hortanova
 
@@ -294,6 +310,8 @@ Con las ACL con nombre se pueden **insertar y borrar reglas por número de secue
 
 > [!NOTE]
 > Las ACL de un router son **sin estado**: miran cada paquete por separado y no saben si es la respuesta a una conexión. Los cortafuegos con estado (*stateful*) se ven en **Seguridad y alta disponibilidad** (2.º ASIR).
+
+{{< practicas "ud04-routers/ud04-teoria#9" >}}
 
 ## Autoevaluación
 

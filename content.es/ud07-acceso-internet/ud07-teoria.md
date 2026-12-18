@@ -8,7 +8,7 @@ bookToc: true
 
 ## Resumen del tema
 
-Las redes de Hortanova usan direcciones **privadas** (`10.20.0.0/23`), que no existen en Internet: ningún router público sabe volver a ellas. Para salir, el router de la frontera **traduce** las direcciones privadas por públicas con **NAT**. En esta unidad ves por qué existen las direcciones privadas, las ventajas e inconvenientes de NAT, sus variantes (estática, dinámica y **PAT**), cómo publicar un servidor interno con la **redirección de puertos** y, por último, las **tecnologías de acceso** con las que una empresa llega a su operador: de las históricas (Frame Relay, RDSI, ADSL) a la fibra, el wifi, WiMAX y las redes móviles.
+Las redes de Hortanova usan direcciones **privadas** (`10.20.0.0/23`), que no existen en Internet: ningún {{< g "router" "router" >}} público sabe volver a ellas. Para salir, el router de la frontera **traduce** las {{< g "privada" "direcciones privadas" >}} por públicas con **{{< g "nat" "NAT" >}}**. En esta unidad ves por qué existen las direcciones privadas, las ventajas e inconvenientes de NAT, sus variantes (estática, dinámica y **PAT**), cómo publicar un servidor interno con la **redirección de puertos** y, por último, las **tecnologías de acceso** con las que una empresa llega a su operador: de las históricas (Frame Relay, RDSI, ADSL) a la fibra, el wifi, WiMAX y las redes móviles.
 
 {{< ra "RA7" >}}
 
@@ -27,11 +27,11 @@ Las redes de Hortanova usan direcciones **privadas** (`10.20.0.0/23`), que no ex
 
 ## 1. Direcciones privadas y públicas
 
-IPv4 tiene unos 4300 millones de direcciones y **se agotaron**: la IANA entregó sus últimos bloques a los registros regionales en 2011, y el registro europeo (RIPE NCC) se quedó sin direcciones libres en 2019. Para seguir conectando equipos se combinaron tres soluciones:
+{{< g "ipv4" "IPv4" >}} tiene unos 4300 millones de direcciones y **se agotaron**: la IANA entregó sus últimos bloques a los registros regionales en 2011, y el registro europeo (RIPE NCC) se quedó sin direcciones libres en 2019. Para seguir conectando equipos se combinaron tres soluciones:
 
 1. **Direcciones privadas** (RFC 1918): `10.0.0.0/8`, `172.16.0.0/12` y `192.168.0.0/16`. Cualquiera puede usarlas dentro de su red; **no se enrutan en Internet**.
 2. **NAT**: muchas direcciones privadas salen a Internet con **pocas públicas** (o una sola).
-3. **IPv6**, la solución definitiva, con direcciones públicas de sobra para todos.
+3. **{{< g "ipv6" "IPv6" >}}**, la solución definitiva, con direcciones públicas de sobra para todos.
 
 Las direcciones **públicas** las reparten los registros regionales a los operadores, y estos a sus clientes. Hortanova tiene de su operador el bloque `203.0.113.8/29` (8 direcciones, 6 utilizables).
 
@@ -99,6 +99,8 @@ pasos:
     viaje: [{de: web, a: r, t: "→ :40001", c: 3, dur: 900}, {de: r, a: p1, t: "→ 192.168.1.10", c: 1, tras: 950, dur: 900}]
 {{< /animacion >}}
 
+{{< practicas "ud07-acceso-internet/ud07-teoria#2" >}}
+
 ## 3. Ventajas e inconvenientes de NAT
 
 | Ventajas | Inconvenientes |
@@ -130,7 +132,7 @@ R-ALZ(config-if)# ip nat outside             ! hacia el operador
 R-ALZ(config)# ip nat inside source static 10.20.1.10 203.0.113.10
 ```
 
-El servidor de pedidos sale siempre como `203.0.113.10` y es **accesible desde Internet** en esa dirección (para todos sus puertos: por eso, cuidado, hay que filtrar con una ACL o un cortafuegos).
+El servidor de pedidos sale siempre como `203.0.113.10` y es **accesible desde Internet** en esa dirección (para todos sus puertos: por eso, cuidado, hay que filtrar con una {{< g "acl" "ACL" >}} o un cortafuegos).
 
 ### 4.3 NAT dinámica
 
@@ -175,6 +177,8 @@ Fallos típicos: falta `ip nat inside` o `outside` en alguna interfaz (o están 
 > [!NOTE]
 > **NAT en Linux.** El mismo trabajo lo hace un servidor Linux con **nftables**: `masquerade` es la PAT con la IP de la interfaz de salida y `dnat to` es la redirección de puertos. Lo verás en **Seguridad y alta disponibilidad**.
 
+{{< practicas "ud07-acceso-internet/ud07-teoria#4" >}}
+
 ## 5. Tecnologías de acceso a redes públicas
 
 ### 5.1 Tecnologías WAN clásicas
@@ -218,6 +222,8 @@ Fallos típicos: falta `ip nat inside` o `outside` en alguna interfaz (o están 
 | 5G | NR | 1-10 Gb/s | Baja latencia, muchos dispositivos (IoT), redes privadas para industria |
 
 En España las redes **3G (UMTS/HSPA)** se están apagando para reutilizar sus frecuencias en 4G y 5G, igual que se cierran las centrales de cobre del ADSL: entender estas tecnologías sirve para comprender cómo se ha llegado a las actuales y para mantener equipos que aún las usan (alarmas, datáfonos, telemetría).
+
+{{< practicas "ud07-acceso-internet/ud07-teoria#5" >}}
 
 ## Autoevaluación
 
