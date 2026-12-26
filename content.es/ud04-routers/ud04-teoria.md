@@ -95,6 +95,9 @@ R-ALZ(config)# ipv6 unicast-routing           ! para que el router encamine IPv6
 
 La configuración de SSH, usuarios y líneas VTY es idéntica a la del conmutador.
 
+> [!WARNING]
+> **Error típico:** olvidar `no shutdown`. Las interfaces de un router vienen apagadas, al contrario que las de un conmutador. Si ves «administratively down», es eso.
+
 {{< practicas "ud04-routers/ud04-teoria#3" >}}
 
 ## 4. Archivos de configuración
@@ -311,6 +314,9 @@ Con las ACL con nombre se pueden **insertar y borrar reglas por número de secue
 > [!NOTE]
 > Las ACL de un router son **sin estado**: miran cada paquete por separado y no saben si es la respuesta a una conexión. Los cortafuegos con estado (*stateful*) se ven en **Seguridad y alta disponibilidad** (2.º ASIR).
 
+> [!TIP]
+> **Calcula la máscara comodín restando.** Resta cada número de la máscara a 255. Para 255.255.255.240 queda 0.0.0.15.
+
 {{< practicas "ud04-routers/ud04-teoria#9" >}}
 
 ## Autoevaluación
@@ -341,3 +347,6 @@ Con las ACL con nombre se pueden **insertar y borrar reglas por número de secue
   answer: 1
   explain: "El DISCOVER es una difusión y el router no la reenvía si no actúa como relay."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-routers/ud04-juego/): quiz, parejas y caza de errores.

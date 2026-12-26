@@ -1,0 +1,47 @@
+quiz:
+- q: "Todos los equipos se conectan con un cable a un mismo conmutador. ¿Qué topología física es?"
+  o: ["Estrella", "Bus", "Anillo", "Malla"]
+  e: "Si falla un cable, solo se queda sin red ese equipo. Si falla el centro, caen todos."
+  ref: "2-tipos-de-red"
+- q: "Una llamada por walkie-talkie: hablan los dos, pero por turnos. ¿Qué modo es?"
+  o: ["Semidúplex", "Símplex", "Dúplex completo", "Multidifusión"]
+  e: "En dúplex completo los dos pueden hablar a la vez, como por teléfono."
+  ref: "2-tipos-de-red"
+- q: "¿Qué medio no sufre las interferencias eléctricas?"
+  o: ["La fibra óptica", "El par trenzado sin apantallar", "El cable coaxial", "El wifi"]
+  e: "La fibra transmite luz, no electricidad."
+  ref: "3-medios-de-transmisión"
+- q: "¿En qué capa del modelo OSI trabaja un router?"
+  o: ["Red (capa 3)", "Enlace (capa 2)", "Transporte (capa 4)", "Física (capa 1)"]
+  e: "El router decide el camino con las direcciones IP, que son de la capa 3."
+  ref: "6-dispositivos-de-interconexión-por-capa"
+- q: "¿Qué es el encapsulamiento?"
+  o: ["Cada capa añade su cabecera a los datos de la capa superior", "Cifrar los datos antes de enviarlos", "Unir varios cables en uno", "Dividir la red en partes"]
+  e: "Es como meter una carta en un sobre y el sobre en una saca."
+  ref: "4-arquitecturas-de-red-y-protocolos"
+- q: "¿Cómo se llama la PDU de la capa de enlace?"
+  o: ["Trama", "Paquete", "Segmento", "Bit"]
+  e: "De arriba abajo: segmento en transporte, paquete en red, trama en enlace y bits en la física."
+  ref: "4-arquitecturas-de-red-y-protocolos"
+- q: "¿Qué protocolo de transporte confirma que los datos han llegado?"
+  o: ["TCP", "UDP", "IP", "Ethernet"]
+  e: "UDP no confirma nada y por eso es más ligero: se usa en voz o en juegos."
+  ref: "4-arquitecturas-de-red-y-protocolos"
+parejas:
+- ["LAN", "Red de un edificio o un centro"]
+- ["WAN", "Red que une lugares lejanos"]
+- ["Trama", "Unidad de datos de la capa 2"]
+- ["Paquete", "Unidad de datos de la capa 3"]
+- ["Hub", "Repite todo por todos los puertos"]
+- ["Protocolo", "Reglas para entenderse"]
+caza:
+  titulo: "Un viaje de un paquete contado con tres errores"
+  lineas:
+  - ["1. El navegador prepara la petición web (capa de aplicación)."]
+  - ["2. TCP la divide en tramas y las numera.", "En la capa de transporte se llaman segmentos."]
+  - ["3. IP añade la dirección IP de origen y la de destino."]
+  - ["4. Ethernet añade las direcciones MAC."]
+  - ["5. El conmutador decide el camino mirando la IP de destino.", "Un conmutador de capa 2 mira la MAC de destino."]
+  - ["6. El router quita la trama y crea otra para el siguiente tramo."]
+  - ["7. En cada router cambia la IP de destino.", "La IP de destino se mantiene hasta el final. Lo que cambia en cada salto son las MAC."]
+  - ["8. El servidor desencapsula y recibe la petición."]

@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Cuántos equipos caben en una red /26?"
+  o: ["62", "64", "30", "126"]
+  e: "Quedan 6 bits para equipos: 64 direcciones menos la de red y la de difusión."
+  ref: "5-direccionamiento-ipv4"
+- q: "¿Cuál de estas direcciones es privada?"
+  o: ["172.20.5.1", "172.32.5.1", "192.169.1.1", "11.0.0.1"]
+  e: "El rango es de 172.16.0.0 a 172.31.255.255."
+  ref: "5-direccionamiento-ipv4"
+- q: "¿Cuál es la dirección de red de 192.168.10.77/27?"
+  o: ["192.168.10.64", "192.168.10.0", "192.168.10.96", "192.168.10.77"]
+  e: "Con /27 las redes van de 32 en 32: 0, 32, 64, 96. El 77 cae en la que empieza en 64."
+  ref: "5-direccionamiento-ipv4"
+- q: "¿Qué averigua el protocolo ARP?"
+  o: ["La MAC que corresponde a una IP", "La IP que corresponde a un nombre", "El camino hasta un servidor", "La contraseña del wifi"]
+  e: "Pregunta por difusión: «¿quién tiene esta IP?». El dueño responde con su MAC."
+  ref: "7-protocolos-de-apoyo-dhcp-arp-e-icmp"
+- q: "¿En qué orden van los mensajes de DHCP?"
+  o: ["Discover, Offer, Request, Acknowledge", "Request, Offer, Discover, Acknowledge", "Offer, Discover, Acknowledge, Request", "Discover, Request, Offer, Acknowledge"]
+  e: "Recuerda DORA, como la exploradora."
+  ref: "7-protocolos-de-apoyo-dhcp-arp-e-icmp"
+- q: "¿Qué dirección IPv6 crea cada equipo por su cuenta para hablar con sus vecinos?"
+  o: ["La de enlace local, que empieza por fe80", "La que empieza por 2001", "La ::1", "La que empieza por ff02"]
+  e: "Solo vale dentro de su propia red. No atraviesa los routers."
+  ref: "6-direccionamiento-ipv6"
+- q: "¿Qué cifrado wifi eliges hoy en un punto de acceso nuevo?"
+  o: ["WPA3", "WEP", "WPA con TKIP", "Red abierta con el nombre oculto"]
+  e: "WEP se rompe en minutos y ocultar el nombre no protege nada."
+  ref: "2-redes-inalámbricas-ieee-80211"
+parejas:
+- ["/24", "254 equipos"]
+- ["/30", "2 equipos"]
+- ["127.0.0.1", "El propio equipo"]
+- ["169.254.x.x", "No ha respondido ningún DHCP"]
+- ["SSID", "Nombre de la red wifi"]
+- ["`ping`", "Comprueba si un equipo responde"]
+caza:
+  titulo: "La configuración de red de este PC tiene tres errores"
+  lineas:
+  - ["Red del aula: 192.168.10.0/26 · Puerta de enlace: 192.168.10.1"]
+  - ["PC-01  IP 192.168.10.10  máscara 255.255.255.192"]
+  - ["PC-02  IP 192.168.10.63  máscara 255.255.255.192", "El 63 es la dirección de difusión de la primera subred /26."]
+  - ["PC-03  IP 192.168.10.12  máscara 255.255.255.192"]
+  - ["PC-04  IP 192.168.10.70  máscara 255.255.255.192", "El 70 está en otra subred, la que va de 64 a 127."]
+  - ["PC-05  IP 192.168.10.14  máscara 255.255.255.192"]
+  - ["PC-06  IP 192.168.10.15  máscara 255.255.255.0", "La máscara de /26 es 255.255.255.192."]
+  - ["PC-07  IP 192.168.10.62  máscara 255.255.255.192"]

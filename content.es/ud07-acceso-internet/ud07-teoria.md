@@ -112,6 +112,9 @@ pasos:
 | | Complica la **trazabilidad**: desde fuera todo viene de la misma IP |
 | | Con **CGNAT** (el operador hace un segundo NAT) el cliente ni siquiera tiene una pública propia |
 
+> [!WARNING]
+> **Error típico:** pensar que con NAT ya no hace falta cortafuegos. NAT oculta direcciones, pero no revisa lo que entra por un puerto redirigido ni lo que descarga un equipo de dentro.
+
 ## 4. Configuración en el IOS
 
 ### 4.1 Interfaces interior y exterior
@@ -176,6 +179,9 @@ Fallos típicos: falta `ip nat inside` o `outside` en alguna interfaz (o están 
 
 > [!NOTE]
 > **NAT en Linux.** El mismo trabajo lo hace un servidor Linux con **nftables**: `masquerade` es la PAT con la IP de la interfaz de salida y `dnat to` es la redirección de puertos. Lo verás en **Seguridad y alta disponibilidad**.
+
+> [!TIP]
+> **Tres piezas y ninguna sobra.** Para que PAT funcione hacen falta `ip nat inside` en la interfaz interna, `ip nat outside` en la externa y la regla con su ACL. Si no traduce, comprueba las tres en ese orden.
 
 {{< practicas "ud07-acceso-internet/ud07-teoria#4" >}}
 
@@ -253,3 +259,6 @@ En España las redes **3G (UMTS/HSPA)** se están apagando para reutilizar sus f
   answer: 1
   explain: "Wifi (802.11) cubre metros con CSMA/CA; WiMAX (802.16) cubre kilómetros y la estación base reparte el medio."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud07-acceso-internet/ud07-juego/): quiz, parejas y caza de errores.

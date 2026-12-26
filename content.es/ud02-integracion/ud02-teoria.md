@@ -220,6 +220,9 @@ Prueba con la calculadora: cambia la IP y mueve el prefijo para ver cómo se des
 > [!NOTE]
 > Si las subredes necesitan **tamaños distintos** (100 equipos en una, 10 en otra) se usa **{{< g "vlsm" "VLSM" >}}**, y para anunciar varias redes como una sola, **superredes** o **CIDR**. Los dos se trabajan a fondo en la [UD06](/ud06-enrutamiento/ud06-teoria/).
 
+> [!TIP]
+> **El número mágico de las subredes.** Resta a 256 el último número de la máscara. Con 255.255.255.224 sale 32, así que las redes empiezan en 0, 32, 64, 96… Busca entre qué dos cae tu IP y ya tienes la red y la difusión.
+
 {{< practicas "ud02-integracion/ud02-teoria#5" >}}
 
 ## 6. Direccionamiento IPv6
@@ -327,6 +330,9 @@ nmcli dev wifi connect "Hortanova-Personal" --ask   # unirse a una wifi
 - **Consola:** `ipconfig /all`, `ipconfig /release` y `/renew` (DHCP), `netsh interface ipv4 set address "Ethernet" static 10.20.0.141 255.255.255.192 10.20.0.129`.
 - **PowerShell:** `Get-NetIPConfiguration`, `New-NetIPAddress -InterfaceAlias Ethernet -IPAddress 10.20.0.141 -PrefixLength 26 -DefaultGateway 10.20.0.129`.
 
+> [!WARNING]
+> **Error típico:** escribir bien la IP y mal la máscara. El equipo llega a unos vecinos y a otros no, y parece un fallo de cable. Comprueba siempre las dos.
+
 {{< practicas "ud02-integracion/ud02-teoria#8" >}}
 
 ## 9. Comprobar la conectividad
@@ -343,6 +349,9 @@ Se comprueba **de dentro hacia fuera**, para saber en qué punto se rompe:
 | 6 | `traceroute` · `tracert` | En qué salto se pierde |
 
 Otros comandos útiles: `ip neigh` / `arp -a` (caché ARP), `ss -tulpn` / `netstat -ano` (puertos abiertos), `nslookup` o `dig` (DNS), `ethtool enp0s3` (velocidad y dúplex negociados).
+
+> [!TIP]
+> **Diagnostica de cerca a lejos.** Haz ping a 127.0.0.1, después a tu puerta de enlace, después a 8.8.8.8 y al final a un nombre. El primero que falla te dice dónde está el problema.
 
 {{< practicas "ud02-integracion/ud02-teoria#9" >}}
 
@@ -410,3 +419,6 @@ Las operaciones son **GET** (consultar), **GETNEXT/GETBULK** (recorrer), **SET**
   answer: 1
   explain: "WEP tiene fallos de diseño que permiten recuperar la clave capturando tráfico."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-integracion/ud02-juego/): quiz, parejas y caza de errores.

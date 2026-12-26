@@ -1,0 +1,47 @@
+quiz:
+- q: "Tienes que repartir una red entre sedes de 100, 50 y 2 equipos. ¿Por cuál empiezas con VLSM?"
+  o: ["Por la de 100", "Por la de 2", "Da igual el orden", "Por la que esté más cerca"]
+  e: "De mayor a menor. Así los bloques quedan alineados y no se solapan."
+  ref: "1-vlsm-subredes-de-tamaños-distintos"
+- q: "¿Qué prefijo necesita el enlace entre dos routers?"
+  o: ["/30", "/24", "/28", "/26"]
+  e: "Da 4 direcciones: red, dos equipos y difusión."
+  ref: "1-vlsm-subredes-de-tamaños-distintos"
+- q: "¿Qué resumen agrupa solo 10.0.0.0/24 y 10.0.1.0/24?"
+  o: ["10.0.0.0/23", "10.0.0.0/22", "10.0.0.0/16", "10.0.1.0/23"]
+  e: "Al quitar un bit al prefijo se juntan dos bloques contiguos."
+  ref: "2-cidr-agrupar-redes"
+- q: "¿Qué mide la métrica de RIP?"
+  o: ["El número de saltos", "El ancho de banda", "El retardo", "La distancia en kilómetros"]
+  e: "Por eso puede elegir un camino corto pero lento."
+  ref: "5-rip"
+- q: "En RIP, ¿qué significa una métrica de 16?"
+  o: ["Que la red es inalcanzable", "Que hay 16 rutas", "Que es la mejor ruta", "Que la red tiene 16 equipos"]
+  e: "El máximo son 15 saltos. El 16 significa infinito y ayuda a cortar los bucles."
+  ref: "5-rip"
+- q: "¿Qué usa OSPF para elegir el mejor camino?"
+  o: ["El coste, que depende del ancho de banda", "Los saltos", "El orden de encendido", "La dirección MAC"]
+  e: "Cuanto más rápido es un enlace, menor es su coste."
+  ref: "6-ospf"
+- q: "¿A qué área se conectan las demás en OSPF?"
+  o: ["Al área 0, la troncal", "Al área 1", "A la que tenga más routers", "No hace falta conectarlas"]
+  e: "El área 0 es la que une a todas las demás."
+  ref: "6-ospf"
+parejas:
+- ["RIP", "Vector distancia, máximo 15 saltos"]
+- ["OSPF", "Estado de enlace"]
+- ["110", "Distancia administrativa de OSPF"]
+- ["120", "Distancia administrativa de RIP"]
+- ["Hello", "Mensaje para descubrir vecinos OSPF"]
+- ["Horizonte dividido", "No devolver una ruta por donde llegó"]
+caza:
+  titulo: "Un reparto VLSM de 192.168.50.0/24 con tres errores"
+  lineas:
+  - ["Necesidades: A 100 equipos, B 50, C 25, enlace 2"]
+  - ["A: 192.168.50.0/25    equipos .1 a .126"]
+  - ["B: 192.168.50.64/26   equipos .65 a .126", "Se solapa con A, que ocupa hasta .127. B empieza en .128."]
+  - ["C: 192.168.50.192/27  equipos .193 a .222"]
+  - ["C, difusión: 192.168.50.224", "El bloque /27 que empieza en .192 acaba en .223, que es su difusión."]
+  - ["Enlace: 192.168.50.224/30  equipos .225 y .226"]
+  - ["Máscara del enlace: 255.255.255.248", "La máscara de /30 es 255.255.255.252."]
+  - ["Libre: desde 192.168.50.228"]

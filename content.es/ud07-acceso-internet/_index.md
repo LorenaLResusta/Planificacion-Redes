@@ -13,5 +13,6 @@ La última pieza: sacar la red privada a Internet. Ves por qué existen las dire
 |---|---|
 | [Teoría](/ud07-acceso-internet/ud07-teoria/) | Direcciones privadas y públicas, NAT y PAT, ventajas e inconvenientes, redirección de puertos, tecnologías WAN y de acceso (7 h) |
 | [Prácticas](/ud07-acceso-internet/ud07-practicas/) | NAT estática, NAT dinámica, PAT y redirección de puertos, diagnóstico, ficha de tecnologías y proyecto final (13 h) |
+| [Juego](/ud07-acceso-internet/ud07-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 20 horas (7 h de teoría y 13 h de prácticas).

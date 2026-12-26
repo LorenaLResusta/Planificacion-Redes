@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué consigues al separar administración y alumnado en dos VLAN?"
+  o: ["Que la difusión de una no llegue a la otra", "Que Internet vaya el doble de rápido", "Que no haga falta un router", "Que los cables sean más cortos"]
+  e: "Cada VLAN es un dominio de difusión, aunque compartan conmutador."
+  ref: "1-para-qué-sirven-las-vlan"
+- q: "Dos PC están en VLAN distintas del mismo conmutador. ¿Cómo se comunican?"
+  o: ["A través de un equipo de capa 3", "Directamente, porque comparten conmutador", "No se pueden comunicar nunca", "Con un cable cruzado entre ellos"]
+  e: "Un router o un conmutador multicapa encamina entre las VLAN."
+  ref: "4-enrutamiento-entre-vlan"
+- q: "¿Qué puerto lleva tráfico de varias VLAN?"
+  o: ["El troncal", "El de acceso", "El de consola", "El de reserva"]
+  e: "Cada trama viaja etiquetada con el número de su VLAN."
+  ref: "3-enlaces-troncales-8021q"
+- q: "¿Qué VLAN viaja por un troncal 802.1Q sin etiqueta?"
+  o: ["La nativa", "La de voz", "La 4094", "Ninguna"]
+  e: "Tiene que ser la misma en los dos extremos."
+  ref: "3-enlaces-troncales-8021q"
+- q: "En un router-on-a-stick, ¿qué hace de puerta de enlace de cada VLAN?"
+  o: ["Una subinterfaz del router", "El puerto de consola", "El servidor DHCP", "El primer PC de la VLAN"]
+  e: "Una interfaz física se divide en una subinterfaz por VLAN."
+  ref: "4-enrutamiento-entre-vlan"
+- q: "Conectas a la red un conmutador usado y desaparecen las VLAN. ¿Qué ha pasado?"
+  o: ["Traía un número de revisión VTP más alto", "Tenía más puertos", "Tenía una IP repetida", "Tenía SSH activado"]
+  e: "Antes de conectarlo, ponlo en modo transparente para reiniciar la revisión."
+  ref: "5-administración-centralizada-de-vlan-vtp"
+- q: "Un PC está bien configurado pero no llega a su puerta de enlace. ¿Qué compruebas primero en el conmutador?"
+  o: ["Con `show vlan brief`, en qué VLAN está su puerto", "Con `show version`, la versión del IOS", "Con `show clock`, la hora", "Con `show flash`, el espacio libre"]
+  e: "Un puerto sin asignar se queda en la VLAN 1."
+  ref: "6-diagnóstico-de-vlan"
+parejas:
+- ["VLAN 1", "La de todos los puertos por defecto"]
+- ["Modo access", "Una sola VLAN"]
+- ["Modo trunk", "Varias VLAN etiquetadas"]
+- ["SVI", "Interfaz virtual de una VLAN"]
+- ["VTP transparente", "Tiene sus VLAN y reenvía las de otros"]
+- ["DTP", "Negocia si un enlace es troncal"]
+caza:
+  titulo: "Un router-on-a-stick con tres errores"
+  lineas:
+  - ["R1(config)# interface g0/0"]
+  - ["R1(config-if)# no shutdown"]
+  - ["R1(config)# interface g0/0.10"]
+  - ["R1(config-subif)# encapsulation dot1Q 20", "La subinterfaz es la de la VLAN 10, así que la etiqueta debe ser 10."]
+  - ["R1(config-subif)# ip address 192.168.10.1 255.255.255.0"]
+  - ["R1(config)# interface g0/0.30"]
+  - ["R1(config-subif)# encapsulation dot1Q 30"]
+  - ["R1(config-subif)# ip address 192.168.10.2 255.255.255.0", "Cada VLAN necesita su propia red, por ejemplo 192.168.30.1/24."]
+  - ["SW1(config)# interface g0/1"]
+  - ["SW1(config-if)# switchport mode access", "El enlace con el router lleva varias VLAN: tiene que ser trunk."]
