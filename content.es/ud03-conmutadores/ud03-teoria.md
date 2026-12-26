@@ -144,6 +144,12 @@ SW-OFI(config-line)# transport input ssh             ! solo SSH: Telnet queda pr
 > [!NOTE]
 > En la UD05 la gestión se moverá de la VLAN 1 a la **VLAN 99**: dejar la gestión en la VLAN 1, que es la de todos los puertos por defecto, es una mala práctica.
 
+> [!TIP]
+> **Atajos del IOS que ahorran mucho tiempo.** El signo `?` muestra qué puedes escribir, el tabulador completa la palabra y `do` permite usar `show` sin salir de la configuración: `do show ip interface brief`.
+
+> [!WARNING]
+> **Error típico:** equivocarse al escribir un comando y que el equipo se quede un rato pensando. Cree que es un nombre y lo busca en el DNS. Se evita con `no ip domain-lookup`.
+
 {{< practicas "ud03-conmutadores/ud03-teoria#3" >}}
 
 ## 4. Archivos de configuración y sistema operativo
@@ -249,6 +255,9 @@ SW-OFI(config-if-range)# shutdown                               ! los puertos si
 | **shutdown** (por defecto) | Sí | Sí | Sí | **Sí** (*err-disabled*) |
 
 Un puerto en **err-disabled** se recupera con `shutdown` y `no shutdown` (o automáticamente con `errdisable recovery cause psecure-violation`). Para comprobar: `show port-security`, `show port-security interface fa0/3`, `show port-security address`.
+
+> [!WARNING]
+> **Error típico:** configurar `maximum` y `violation` y olvidar la línea `switchport port-security` a secas. Sin ella no se activa nada. Compruébalo con `show port-security interface`.
 
 {{< practicas "ud03-conmutadores/ud03-teoria#6" >}}
 
@@ -357,3 +366,6 @@ En la salida de `show spanning-tree` busca: **Root ID** (quién es la raíz y su
   answer: 1
   explain: "PortFast pasa directamente a reenvío; si se conecta otro conmutador, BPDU Guard debería apagar el puerto."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-conmutadores/ud03-juego/): quiz, parejas y caza de errores.

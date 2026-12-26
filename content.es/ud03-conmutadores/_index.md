@@ -13,5 +13,6 @@ El conmutador es el corazón de la red local. En esta unidad lo conectas, lees s
 |---|---|
 | [Teoría](/ud03-conmutadores/ud03-teoria/) | Dominios de colisión y difusión, conmutación, acceso y modos del IOS, archivos de configuración, tabla MAC, seguridad de puerto, actualización, diagnóstico y STP (8 h) |
 | [Prácticas](/ud03-conmutadores/ud03-practicas/) | LED y conexiones, acceso seguro, configuración y TFTP, tabla MAC, seguridad de puerto, actualización del IOS, diagnóstico, STP y tarea del proyecto (18 h) |
+| [Juego](/ud03-conmutadores/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 26 horas (8 h de teoría y 18 h de prácticas).

@@ -168,6 +168,9 @@ pasos:
     viaje: [{de: a2, a: s1, t: "trama", c: 2, dur: 700}, {de: s1, a: s2, t: "VLAN 20", c: 2, tras: 750, dur: 800}, {de: s2, a: b2, t: "trama", c: 2, tras: 1600, dur: 700}]
 {{< /animacion >}}
 
+> [!WARNING]
+> **Error típico:** escribir `switchport trunk allowed vlan 30` para añadir una VLAN. Sustituye la lista entera y deja fuera las demás. Lo correcto es `switchport trunk allowed vlan add 30`.
+
 {{< practicas "ud05-vlan/ud05-teoria#3" >}}
 
 ## 4. Enrutamiento entre VLAN
@@ -223,6 +226,9 @@ Una SVI solo está *up* si la VLAN existe y hay al menos un puerto activo en ell
 | Coste | Usa el router que ya hay | Requiere un conmutador de capa 3 |
 | Configuración | Subinterfaces en el router | SVI y `ip routing` |
 | Uso típico | Oficinas pequeñas, laboratorio | Empresas medianas y grandes |
+
+> [!TIP]
+> **Pon a la subinterfaz el número de su VLAN:** `g0/0.10` para la VLAN 10. No es obligatorio, pero evita la mitad de los errores al escribir `encapsulation dot1Q`.
 
 {{< practicas "ud05-vlan/ud05-teoria#4" >}}
 
@@ -298,3 +304,6 @@ Método: **de abajo arriba**. Primero el enlace físico, después que el puerto 
   answer: 1
   explain: "El tráfico sin etiquetar de la nativa facilita el VLAN hopping si coincide con una VLAN de usuarios."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-vlan/ud05-juego/): quiz, parejas y caza de errores.

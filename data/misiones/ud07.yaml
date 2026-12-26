@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Por qué hace falta NAT en una red con direcciones 192.168.x.x?"
+  o: ["Porque las direcciones privadas no circulan por Internet", "Porque son demasiado largas", "Porque no admiten DHCP", "Porque solo sirven para el wifi"]
+  e: "El router las cambia por su dirección pública al salir."
+  ref: "1-direcciones-privadas-y-públicas"
+- q: "Tienes un servidor web interno que debe verse siempre con la misma IP pública. ¿Qué usas?"
+  o: ["NAT estática", "NAT dinámica", "PAT", "Una ruta por defecto"]
+  e: "Es una correspondencia fija, uno a uno."
+  ref: "2-nat-cómo-funciona"
+- q: "¿Cómo distingue PAT las conexiones de cien equipos con una sola IP pública?"
+  o: ["Por el número de puerto", "Por la MAC", "Por el nombre del equipo", "Por el orden de llegada"]
+  e: "El router apunta en su tabla qué puerto corresponde a cada equipo."
+  ref: "2-nat-cómo-funciona"
+- q: "Quieres llegar desde casa a una cámara de la oficina que está detrás de NAT. ¿Qué configuras?"
+  o: ["Una redirección de puertos", "Una VLAN", "Un servidor DHCP", "Un segundo router"]
+  e: "El router envía lo que llega a ese puerto público hacia el equipo interno."
+  ref: "4-configuración-en-el-ios"
+- q: "¿Qué comando muestra las traducciones activas?"
+  o: ["`show ip nat translations`", "`show ip route`", "`show vlan brief`", "`show arp`"]
+  e: "Si sale vacío, revisa las interfaces, la ACL y que haya tráfico."
+  ref: "4-configuración-en-el-ios"
+- q: "¿Qué inconveniente tiene NAT?"
+  o: ["Complica las conexiones que empiezan desde fuera", "Gasta más direcciones públicas", "Obliga a usar fibra", "Impide usar wifi"]
+  e: "Rompe la comunicación directa de extremo a extremo."
+  ref: "3-ventajas-e-inconvenientes-de-nat"
+- q: "¿Qué tecnología lleva fibra óptica hasta la vivienda?"
+  o: ["FTTH", "ADSL", "RDSI", "Frame Relay"]
+  e: "ADSL usa el par de cobre del teléfono."
+  ref: "5-tecnologías-de-acceso-a-redes-públicas"
+parejas:
+- ["Interior local", "IP privada del equipo"]
+- ["Interior global", "IP pública con la que sale"]
+- ["`overload`", "Activa la PAT"]
+- ["`ip nat inside`", "Marca la interfaz de la red interna"]
+- ["`ip nat outside`", "Marca la interfaz hacia Internet"]
+- ["ADSL", "Usa el cable del teléfono"]
+caza:
+  titulo: "Esta PAT no deja salir a nadie a Internet"
+  lineas:
+  - ["Red interna 192.168.1.0/24 en g0/0 · Internet en g0/1"]
+  - ["R1(config)# interface g0/0"]
+  - ["R1(config-if)# ip nat outside", "g0/0 es la red interna: tiene que ser ip nat inside."]
+  - ["R1(config-if)# exit"]
+  - ["R1(config)# interface g0/1"]
+  - ["R1(config-if)# ip nat inside", "g0/1 va hacia Internet: tiene que ser ip nat outside."]
+  - ["R1(config-if)# exit"]
+  - ["R1(config)# access-list 1 permit 192.168.1.0 255.255.255.0", "Las ACL usan máscara comodín: 0.0.0.255."]
+  - ["R1(config)# ip nat inside source list 1 interface g0/1 overload"]

@@ -94,6 +94,9 @@ pasos:
     resaltar: [s4, s5]
 {{< /animacion >}}
 
+> [!TIP]
+> **Comprueba tu reparto sin calculadora.** Escribe en una lista la primera y la última dirección de cada subred. Si una empieza antes de que acabe la anterior, se solapan.
+
 {{< practicas "ud06-enrutamiento/ud06-teoria#1" >}}
 
 ## 2. CIDR: agrupar redes
@@ -301,6 +304,9 @@ router ospf
  passive-interface eth1
 ```
 
+> [!WARNING]
+> **Error típico:** poner la máscara normal en `network` de OSPF. Se usa la máscara comodín: `network 10.20.1.0 0.0.0.255 area 0`.
+
 {{< practicas "ud06-enrutamiento/ud06-teoria#6" >}}
 
 ## Autoevaluación
@@ -331,3 +337,6 @@ router ospf
   answer: 1
   explain: "default-information originate inyecta la 0.0.0.0/0 en OSPF si el router tiene una ruta por defecto."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-enrutamiento/ud06-juego/): quiz, parejas y caza de errores.

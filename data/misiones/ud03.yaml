@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Cómo aprende un conmutador dónde está cada equipo?"
+  o: ["Apunta la MAC de origen de cada trama y el puerto por el que entra", "Pregunta al router", "Lee la IP de destino", "Lo configura siempre una persona"]
+  e: "Aprende con el origen y reenvía con el destino."
+  ref: "1-cómo-trabaja-un-conmutador"
+- q: "Un conmutador de 24 puertos sin VLAN, ¿cuántos dominios de difusión tiene?"
+  o: ["1", "24", "0", "12"]
+  e: "Cada puerto es un dominio de colisión, pero la difusión llega a todos."
+  ref: "1-cómo-trabaja-un-conmutador"
+- q: "Desde `Switch>` escribes `configure terminal` y da error. ¿Qué falta?"
+  o: ["Entrar antes en modo privilegiado con `enable`", "Reiniciar el conmutador", "Poner una IP al conmutador", "Escribirlo en mayúsculas"]
+  e: "El símbolo > es el modo usuario y # es el privilegiado."
+  ref: "3-acceder-a-la-configuración"
+- q: "Has configurado todo y se va la luz. Al volver, no queda nada. ¿Qué olvidaste?"
+  o: ["`copy running-config startup-config`", "`show running-config`", "`enable secret`", "`no shutdown`"]
+  e: "La configuración en uso está en la RAM. Hay que copiarla a la NVRAM."
+  ref: "4-archivos-de-configuración-y-sistema-operativo"
+- q: "¿Por qué se prefiere SSH a Telnet para administrar?"
+  o: ["Porque cifra la sesión, contraseña incluida", "Porque es más rápido", "Porque no necesita IP", "Porque no pide contraseña"]
+  e: "Con Telnet cualquiera que capture el tráfico lee la contraseña."
+  ref: "3-acceder-a-la-configuración"
+- q: "¿Qué evita Spanning Tree?"
+  o: ["Los bucles entre conmutadores", "Los virus", "Las IP repetidas", "Las contraseñas débiles"]
+  e: "Bloquea los enlaces que sobran y los activa si falla el principal."
+  ref: "8-spanning-tree-protocol-stp"
+- q: "¿Qué conmutador se elige como puente raíz?"
+  o: ["El que tiene el identificador más bajo: prioridad y después MAC", "El que tiene más puertos", "El más nuevo", "El que está conectado al router"]
+  e: "Baja la prioridad del que quieras como raíz. No lo dejes al azar."
+  ref: "8-spanning-tree-protocol-stp"
+parejas:
+- ["`Switch>`", "Modo usuario"]
+- ["`Switch#`", "Modo privilegiado"]
+- ["`Switch(config)#`", "Configuración global"]
+- ["NVRAM", "Guarda la startup-config"]
+- ["RAM", "Contiene la running-config"]
+- ["Flash", "Almacena el sistema IOS"]
+caza:
+  titulo: "Esta configuración de un puerto seguro no funciona"
+  lineas:
+  - ["Switch> enable"]
+  - ["Switch# interface fa0/5", "Antes hay que entrar en configuración global con configure terminal."]
+  - ["Switch(config-if)# description Puesto de recepcion"]
+  - ["Switch(config-if)# switchport mode trunk", "Un puesto de usuario va en modo access. Aquí el troncal deja pasar todas las VLAN."]
+  - ["Switch(config-if)# switchport port-security"]
+  - ["Switch(config-if)# switchport port-security maximum 1"]
+  - ["Switch(config-if)# switchport port-security mac-address sticky"]
+  - ["Switch(config-if)# end"]
+  - ["Switch# copy startup-config running-config", "Está al revés: para guardar es copy running-config startup-config."]

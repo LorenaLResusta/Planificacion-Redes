@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué dos cosas hace un router con cada paquete?"
+  o: ["Elegir el mejor camino y reenviarlo por la interfaz de salida", "Cifrarlo y guardarlo", "Cambiar la IP de destino y copiarlo", "Leer el mensaje y contestar"]
+  e: "El camino lo busca en su tabla de rutas."
+  ref: "1-funciones-y-componentes"
+- q: "Una interfaz de un router nuevo aparece como «administratively down». ¿Qué falta?"
+  o: ["`no shutdown`", "Cambiar el cable", "`ip routing`", "Reiniciar"]
+  e: "Las interfaces de un router vienen apagadas de fábrica."
+  ref: "7-diagnóstico"
+- q: "Hay varias rutas que sirven para el mismo destino. ¿Cuál se elige primero?"
+  o: ["La de prefijo más largo, la más concreta", "La primera de la tabla", "La que se configuró antes", "Siempre la ruta por defecto"]
+  e: "Solo si el prefijo empata se miran la distancia administrativa y la métrica."
+  ref: "5-la-tabla-de-rutas"
+- q: "¿Qué ruta se usa cuando no encaja ninguna otra?"
+  o: ["0.0.0.0/0", "255.255.255.255/32", "127.0.0.0/8", "10.0.0.0/8"]
+  e: "Es la ruta por defecto y suele apuntar a Internet."
+  ref: "6-rutas-estáticas"
+- q: "El ping de A llega a B pero no hay respuesta. Las rutas de ida están bien. ¿Qué miras?"
+  o: ["Que el router de B tenga la ruta de vuelta", "Que A tenga más memoria", "Que el cable sea más corto", "El nombre de los equipos"]
+  e: "Las rutas tienen que existir en los dos sentidos."
+  ref: "6-rutas-estáticas"
+- q: "Una ACL acaba y el paquete no ha encajado en ninguna regla. ¿Qué pasa?"
+  o: ["Se descarta: hay una denegación implícita al final", "Se permite", "Se envía al administrador", "Se pregunta al siguiente router"]
+  e: "Si solo pones reglas `deny`, bloqueas todo. Añade un `permit` al final."
+  ref: "9-filtrado-de-tráfico-listas-de-control-de-acceso"
+- q: "¿Para qué sirve `ip helper-address`?"
+  o: ["Para reenviar las peticiones DHCP a un servidor de otra red", "Para ver la ayuda de los comandos", "Para poner una IP de reserva", "Para cifrar las rutas"]
+  e: "Las difusiones no atraviesan un router, así que necesitan un reenvío."
+  ref: "8-el-router-como-servidor-dhcp"
+parejas:
+- ["`show ip route`", "Muestra la tabla de rutas"]
+- ["Letra C", "Red conectada directamente"]
+- ["Letra S", "Ruta estática"]
+- ["Distancia 1", "La de una ruta estática"]
+- ["Wildcard 0.0.0.255", "Equivale a la máscara /24"]
+- ["Siguiente salto", "El router vecino al que se entrega"]
+caza:
+  titulo: "Este router no deja salir a la red de oficinas"
+  lineas:
+  - ["R1(config)# interface g0/0"]
+  - ["R1(config-if)# ip address 192.168.1.0 255.255.255.0", "El .0 es la dirección de red. La interfaz necesita una de equipo, como 192.168.1.1."]
+  - ["R1(config-if)# no shutdown"]
+  - ["R1(config-if)# exit"]
+  - ["R1(config)# ip route 0.0.0.0 255.255.255.255 203.0.113.1", "La ruta por defecto lleva máscara 0.0.0.0."]
+  - ["R1(config)# access-list 10 deny host 192.168.1.50"]
+  - ["R1(config)# access-list 10 deny any", "Con esta regla no pasa nadie. Tiene que ser permit any."]
+  - ["R1(config)# interface g0/0"]
+  - ["R1(config-if)# ip access-group 10 in"]

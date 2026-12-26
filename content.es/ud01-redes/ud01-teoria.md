@@ -94,6 +94,9 @@ flowchart LR
 - **Semidúplex:** en los dos sentidos, pero no a la vez (un *walkie-talkie*; el wifi clásico).
 - **Dúplex completo:** en los dos sentidos a la vez (un enlace {{< g "ethernet" "Ethernet" >}} entre PC y conmutador).
 
+> [!TIP]
+> **Dibuja la red en un papel antes de abrir Packet Tracer.** Si no puedes señalar con el dedo por dónde va un mensaje, todavía no has entendido la topología.
+
 {{< practicas "ud01-redes/ud01-teoria#2" >}}
 
 ## 3. Medios de transmisión
@@ -257,6 +260,9 @@ Y los **papeles** de los equipos: **equipo final** (origen o destino de los dato
 | **Conmutador multicapa** | 2 y 3 | MAC e IP | Conmuta y enruta en hardware | Separa difusión entre VLAN |
 | **Cortafuegos, balanceador, proxy** | 3-7 | Puertos, aplicación | Filtran, reparten o intermedian | — |
 
+> [!WARNING]
+> **Error típico:** decir que un conmutador «reparte Internet». El conmutador une equipos de la misma red. Quien une redes distintas, y por tanto quien te lleva a Internet, es el router.
+
 {{< practicas "ud01-redes/ud01-teoria#6" >}}
 
 ## Autoevaluación
@@ -283,3 +289,6 @@ Y los **papeles** de los equipos: **equipo final** (origen o destino de los dato
   answer: 2
   explain: "Un router no reenvía las difusiones de capa 2 de una red a otra."
 {{< /quiz >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-redes/ud01-juego/): quiz, parejas y caza de errores.
