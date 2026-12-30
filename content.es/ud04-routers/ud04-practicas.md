@@ -35,6 +35,8 @@ Reconocer las interfaces y los LED del {{< g "router" "router" >}} e identificar
 
 #### Desarrollo
 
+{{< ilustra id="ud04-trasera" alt="Trasera de un router Cisco: alimentación a la izquierda, módulo serie HWIC-2T, ranura libre para más módulos, puertos LAN G0/0 y G0/1, puertos de consola y auxiliar, USB, tarjeta CompactFlash con la imagen del IOS y ventilación." pie="Úsalo de guía para tu foto y anota qué está en otro sitio en el router del aula." >}}
+
 {{% steps %}}
 
 1. **Por fuera.** Fotografía el frontal y la trasera del router del rack. Señala en la foto: consola, AUX, interfaces LAN, interfaz serie o WAN, ranuras de módulos, USB y alimentación.
@@ -128,6 +130,8 @@ Gestionar los archivos de configuración del {{< g "router" "router" >}} con com
 Conseguir conectividad total entre tres redes con {{< g "rutaestatica" "rutas estáticas" >}}, en {{< g "ipv4" "IPv4" >}} e {{< g "ipv6" "IPv6" >}}, y entender por qué hacen falta en los dos sentidos.
 
 #### Desarrollo
+
+{{< ilustra id="ud04-sedes" alt="Triángulo de tres routers. R-ALZ, en Alzira, con la LAN 10.20.0.128/26; R-SUE, en Sueca, con la LAN 10.20.0.224/27; y R-VAL, en València, con la LAN 10.20.1.32/28. Enlaces: Alzira-Sueca 10.20.1.48/30, Alzira-València 10.20.1.52/30 y Sueca-València 10.20.1.56/30." pie="El triángulo que vas a montar. Para cada router, señala las redes que no toca con ningún cable: esas necesitan ruta." >}}
 
 {{% steps %}}
 

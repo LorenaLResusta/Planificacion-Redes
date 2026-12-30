@@ -59,23 +59,7 @@ Otras clasificaciones útiles: **WLAN** ({{< g "lanwan" "LAN" >}} inalámbrica),
 
 La **topología física** es cómo están colocados los cables; la **topología lógica**, cómo circula la información.
 
-```mermaid
-flowchart LR
-    subgraph Bus
-      direction LR
-      b1((PC)) --- b2((PC)) --- b3((PC))
-    end
-    subgraph Estrella
-      s0[Conmutador] --- s1((PC)) & s2((PC)) & s3((PC))
-    end
-    subgraph Anillo
-      r1((A)) --- r2((B)) --- r3((C)) --- r1
-    end
-    subgraph Malla
-      m1((R1)) --- m2((R2)) --- m3((R3)) --- m1
-      m1 --- m4((R4)) --- m2
-    end
-```
+{{< ilustra id="ud01-topologias" alt="Cinco topologías. Bus: tres equipos colgados de un cable común. Estrella: cuatro equipos unidos a un conmutador central. Árbol: un conmutador arriba, dos debajo y dos equipos en cada uno. Anillo: cuatro equipos en círculo. Malla: cuatro routers unidos todos con todos." pie="Tapa con el dedo un cable de cada dibujo: ¿quién se queda sin red? En la malla, nadie." >}}
 
 | Topología | Cómo es | Ventaja | Inconveniente | Dónde se ve hoy |
 |---|---|---|---|---|
@@ -93,6 +77,8 @@ flowchart LR
 - **Símplex:** en un solo sentido (la emisión de radio).
 - **Semidúplex:** en los dos sentidos, pero no a la vez (un *walkie-talkie*; el wifi clásico).
 - **Dúplex completo:** en los dos sentidos a la vez (un enlace {{< g "ethernet" "Ethernet" >}} entre PC y conmutador).
+
+{{< ilustra id="ud01-modos" alt="Tres formas de comunicarse. Símplex: una antena envía a un receptor en un solo sentido. Semidúplex: dos equipos se envían por turnos. Dúplex completo: un PC y un conmutador se envían a la vez en los dos sentidos." pie="La diferencia está en las flechas: una sola, dos por turnos o dos a la vez." >}}
 
 > [!TIP]
 > **Dibuja la red en un papel antes de abrir Packet Tracer.** Si no puedes señalar con el dedo por dónde va un mensaje, todavía no has entendido la topología.
@@ -125,6 +111,8 @@ Para viajar, los bits se **codifican** (se convierten en niveles de tensión, pu
 | **Par trenzado FTP / STP** | Igual, con pantalla de aluminio global (F) o por par (S) | 100 m | Igual que UTP, con menos interferencias | Naves industriales, almacenes con motores |
 | **Fibra multimodo** | Núcleo de 50 o 62,5 µm; varios haces de luz | Hasta ~550 m a 10 Gb/s | 1-100 Gb/s | Dentro de un edificio, CPD |
 | **Fibra monomodo** | Núcleo de ~9 µm; un único haz (láser) | Decenas de km | 10-400 Gb/s | Entre edificios, operadores, fibra hasta casa |
+
+{{< ilustra id="ud01-cables" alt="Cables cortados por la mitad. Coaxial: hilo central, aislante y malla alrededor. UTP: cuatro pares trenzados sin pantalla. STP: cuatro pares, cada uno con su pantalla y otra general. Fibra multimodo: núcleo ancho con varios haces de luz que rebotan. Fibra monomodo: núcleo muy fino con un solo haz recto." pie="Los cables por dentro. Cuanto más fino es el núcleo de la fibra, menos rebota la luz y más lejos llega." >}}
 
 El trenzado del cobre reduce la diafonía y la EMI. La fibra no conduce electricidad: es **inmune a la EMI**, aísla eléctricamente edificios distintos y llega mucho más lejos, pero es más delicada de instalar.
 
@@ -259,6 +247,8 @@ Y los **papeles** de los equipos: **equipo final** (origen o destino de los dato
 | **Router** (encaminador) | 3 | IP | Une redes distintas y elige el camino | Separa dominios de **difusión** |
 | **Conmutador multicapa** | 2 y 3 | MAC e IP | Conmuta y enruta en hardware | Separa difusión entre VLAN |
 | **Cortafuegos, balanceador, proxy** | 3-7 | Puertos, aplicación | Filtran, reparten o intermedian | — |
+
+{{< ilustra id="ud01-que-mira" alt="La misma trama llega a tres dispositivos. El concentrador solo ve bits y los repite a todos. El conmutador lee la dirección MAC y elige el puerto. El router abre la trama, lee la dirección IP y elige la red." pie="Cada dispositivo abre el mensaje un poco más que el anterior." >}}
 
 > [!WARNING]
 > **Error típico:** decir que un conmutador «reparte Internet». El conmutador une equipos de la misma red. Quien une redes distintas, y por tanto quien te lleva a Internet, es el router.

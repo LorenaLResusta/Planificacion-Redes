@@ -43,6 +43,8 @@ Un router hace dos trabajos:
 | **RAM** | IOS en ejecución, **running-config**, tabla de rutas, caché ARP, búferes |
 | **Interfaces** | LAN (GigabitEthernet), WAN (serie, DSL, fibra SFP), consola y AUX |
 
+{{< ilustra id="ud04-memorias" alt="Memorias de un router. Se conservan sin corriente la ROM, con el arranque; la Flash, con la imagen del IOS; y la NVRAM, con la startup-config. La RAM se borra al apagar y guarda el IOS en ejecución, la running-config, las rutas y la caché ARP. La orden copy running-config startup-config guarda de la RAM a la NVRAM." pie="Lo que está en el recuadro rojo desaparece al apagar. Por eso hay que guardar." >}}
+
 ### 1.1 LED de un router ISR
 
 | LED | Significado |
@@ -269,6 +271,8 @@ Una **ACL** es una lista ordenada de reglas **permit** y **deny** que el router 
 - Las reglas se comparan **de arriba abajo** y se aplica **la primera que coincide**; el resto se ignora.
 - Al final de toda ACL hay un **deny any implícito**: si no hay ningún permit, se bloquea todo.
 - Una ACL se aplica a una **interfaz** y en un **sentido**: `in` (paquetes que entran al router por esa interfaz) u `out` (que salen). Una ACL por interfaz, sentido y protocolo.
+
+{{< ilustra id="ud04-acl" alt="Un móvil de la wifi de socios quiere entrar por SSH en 10.20.1.10. La regla 1, que permite DNS, no coincide. La regla 2, que deniega la red interna, coincide y el paquete se descarta. Las reglas 3, 4 y 5 y el deny any implícito ya no se miran." pie="La lista se lee de arriba abajo y se para en la primera regla que coincide. Es la ACL del [apartado 9.4](#94-ejemplos-para-hortanova)." >}}
 
 ### 9.2 Tipos
 

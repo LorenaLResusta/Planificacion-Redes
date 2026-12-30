@@ -105,6 +105,8 @@ Dar salida a Internet a todas las sedes con una sola dirección pública y publi
 
 #### Desarrollo
 
+{{< ilustra id="ud07-redireccion" alt="Un PC de Internet llega a la dirección 203.0.113.9 de R-ALZ. Por el puerto 443 pasa al servidor de pedidos, 10.20.1.10:443. Por el puerto 2222 pasa al servidor Linux, 10.20.1.11:22." pie="Una sola dirección pública y dos servidores. ¿Qué pasará si se llama a otro puerto? Lo pruebas en el paso 4." >}}
+
 {{% steps %}}
 
 1. **{{< g "nat" "PAT" >}}.** Sustituye la NAT dinámica por `ip nat inside source list 1 interface g0/1 overload` (la IP de la interfaz exterior, `198.51.100.2`).

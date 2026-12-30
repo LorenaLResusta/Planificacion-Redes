@@ -87,6 +87,8 @@ Diferenciar los medios de transmisión reales: coaxial, {{< g "utp" "UTP" >}}, F
 
 #### Desarrollo
 
+{{< ilustra id="ud01-conectores" alt="Cuatro conectores: RJ-45 para par trenzado, F para coaxial, SC cuadrado y LC más pequeño y con pestaña, los dos para fibra. Color de la cubierta de la fibra: naranja para OM1 y OM2, aguamarina para OM3 y OM4, amarilla para OS2." pie="Guía rápida para reconocer las muestras. El color orienta, pero manda lo que pone en la cubierta." >}}
+
 {{% steps %}}
 
 1. **Estaciones.** En la mesa del profesorado hay seis muestras numeradas. Para cada una, anota en una tabla: tipo de medio, categoría o tipo (lee lo que viene impreso en la cubierta), conector, si está apantallado, distancia máxima y velocidad.

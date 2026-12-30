@@ -185,6 +185,8 @@ Sustituir {{< g "rip" "RIP" >}} por {{< g "ospf" "OSPF" >}} en las tres sedes, a
 
 #### Desarrollo
 
+{{< ilustra id="ud06-ospf" alt="R-ALZ, con ID 1.1.1.1, R-SUE, con ID 2.2.2.2, y R-VAL, con ID 3.3.3.3, forman un triángulo dentro del área 0 y se envían paquetes Hello cada 10 segundos. Acaban con el mismo mapa y cada uno calcula el mejor camino." pie="A lo que tienes que llegar: tres vecinos en la misma área, cada uno con su router ID." >}}
+
 {{% steps %}}
 
 1. **Quita RIP** de los tres routers (`no router rip`).

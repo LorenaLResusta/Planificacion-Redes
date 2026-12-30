@@ -36,6 +36,8 @@ Integrar un equipo en una red es conseguir tres cosas: que tenga **conexión fí
 |---|---|---|---|---|---|
 | 8 bytes | 6 bytes | 6 bytes | 2 bytes (`0x0800` IPv4, `0x86DD` IPv6, `0x0806` ARP) | 46-1500 bytes | 4 bytes (CRC) |
 
+{{< ilustra id="ud02-trama" alt="Trama Ethernet II en orden: preámbulo de 8 bytes, MAC de destino de 6, MAC de origen de 6, tipo de 2, datos de 46 a 1500 y FCS de 4. La MAC de destino dice para quién es, el tipo dice qué lleva dentro y el FCS permite saber si ha llegado bien." pie="Tres preguntas que se responden mirando la trama. Los bloques no están a escala." >}}
+
 La **dirección MAC** tiene 48 bits escritos en {{< g "binario" "hexadecimal" >}} (`00:1A:2B:3C:4D:5E`). Los 24 primeros bits son el **OUI**, que identifica al fabricante. La MAC `FF:FF:FF:FF:FF:FF` es la de **difusión**: la trama va a todos.
 
 ### 1.2 CSMA/CD
@@ -133,6 +135,8 @@ Los conectores RJ-45 se crimpan siguiendo las normas **T568A** o **T568B**:
 | 7 | Blanco-marrón | Blanco-marrón |
 | 8 | Marrón | Marrón |
 
+{{< ilustra id="ud02-t568" alt="Dos conectores RJ-45 vistos con los contactos hacia arriba. T568A, del 1 al 8: blanco-verde, verde, blanco-naranja, azul, blanco-azul, naranja, blanco-marrón y marrón. T568B: blanco-naranja, naranja, blanco-verde, azul, blanco-azul, verde, blanco-marrón y marrón." pie="Busca las diferencias: solo cambian de sitio los pines 1, 2, 3 y 6." >}}
+
 | Cable | Extremos | Para qué |
 |---|---|---|
 | **Directo** | T568B – T568B (o A – A) | Equipos de distinto tipo: PC ↔ conmutador, router ↔ conmutador |
@@ -200,6 +204,8 @@ Las **clases** (A: 1-126, B: 128-191, C: 192-223, D: multidifusión, E: experime
 | 1 | `192.168.10.64/26` | `.65` | `.126` | `.127` |
 | 2 | `192.168.10.128/26` | `.129` | `.190` | `.191` |
 | 3 | `192.168.10.192/26` | `.193` | `.254` | `.255` |
+
+{{< ilustra id="ud02-subredes" alt="La red 192.168.10.0/24, de 256 direcciones, partida en cuatro subredes /26 de 62 equipos, que empiezan en .0, .64, .128 y .192. La dirección 192.168.10.77 cae en la segunda, entre .64 y .127." pie="Partir en subredes es cortar la misma cinta en trozos iguales. Busca siempre en qué trozo cae la IP." >}}
 
 **¿A qué red pertenece una IP?** Se hace un **AND** bit a bit entre la IP y la máscara: `192.168.10.77 AND 255.255.255.192` → el último octeto `0100 1101 AND 1100 0000 = 0100 0000` = 64. Red: `192.168.10.64/26`.
 

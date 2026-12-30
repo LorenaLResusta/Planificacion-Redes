@@ -36,6 +36,8 @@ Montar, con las normas T568A y T568B, un cable directo, uno cruzado y uno de con
 
 #### Desarrollo
 
+{{< ilustra id="ud02-montaje" alt="Cuatro pasos para montar un cable. Uno, pelar unos 3 centímetros. Dos, ordenar los hilos en T568B. Tres, cortarlos rectos a 12 milímetros. Cuatro, insertar y crimpar: bien si la cubierta entra en el conector, mal si se queda fuera." pie="El cable en cuatro pasos. Antes de crimpar, compara tu conector con los dos del paso 4." >}}
+
 {{% steps %}}
 
 1. **Corta y pela.** Corta 1,5 m de cable. Con la peladora quita unos 3 cm de cubierta sin dañar el aislante de los pares. Si el cable trae hilo de rasgado o separador en cruz, córtalos al ras.

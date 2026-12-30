@@ -68,6 +68,8 @@ sequenceDiagram
 | **PAT** o **NAT con sobrecarga** (*overload*), también NAPT | **Muchas a una**: todas las privadas con **una** pública, distinguidas por el **puerto** de origen | Lo normal en cualquier empresa y en todos los routers domésticos |
 | **Redirección de puertos** (*port forwarding*), NAT de destino | Una pública y un puerto concretos hacia una privada y un puerto | Publicar un servicio (web, VPN) sin dedicarle una pública entera |
 
+{{< ilustra id="ud07-tipos-nat" alt="NAT estática: 10.20.1.10 siempre sale como 203.0.113.10. NAT dinámica: dos equipos salen con dos direcciones de un conjunto. PAT: tres equipos salen con la misma dirección 203.0.113.9 y puertos distintos, 50123, 50124 y 49800." pie="Cuenta las direcciones públicas de la derecha: en PAT basta con una, porque cambia el puerto." >}}
+
 También se distingue por qué dirección cambia: **NAT de origen** (SNAT: lo que sale cambia su origen; PAT es SNAT) y **NAT de destino** (DNAT: lo que entra cambia su destino; la redirección de puertos es DNAT).
 
 {{< animacion titulo="NAT con sobrecarga (PAT): muchos equipos, una IP pública" alto="250" >}}
@@ -204,6 +206,8 @@ Fallos típicos: falta `ip nat inside` o `outside` en alguna interfaz (o están 
 | **Cable (HFC, DOCSIS 3.1)** | Fibra + coaxial | Hasta 1-10 Gb/s | Redes de cable de televisión |
 | **Metro Ethernet / MPLS** | Fibra del operador | 10 Mb/s - 100 Gb/s | Empresas: une sedes como si fuera una LAN, con calidad garantizada |
 | **Satélite** (geoestacionario y órbita baja) | Radio | 20-300 Mb/s | Zonas sin fibra; la órbita baja reduce mucho el retardo |
+
+{{< ilustra id="ud07-acceso" alt="Cómo llega Internet según la tecnología. ADSL: par de cobre desde la central. HFC: fibra hasta un nodo y coaxial hasta la casa. FTTH: fibra hasta la casa. 4G y 5G: radio desde una estación base. Satélite: radio desde la órbita, con más retardo." pie="Fíjate en el último tramo, el que llega a la casa: es el que suele limitar la velocidad." >}}
 
 ### 5.3 Wifi frente a WiMAX
 
