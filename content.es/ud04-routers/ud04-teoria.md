@@ -297,7 +297,8 @@ R-ALZ(config-line)# access-class GESTION-SSH in
 
 ```text
 R-ALZ(config)# ip access-list extended WIFI-SOCIOS
-R-ALZ(config-ext-nacl)# remark Socios: solo DNS y web, nada interno
+R-ALZ(config-ext-nacl)# remark Socios: DHCP, DNS y web, nada interno
+R-ALZ(config-ext-nacl)# permit udp any eq bootpc any eq bootps
 R-ALZ(config-ext-nacl)# permit udp 10.20.0.0 0.0.0.127 host 10.20.1.2 eq 53
 R-ALZ(config-ext-nacl)# deny   ip  10.20.0.0 0.0.0.127 10.20.0.0 0.0.1.255
 R-ALZ(config-ext-nacl)# permit tcp 10.20.0.0 0.0.0.127 any eq 80
@@ -308,6 +309,8 @@ R-ALZ(config-if)# ip access-group WIFI-SOCIOS in
 R-ALZ# show access-lists           ! con contadores de coincidencias por regla
 R-ALZ# show ip interface g0/1      ! qué ACL tiene aplicada y en qué sentido
 ```
+
+La primera regla deja pasar las peticiones DHCP (del puerto 68 al 67). Sin ella, el `deny ip any any` final las descarta y los móviles de los socios no reciben IP.
 
 Con las ACL con nombre se pueden **insertar y borrar reglas por número de secuencia** (`15 permit …`, `no 20`) sin reescribir la lista.
 
