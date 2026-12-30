@@ -72,7 +72,7 @@ Extender las {{< g "vlan" "VLAN" >}} a varios {{< g "conmutador" "conmutadores" 
 3. **La etiqueta.** En modo simulación sigue un {{< g "icmp" "ping" >}} de la VLAN 20 entre conmutadores y abre la PDU en el troncal: localiza la cabecera 802.1Q y el VID.
 4. **Nativa distinta.** Cambia la nativa de un solo extremo a la 1. ¿Qué aviso aparece? ¿Qué puede pasar con el tráfico? Déjala bien.
 5. **VLAN no permitida.** Quita la VLAN 20 de las permitidas en un extremo y comprueba qué deja de funcionar.
-6. **En el rack.** Monta el troncal entre los dos conmutadores reales y comprueba en una captura de Wireshark, con un puerto en *SPAN* (`monitor session 1 source interface g0/1` y `monitor session 1 destination interface fa0/24`), las tramas etiquetadas.
+6. **En el rack.** Monta el troncal entre los dos conmutadores reales y comprueba en una captura de Wireshark, con un puerto en *SPAN* (`monitor session 1 source interface g0/1` y `monitor session 1 destination interface fa0/24 encapsulation replicate`), las tramas etiquetadas. Sin `encapsulation replicate`, el puerto *SPAN* envía las tramas sin etiqueta. Si aun así no la ves, puede que la quite la tarjeta de red del PC.
 
 {{% /steps %}}
 
@@ -104,7 +104,7 @@ Comunicar las {{< g "vlan" "VLAN" >}} entre sí con un {{< g "router" "router" >
 3. **Puertas de enlace.** Pon en cada PC la puerta de su VLAN. Haz {{< g "icmp" "ping" >}} entre todas las VLAN.
 4. **Sigue el paquete.** En modo simulación, sigue un ping de la VLAN 10 a la 20: cuenta **cuántas veces** pasa el paquete por el cable troncal y qué etiqueta lleva cada vez.
 5. **{{< g "dhcp" "DHCP" >}} por VLAN.** Crea en R-ALZ un pool por VLAN (como en la [práctica 4.7](/ud04-routers/ud04-practicas/)) y pasa los PC a DHCP. ¿Cómo sabe el router de qué pool dar la dirección?
-6. **{{< g "acl" "ACL" >}} entre VLAN.** Aplica en la subinterfaz `.40` la ACL `WIFI-SOCIOS` de la [teoría de la UD04](/ud04-routers/ud04-teoria/#94-ejemplos-para-hortanova) y comprueba que la wifi navega pero no llega a la VLAN 10.
+6. **{{< g "acl" "ACL" >}} entre VLAN.** Aplica en la subinterfaz `.40` la ACL `WIFI-SOCIOS` de la [teoría de la UD04](/ud04-routers/ud04-teoria/#94-ejemplos-para-hortanova) y comprueba que la wifi navega pero no llega a la VLAN 10. Renueva también la IP de un PC de la wifi: la primera regla de la ACL es la que deja pasar el DHCP.
 
 {{% /steps %}}
 
@@ -131,7 +131,7 @@ Sustituir el {{< g "router" "router" >}}-on-a-stick por un conmutador multicapa 
 
 {{% steps %}}
 
-1. **El núcleo.** Añade un {{< g "conmutador" "switch" >}} multicapa **3560** (SW-CORE), con las mismas {{< g "vlan" "VLAN" >}}, y une SW-OFI y SW-ALM a él con troncales.
+1. **El núcleo.** Añade un {{< g "conmutador" "switch" >}} multicapa **3560** (SW-CORE), con las mismas {{< g "vlan" "VLAN" >}}, y une SW-OFI y SW-ALM a él con troncales. En el 3560 escribe `switchport trunk encapsulation dot1q` antes de `switchport mode trunk`: si no, rechaza el modo troncal. En el 2960 ese comando no existe, porque solo usa 802.1Q.
 2. **SVI.** Activa `ip routing`, crea las SVI de las VLAN 10, 20, 40 y 99 con las IP de {{< g "gateway" "puerta de enlace" >}} y **quita** esas IP de las subinterfaces de R-ALZ (deja una sola en el router).
 3. **Hacia el router.** Configura en SW-CORE un puerto enrutado (`no switchport`) hacia R-ALZ (`10.20.1.60/30`: R-ALZ `.61`, SW-CORE `.62`), una ruta por defecto hacia R-ALZ y, en R-ALZ, una ruta hacia `10.20.0.0/23` por `10.20.1.62`.
 4. **Comprueba** que las VLAN se ven y que salen hacia el router. Mira `show ip route` en SW-CORE: ¿qué redes son conectadas?
