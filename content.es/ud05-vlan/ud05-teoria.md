@@ -39,6 +39,8 @@ Sin VLAN, todos los equipos conectados a los conmutadores de un edificio forman 
 | **Menos coste** | Un conmutador sirve a varios departamentos |
 | **Gestión** | Las redes se organizan por función, no por dónde está el cable |
 
+{{< ilustra id="ud05-edificio" alt="Dos plantas, oficinas y almacén, cada una con su conmutador y unidas por un troncal que lleva todas las VLAN. En las dos hay equipos de administración en la VLAN 10 y móviles de socios en la VLAN 40; en el almacén hay además un equipo en la VLAN 20." pie="Sigue un color: los equipos de la misma VLAN están juntos aunque estén en plantas distintas." >}}
+
 ### 1.1 Tipos de VLAN
 
 | Tipo | Qué es |
@@ -197,6 +199,8 @@ R-ALZ(config)# interface g0/0.999
 R-ALZ(config-subif)# encapsulation dot1Q 999 native
 ```
 
+{{< ilustra id="ud05-doble-paso" alt="Un paquete va de un PC de la VLAN 10 a uno de la VLAN 20. Uno, sale del PC sin etiqueta. Dos, sube del conmutador al router con la etiqueta 10. Tres, el router lo pasa a g0/0.20 y baja con la etiqueta 20. Cuatro, el conmutador quita la etiqueta y lo entrega." pie="Los dos equipos están en el mismo conmutador y, aun así, el paquete sube hasta el router y vuelve." >}}
+
 Es barato y sencillo, pero **todo el tráfico entre VLAN sube y baja por el mismo cable**: un cuello de botella en redes grandes.
 
 ### 4.2 Conmutador multicapa (SVI)
@@ -219,6 +223,8 @@ SW-CORE# show ip route
 ```
 
 Una SVI solo está *up* si la VLAN existe y hay al menos un puerto activo en ella (de acceso o troncal que la permita).
+
+{{< ilustra id="ud05-entre-vlan" alt="A la izquierda, router-on-a-stick: el tráfico de la VLAN 10 sube por un cable hasta el router y baja por el mismo a la VLAN 20. A la derecha, un conmutador de capa 3 enruta por dentro entre la SVI 10 y la SVI 20." pie="Las dos soluciones hacen lo mismo. Cambia por dónde pasa el tráfico." >}}
 
 | | Router-on-a-stick | Conmutador multicapa |
 |---|---|---|

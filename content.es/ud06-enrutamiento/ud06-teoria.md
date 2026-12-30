@@ -114,6 +114,8 @@ pasos:
 
 Coinciden los 8 + 8 + **6** primeros bits → **`172.16.8.0/22`**. Una sola ruta sustituye a cuatro.
 
+{{< ilustra id="ud06-resumen" alt="Las redes 172.16.8.0/24, 172.16.9.0/24, 172.16.10.0/24 y 172.16.11.0/24 llegan a un router que anuncia una sola ruta, 172.16.8.0/22. En el tercer octeto coinciden los seis primeros bits, 000010, y cambian los dos últimos." pie="Los bits que no cambian marcan el prefijo del resumen." >}}
+
 Para Hortanova, el operador y las otras sedes solo necesitan saber que **`10.20.0.0/23`** está detrás de R-ALZ (en la práctica, Sueca y València tienen sus redes dentro, así que se resume con cuidado). Los resúmenes se configuran como ruta estática (`ip route 10.20.0.0 255.255.254.0 …`) o en el protocolo de enrutamiento.
 
 > [!CAUTION]
@@ -139,6 +141,8 @@ Para Hortanova, el operador y las otras sedes solo necesitan saber que **`10.20.
 - **Con clase** (RIPv1) frente a **sin clase** (RIPv2, OSPF): si envían o no la máscara.
 
 ### 3.2 Tipos de protocolo interior
+
+{{< ilustra id="ud06-rumor-mapa" alt="A la izquierda, vector distancia: R3 le dice a R2 que la red X está a 1 salto y R2 le dice a R1 que por él está a 2 saltos; R1 solo sabe lo que le cuentan. A la derecha, estado de enlace: R1, R2 y R3 tienen el mismo mapa completo y calculan el camino." pie="Vector distancia es preguntar el camino a un vecino. Estado de enlace es llevar el mapa." >}}
 
 | | Vector distancia | Estado de enlace |
 |---|---|---|

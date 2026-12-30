@@ -33,6 +33,8 @@ El **conmutador** (*{{< g "conmutador" "switch" >}}*) es el dispositivo al que s
 - Un **dominio de colisión** es el conjunto de equipos cuyas transmisiones pueden chocar. Con un *hub*, todos sus puertos forman uno. Con un conmutador, **cada puerto es su propio dominio** (**microsegmentación**), y con dúplex completo no hay colisiones.
 - Un **dominio de difusión** es el conjunto de equipos a los que llega una trama de difusión (`FF:FF:FF:FF:FF:FF`). Un conmutador **reenvía las difusiones por todos sus puertos**: todos sus puertos (de la misma {{< g "vlan" "VLAN" >}}) forman un único dominio de difusión. Solo un **{{< g "router" "router" >}}** (o las VLAN, UD05) los separa.
 
+{{< ilustra id="ud03-dominios" alt="Con un concentrador, los tres equipos comparten un dominio de colisión. Con un conmutador, cada cable es un dominio de colisión y todos forman un dominio de difusión. Un router entre dos conmutadores separa dos dominios de difusión." pie="El conmutador separa las colisiones y el router separa las difusiones." >}}
+
 **Segmentar** una red, con puentes y conmutadores, reduce las colisiones; con routers y VLAN, reduce las difusiones.
 
 ### 1.2 Aprender y reenviar
@@ -63,6 +65,8 @@ Los conmutadores Cisco Catalyst de acceso usan *store-and-forward*.
 - **Otro conmutador:** cable cruzado (o directo si hay Auto-MDIX), preferiblemente por los puertos de **enlace ascendente** (*uplink*), más rápidos o de fibra (SFP).
 
 En un Catalyst 2960 el frontal tiene:
+
+{{< ilustra id="ud03-frontal" alt="Frontal de un conmutador Catalyst 2960: a la izquierda, los LED SYST, RPS, STAT, DUPLX y SPEED y el botón MODE; en el centro, dos filas de puertos con un LED cada uno; a la derecha, dos puertos de enlace ascendente. Verde es enlace, verde parpadeante es tráfico, ámbar es bloqueado y apagado es sin enlace." pie="Dibujo orientativo del frontal: el número de puertos y la posición cambian según el modelo." >}}
 
 | LED | Color | Significado |
 |---|---|---|
@@ -286,6 +290,8 @@ Una interfaz **up/down** tiene el puerto activo pero sin enlace (cable, otro ext
 Para que un fallo no deje una planta sin red se ponen **enlaces redundantes** entre conmutadores. Pero en capa 2 una trama no tiene TTL: si hay un bucle, las difusiones dan vueltas sin fin (**tormenta de difusión**), las tablas MAC cambian sin parar de puerto (**inestabilidad**) y llegan **tramas duplicadas**. En segundos la red se colapsa.
 
 **STP** (IEEE 802.1D) resuelve el problema **bloqueando** los puertos necesarios para que quede un árbol sin bucles, y los vuelve a abrir si un enlace activo falla.
+
+{{< ilustra id="ud03-bucle" alt="Dos conmutadores unidos por un cable tienen un solo camino: si se corta, uno queda aislado. Unidos por dos cables, STP bloquea un puerto, con el LED en ámbar, y lo abre si falla el otro enlace. Sin STP, una difusión daría vueltas sin fin." pie="El segundo cable es una reserva, no el doble de velocidad: STP lo mantiene en espera." >}}
 
 ### 8.2 Cómo elige el árbol
 
